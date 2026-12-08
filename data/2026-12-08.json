@@ -1,0 +1,1029 @@
+{
+  "date": "2026-12-08",
+  "issue": 4,
+  "generatedAt": "2026-12-08T23:29:00.824Z",
+  "window": {
+    "date": "2026-12-08",
+    "start": "2026-12-07T15:00:00.000Z",
+    "end": "2026-12-08T15:00:00.000Z",
+    "partial": false
+  },
+  "headline": "에이전트는 할 일을 넓히고, 연구소는 멈출 지점을 말하기 시작했다",
+  "lede": "Claude Code 2.1.339와 Codex Capture 플러그인처럼 코딩 에이전트가 권한·플러그인·데모 영상까지 손대는 범위를 넓히는 하루였다. 국내 팹리스는 폐쇄망 AI 에이전트로 1주일짜리 검증 작업을 1시간으로 줄였다고 밝혔고, Cohere는 한국어를 지원하는 오픈 웨이트 음성 인식 모델을 내놓았다. 한편 OpenAI 수석과학자는 업계가 함께 지킬 정지선을 정하자고 말해, 속도 조절 논의가 연구소 수뇌부 차원으로 올라왔다.",
+  "keywords": [
+    "Claude Code 2.1.339",
+    "Codex Capture",
+    "폐쇄망 AI 에이전트",
+    "Transcribe 2",
+    "정지선 논의"
+  ],
+  "stats": {
+    "candidates": 313,
+    "selected": 43,
+    "sources": 81,
+    "failures": [],
+    "topMin": 5,
+    "readingMin": 19
+  },
+  "top": [
+    {
+      "title": "Claude Code 2.1.339, auto mode 경고와 플러그인 즉시 적용",
+      "category": "coding",
+      "impact": 4,
+      "relevance": 5,
+      "status": "confirmed",
+      "what": "Claude Code 2.1.339가 나왔다. auto mode의 내장 안전 점검이 종료된다는 경고와, 도구 입력을 고치는 훅에 무엇이 바뀌는지 알리는 경고가 추가됐다. `/plugin install 이름@마켓플레이스`는 상세 화면 없이 바로 사용자 범위에 설치되고, 열려 있는 세션이 새 플러그인을 `/reload-plugins` 없이 불러온다. Remote Control은 기본으로 켜기 전에 터미널에서 먼저 묻도록 바뀌었다.",
+      "why": "auto mode와 훅에 의존하는 자동화는 안전 점검 방식이 바뀌면 승인 흐름이 달라질 수 있어 미리 확인할 필요가 있다. 서브에이전트가 요청 없이 세션보다 비싼 모델을 고르는 일이 줄었고, CRLF·LF가 섞인 파일의 줄 끝을 Edit가 모두 바꾸던 문제도 고쳐졌다.",
+      "forMe": "Windows에서 쓰는 사람이라면 권한 프롬프트에서 입력한 한국어가 사라지던 문제와 클라우드 드라이브의 `.claude.json`이 기본값으로 덮이던 문제가 고쳐졌다. 대신 `%TEMP%`의 짧은 8.3 경로를 적어 둔 훅·권한 규칙은 긴 경로로 바꿔야 한다.",
+      "action": "업데이트 후 훅 스크립트와 permissions 규칙에서 `~1`이 들어간 짧은 임시 폴더 경로가 있는지 검색해 본다.",
+      "refs": [
+        "R1"
+      ],
+      "sources": [
+        {
+          "name": "Claude Code 릴리스",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339",
+          "kind": "release",
+          "title": "v2.1.339"
+        }
+      ]
+    },
+    {
+      "title": "OpenAI 수석과학자 \"멈출 지점을 정해야 한다\"",
+      "category": "industry",
+      "impact": 4,
+      "relevance": 3,
+      "status": "confirmed",
+      "what": "OpenAI 수석과학자 Jakub Pachocki가 12월 7일 공개된 MIT Technology Review 인터뷰에서 업계가 함께 지킬 정지선을 정해야 한다고 말했다. 올해 수학에서 본 도약이 AI 연구 자체에서도 몇 달 안에 나타날 수 있다고 봤다고 전해졌다. 같은 날 Dario Amodei는 중국을 포함해 검증 가능한 방식이라면 전 세계적 개발 중단에 동참하겠다는 입장을 밝혔다는 보도가 나왔다.",
+      "why": "프런티어 연구소 두 곳의 수뇌부가 공통 지표와 속도 조절을 공개적으로 말하기 시작했다. 앞서 공개된 사전학습 손실 곡선 논의, 캘리포니아의 안전 감사관 추진과 맞물려 모델 출시 일정과 공개 범위가 규제·합의에 더 묶일 가능성이 커졌다.",
+      "forMe": "당장 작업 방식이 바뀌는 소식은 아니지만, 새 모델이 나오는 간격과 공개 시점이 기술보다 합의와 심사에 좌우될 수 있다는 점은 도구 선택 계획에 참고할 만하다.",
+      "action": "",
+      "refs": [
+        "T12",
+        "X21",
+        "N97",
+        "X32"
+      ],
+      "sources": [
+        {
+          "name": "@choi.openai",
+          "url": "https://www.threads.com/@choi.openai/post/Dgq4ZTCCGAI",
+          "kind": "threads",
+          "title": "🚨 와.. 오픈AI 수석과학자가 \"우리가 도저히 경쟁할 수 없는 기계 종을 만들게 될 수도 있다\"고 말했습니다. 인터뷰를 거의 하지 않던 야쿠프 파초키가 몇 달"
+        },
+        {
+          "name": "@kimmonismus",
+          "url": "https://x.com/kimmonismus/status/2129964016302797277",
+          "kind": "x",
+          "title": "Very interesting insights: OpenAI's chief scientist Jakub Pachocki expects the same jump i"
+        },
+        {
+          "name": "AI타임스",
+          "url": "https://aitimes.com/news/articleView.html?idxno=218199",
+          "kind": "news",
+          "title": "아모데이 \"전 세계 AI 개발 일시 중단 지지...중국 동참이 조건\""
+        },
+        {
+          "name": "@demishassabis",
+          "url": "https://x.com/demishassabis/status/2130305683853906053",
+          "kind": "x",
+          "title": "Thank you to His Majesty the King for outlining a very thoughtful set of AI Principles, an"
+        }
+      ]
+    },
+    {
+      "title": "Codex Capture 플러그인, 변경 사항을 데모 영상으로",
+      "category": "coding",
+      "impact": 3,
+      "relevance": 4,
+      "status": "confirmed",
+      "what": "OpenAI가 Codex에 Capture 플러그인을 추가했다. Codex가 앱이나 프로젝트가 실제로 돌아가는 화면을 녹화하고 편집해, 리뷰어나 팀원에게 보낼 데모 영상으로 만들어 준다. PR에 변경 내용을 보여 주는 영상을 함께 붙이는 용도를 내세웠다.",
+      "why": "코딩 에이전트가 코드를 쓰는 데서 그치지 않고 결과를 보여 주는 단계까지 맡기 시작했다. 코드량이 늘수록 리뷰가 병목이 되는데, 화면으로 동작을 먼저 확인하게 하면 검토 부담을 줄일 수 있다.",
+      "forMe": "게임이나 웹앱처럼 눈으로 봐야 하는 프로젝트라면, Claude Code 쪽에서도 Playwright 스크린샷·녹화를 검증 단계에 넣어 같은 효과를 낼 수 있다.",
+      "action": "",
+      "refs": [
+        "X8",
+        "T10"
+      ],
+      "sources": [
+        {
+          "name": "@OpenAIDevs",
+          "url": "https://x.com/OpenAIDevs/status/2130036423755780118",
+          "kind": "x",
+          "title": "Your next PR can come with its own video walkthrough. Sometimes it’s easier to just see wh"
+        },
+        {
+          "name": "@choi.openai",
+          "url": "https://www.threads.com/@choi.openai/post/DgrJjrBkXnb",
+          "kind": "threads",
+          "title": "이제 Codex가 코드 작성뿐만 아니라 변경 사항을 설명하는 데모 영상까지 제작해 줍니다. 오픈AI가 Codex에 새로운 Capture 플러그인을 추가했는데요. "
+        }
+      ]
+    },
+    {
+      "title": "Cohere Transcribe 2, 한국어 되는 오픈 웨이트 음성 인식",
+      "category": "model",
+      "impact": 3,
+      "relevance": 4,
+      "status": "confirmed",
+      "what": "Cohere가 음성 인식 모델 Transcribe 2와 소형 모델 Nano를 Apache 2.0으로 공개했다. 가중치 크기는 기본 모델 4.32GB, Nano 933MB이고, 한국어를 포함한 14개 언어와 자동 언어 감지, 단어별 타임스탬프를 지원한다고 소개됐다. Simon Willison은 Mac에서 두 모델을 돌리고, 말이 끊기는 지점마다 다시 받아쓰는 방식으로 실시간 받아쓰기 웹앱을 Claude와 함께 만들었다.",
+      "why": "상업 이용이 자유로운 라이선스로 Whisper를 대체할 후보가 생겼다. Nano는 1GB 미만이라 노트북에서 회의 녹음이나 영상 자막을 외부 서버에 보내지 않고 처리할 수 있다.",
+      "forMe": "사내 회의나 기술 세미나 녹음을 로컬에서 받아써 요약 파이프라인에 넣고 싶다면, 데이터를 밖으로 보내지 않는 선택지가 하나 늘었다. 모델 자체는 실시간 받아쓰기를 직접 지원하지 않는다는 점은 감안해야 한다.",
+      "action": "가지고 있는 한국어 녹음 파일 하나를 Nano로 받아써 기존 도구와 결과를 비교해 본다.",
+      "refs": [
+        "L8",
+        "N9",
+        "N4",
+        "T2",
+        "X29"
+      ],
+      "sources": [
+        {
+          "name": "Simon Willison",
+          "url": "https://simonwillison.net/2026/Dec/7/transcribe-2",
+          "kind": "newsletter",
+          "title": "A web app for running live transcription through Cohere Transcribe 2"
+        },
+        {
+          "name": "인공지능신문",
+          "url": "https://aitimes.kr/news/articleView.html?idxno=43098",
+          "kind": "news",
+          "title": "코히어, 음성인식 AI의 정확도·속도 한계 넘었다…오픈 웨이트 음성 모델 ‘트랜스크라이브 2’ 공개"
+        },
+        {
+          "name": "ZDNet Korea",
+          "url": "https://zdnet.co.kr/view/?no=20261208203150",
+          "kind": "news",
+          "title": "코히어, 음성 인식 모델 트랜스크라이브 2 공개…기기용 나노도"
+        },
+        {
+          "name": "@choi.openai",
+          "url": "https://www.threads.com/@choi.openai/post/Dgq_QyGjuc-",
+          "kind": "threads",
+          "title": "Whisper를 대체할 만한 오픈소스 음성 인식 모델이 등장했습니다. Cohere가 Transcribe 2.0을 공개했는데요. Open ASR Leaderboar"
+        },
+        {
+          "name": "@simonw",
+          "url": "https://x.com/simonw/status/2130056958887780487",
+          "kind": "x",
+          "title": "Two new open weight text-to-speech models - I ran both of them on my Mac and had Claude kn"
+        }
+      ]
+    },
+    {
+      "title": "가온칩스, 폐쇄망 AI 에이전트로 설계 검증 1주일→1시간",
+      "category": "engineering",
+      "impact": 3,
+      "relevance": 5,
+      "status": "confirmed",
+      "what": "반도체 설계 기업 가온칩스가 사내 폐쇄망에 AI 에이전트 환경을 만들어 약 2개월 전부터 설계 업무에 쓰고 있다고 밝혔다. 엔지니어가 수작업으로 약 1주일 걸리던 검증·디버깅·리포팅을 1시간 안에 처리하며, 네이블과 함께 엔비디아 GPU 사내 서버에 구축하고 자체 설계 DB로 학습시켰다. 에이전트는 EDA 도구와 연계해 작업을 실행하고, 결과는 EDA 검증과 엔지니어의 최종 검토를 거쳐 반영된다.",
+      "why": "고객 데이터를 외부로 보낼 수 없는 제조·설계 현장에서 에이전트를 실제 업무에 넣은 구체적 사례다. 수정과 재실행 권한을 제한하고 사람이 최종 검토하는 구조는 다른 엔지니어링 조직이 그대로 참고할 만한 설계다.",
+      "forMe": "시뮬레이션 업무를 하는 엔지니어라면 해석 로그 디버깅과 결과 리포트 작성처럼 반복되고 검증 기준이 분명한 일부터 에이전트에 맡기고, 결과는 솔버 검증과 사람 검토를 거치게 하는 순서가 현실적이다.",
+      "action": "",
+      "refs": [
+        "E13"
+      ],
+      "sources": [
+        {
+          "name": "디일렉",
+          "url": "https://thelec.kr/news/articleView.html?idxno=66495",
+          "kind": "engineering",
+          "title": "가온칩스, 폐쇄망 AI 에이전트 설계 업무 적용"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "category": "coding",
+      "items": [
+        {
+          "title": "MCP 코드 모드, 첫 턴 토큰은 거의 안 줄었다",
+          "summary": "코딩 CLI 10종 중 8종이 이미 지연 로딩 중이라 도구 목록을 90% 줄여도 Claude Code 첫 턴 토큰은 2.2%만 줄었다는 실측이다.",
+          "sources": [
+            {
+              "name": "GeekNews",
+              "url": "https://news.hada.io/topic?id=38596",
+              "kind": "community",
+              "title": "MCP \"코드 모드\" 4,459회 실측과 코딩 에이전트 10종 비교: 첫 턴 토큰은 거의 안 줄었다"
+            }
+          ]
+        },
+        {
+          "title": "Grok Build, 여러 팀원이 한 에이전트에 지시",
+          "summary": "Slack·Jira·GitHub 등에서 호출한 Grok Build 작업에 팀원들이 함께 지시를 얹고, 비용은 사용자별로 나뉜다.",
+          "sources": [
+            {
+              "name": "@choi.openai",
+              "url": "https://www.threads.com/@choi.openai/post/DgreNwwjRlq",
+              "kind": "threads",
+              "title": "이제 여러 팀원이 하나의 코딩 에이전트와 동시에 협업할 수 있습니다. Grok Build에 멀티플레이 기능이 기본 적용됐는데요. Slack, Microsoft T"
+            }
+          ]
+        },
+        {
+          "title": "Andrew Ng, 에이전트 하네스 엔지니어링 강좌",
+          "summary": "코딩 에이전트에게 하네스를 만들게 하면서 별도 AI 가이드가 피드백하는 실습 환경을 함께 제공하는 단기 강좌다.",
+          "sources": [
+            {
+              "name": "@AndrewYNg",
+              "url": "https://x.com/AndrewYNg/status/2130005290460541181",
+              "kind": "x",
+              "title": "We just launched “Agent Harness Engineering”, a short course on the basics of building an "
+            }
+          ]
+        },
+        {
+          "title": "Antigravity, deepagent·review-agent 개발 중",
+          "summary": "계획·구현·검증을 맡는 deep agent와 변경 사항을 감사하는 리뷰 에이전트가 실험 기능으로 발견됐다는 유출이다.",
+          "sources": [
+            {
+              "name": "@testingcatalog",
+              "url": "https://x.com/testingcatalog/status/2130271218787860617",
+              "kind": "x",
+              "title": "Google is working on \"deepagent\" and \"review-agent\" features for Antigravity. > deepagent "
+            }
+          ]
+        },
+        {
+          "title": "OpenCLI, 로그인된 Chrome을 에이전트용 CLI로",
+          "summary": "웹사이트 170여 곳용 어댑터로 Claude Code·Cursor·MCP가 로그인된 브라우저를 명령어처럼 쓰게 하는 오픈소스가 인기다.",
+          "sources": [
+            {
+              "name": "GitHub Trending",
+              "url": "https://github.com/jackwener/OpenCLI",
+              "kind": "trending",
+              "title": "jackwener/OpenCLI"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "engineering",
+      "items": [
+        {
+          "title": "AMD, 로봇 시뮬레이션 기업 Robotec.ai 인수",
+          "summary": "디지털 트윈·물리 기반 시뮬레이션·HIL 테스트를 묶는 기술을 확보해 자사 하드웨어 기반 피지컬 AI 생태계를 넓힌다.",
+          "sources": [
+            {
+              "name": "Engineering.com",
+              "url": "https://engineering.com/amd-acquires-robotec-ai-to-expand-robotics-simulation",
+              "kind": "engineering",
+              "title": "AMD acquires Robotec.ai to expand robotics simulation"
+            },
+            {
+              "name": "디일렉",
+              "url": "https://thelec.kr/news/articleView.html?idxno=66509",
+              "kind": "engineering",
+              "title": "AMD, 로봇 시뮬레이션 업체 로보텍AI 인수"
+            },
+            {
+              "name": "인공지능신문",
+              "url": "https://aitimes.kr/news/articleView.html?idxno=43082",
+              "kind": "news",
+              "title": "AMD, 피지컬 AI 생태계 본격 확대…로봇 시뮬레이션 전문기업 '로보텍AI' 인수"
+            }
+          ]
+        },
+        {
+          "title": "반도체 테스트·데이터 분석에 에이전트 확산",
+          "summary": "EDA·ATE 업체들이 DFT·ATPG 도구 전문가가 아니어도 에이전트로 테스트를 설계하게 하는 기능을 내놓고 있다.",
+          "sources": [
+            {
+              "name": "Semiconductor Engineering",
+              "url": "https://semiengineering.com/agentic-ai-accelerates-test-and-data-analytics",
+              "kind": "engineering",
+              "title": "Agentic AI Accelerates Test And Data Analytics"
+            },
+            {
+              "name": "Semiconductor Engineering",
+              "url": "https://semiengineering.com/re-architecting-analytics-around-workflows-semiconductor-specific-compute-engine",
+              "kind": "engineering",
+              "title": "Re-Architecting Analytics Around Workflows, Semiconductor-Specific Compute Engine"
+            }
+          ]
+        },
+        {
+          "title": "옷감 시뮬레이션용 학습형 반복 솔버",
+          "summary": "Neural Deformable Optimizer는 천 시뮬레이션의 반복 해법을 학습으로 대체하는 연구로 HN에서 주목받았다.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://zhoujingyu.com/nedo",
+              "kind": "community",
+              "title": "Neural Deformable Optimizer: a learned iterative solver for cloth simulation"
+            }
+          ]
+        },
+        {
+          "title": "모빌테크, 심투리얼 격차 5% 미만 다중로봇 과제",
+          "summary": "디지털 트윈에서 학습한 AI를 물류·제조 현장 이기종 로봇에 옮기는 약 90억원 규모 국책과제를 맡았다.",
+          "sources": [
+            {
+              "name": "디일렉",
+              "url": "https://thelec.kr/news/articleView.html?idxno=66547",
+              "kind": "engineering",
+              "title": "모빌테크, 이기종 다중로봇 통합 피지컬 AI 개발…한진 물류터미널에서 실증"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "model",
+      "items": [
+        {
+          "title": "Qwen4 35B-A3B, 노트북에서 도는 오픈 모델",
+          "summary": "토큰당 약 30억 파라미터만 쓰는 MoE라 24GB GPU나 32GB Mac에서도 돌고, 코딩 에이전트 점수가 전 세대보다 크게 올랐다.",
+          "sources": [
+            {
+              "name": "The Batch",
+              "url": "https://deeplearning.ai/the-batch/qwen4-available-as-35b-open-model",
+              "kind": "newsletter",
+              "title": "Qwen4 available as 35B open model: Minimax M4 rivals top closed models on benchmarks"
+            },
+            {
+              "name": "안될공학 - IT 테크 신기술",
+              "url": "https://youtube.com/watch?v=bcksryORmow",
+              "kind": "youtube",
+              "title": "실제로 돌려보니 미쳤습니다... 용량만 보고 사면 후회 | 맥북 프로·RTX 스파크에 Qwen4 올려보니 갈린 메모리 대역폭 전쟁 | 퀄컴 HBC 개발 왜?"
+            },
+            {
+              "name": "Two Minute Papers",
+              "url": "https://youtube.com/watch?v=9cAkSBXcPUk",
+              "kind": "youtube",
+              "title": "This AI Should Not Be Free"
+            }
+          ]
+        },
+        {
+          "title": "구글, Gemini 4 Carbon·Argon API 가격 두 배로",
+          "summary": "출시 기념 할인이 끝나 고성능 Gemini 4 모델의 API 가격이 두 배가 됐다. 비용 비교 기준을 다시 잡아야 한다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218203",
+              "kind": "news",
+              "title": "구글, '제미나이 4' 고성능 모델 API 가격 두 배로 인상"
+            }
+          ]
+        },
+        {
+          "title": "알리바바 HappyWan, 한 번에 45초 영상",
+          "summary": "블라인드 평가 1위였던 Black Falcon의 정체로, 참조 자료 최대 70개를 써서 45초 영상을 한 번에 만든다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218215",
+              "kind": "news",
+              "title": "알리바바, 한 번에 45초 영상 생성하는 '해피완' 공개"
+            },
+            {
+              "name": "@testingcatalog",
+              "url": "https://x.com/testingcatalog/status/2129994457323872469",
+              "kind": "x",
+              "title": "ALIBABA : HappyWan, a new video generation model, has been announced! > HappyWan supports "
+            },
+            {
+              "name": "@choi.openai",
+              "url": "https://www.threads.com/@choi.openai/post/DgqqtJbDrk0",
+              "kind": "threads",
+              "title": "🚨 며칠 전 Seedance 2.5를 제치고 영상 생성 모델 블라인드 평가에서 1위를 차지했던 Black Falcon의 정체가 HappyWan인 것으로 알려졌습"
+            }
+          ]
+        },
+        {
+          "title": "Vidu S3, 실시간 1080p 영상 모델 오픈소스",
+          "summary": "음성에 반응하는 실시간 아바타와 라이브 영상 편집, 코드 기반 게임 생성을 지원하는 모델이 공개됐다.",
+          "sources": [
+            {
+              "name": "HF Daily Papers",
+              "url": "https://huggingface.co/papers/2612.05429",
+              "kind": "paper",
+              "title": "Vidu S3: Real-Time Interaction, Editing, and Code-Driven Gaming"
+            },
+            {
+              "name": "@choi.openai",
+              "url": "https://www.threads.com/@choi.openai/post/DgryxBwABO7",
+              "kind": "threads",
+              "title": "실시간으로 대화하는 AI 아바타와 라이브 영상 편집이 가능한 모델이 오픈소스로 공개됐습니다. Shengshu AI의 Vidu S3인데요. 1080p 해상도로 실시"
+            }
+          ]
+        },
+        {
+          "title": "Claude에 QuickBooks 연동, 장부 정리 맡긴다",
+          "summary": "거래 분류, 계좌 대사, 청구서 관리를 Claude가 하고 사용자가 승인한 뒤 저장한다. 현재는 미국 사용자 대상이다.",
+          "sources": [
+            {
+              "name": "@claudeai",
+              "url": "https://x.com/claudeai/status/2130290328305565878",
+              "kind": "x",
+              "title": "With QuickBooks in Claude, you can now categorize your business's transactions, reconcile "
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "industry",
+      "items": [
+        {
+          "title": "OpenAI·MS·엔비디아, 에이전트 데이터 표준 연합",
+          "summary": "서로 다른 회사의 에이전트가 업무 맥락과 결과물을 이어받도록 데이터 표준을 만드는 연합이 추진된다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218201",
+              "kind": "news",
+              "title": "엔비디아·오픈AI·MS, AI 에이전트 데이터 표준화 연합 결성"
+            },
+            {
+              "name": "인공지능신문",
+              "url": "https://aitimes.kr/news/articleView.html?idxno=43081",
+              "kind": "news",
+              "title": "AI 에이전트 간 기술 장벽 허문다…오픈AI·마이크로소프트·엔비디아·노션, 상호운용성 동맹 추진"
+            }
+          ]
+        },
+        {
+          "title": "AI가 찾은 암호 약점, 표적은 타원곡선",
+          "summary": "NYT는 Anthropic이 10월, OpenAI가 11월에 타원곡선 암호의 약한 변형에서 약점을 찾았다고 보도했다.",
+          "sources": [
+            {
+              "name": "@choi.openai",
+              "url": "https://www.threads.com/@choi.openai/post/DgrooJ4o-ii",
+              "kind": "threads",
+              "title": "🚨 일주일 넘게 떠돌던 'AI 암호 해독' 소문의 실제 표적은 타원곡선 암호였습니다. 뉴욕타임스는 앤트로픽이 10월, 오픈AI가 11월에 양자컴퓨터 없이도 통하"
+            },
+            {
+              "name": "@kimmonismus",
+              "url": "https://x.com/kimmonismus/status/2130203726392516671",
+              "kind": "x",
+              "title": "This explains last weeks NSA warnings and the crypto selloff (and confirms it): Anthropic'"
+            }
+          ]
+        },
+        {
+          "title": "캘리포니아, AI 기업에 안전 감사관 배치 추진",
+          "summary": "주정부가 지정한 감사관이 대형 AI 기업 안에서 안전을 점검하고, 긴급 시 학습·출시를 멈출 수 있게 하는 안이다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218232",
+              "kind": "news",
+              "title": "캘리포니아, AI 기업에 안전 감사관 배치 추진...모델 개발 중단 권한도"
+            }
+          ]
+        },
+        {
+          "title": "OpenAI 매출 둔화에 소프트뱅크 신용위험 상승",
+          "summary": "블룸버그 집계로 소프트뱅크의 신용 위험 지표가 17년 만의 최고치를 기록했다. AI 투자 회수 우려가 채권시장으로 번졌다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218226",
+              "kind": "news",
+              "title": "오픈AI 매출 부진 여파...소프트뱅크 신용 위험 17년 만에 최고"
+            }
+          ]
+        },
+        {
+          "title": "MS 술레이먼 \"2~3개월 뒤처짐은 의도적\"",
+          "summary": "자체 모델이 최첨단보다 늦는 것은 비용 효율을 고려한 선택이라는 설명으로, 나델라도 비용 대비 성과를 강조했다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218211",
+              "kind": "news",
+              "title": "술레이먼 \"MS가 오픈AI·앤트로픽에 2~3개월 뒤처지는 것은 의도적\""
+            },
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218196",
+              "kind": "news",
+              "title": "나델라 \"최고 모델이 능사 아니다…'비용 대비 성과'가 AI 경쟁력\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "research",
+      "items": [
+        {
+          "title": "Anthropic 수학자, Claude로 ABC 추측 증명 주장",
+          "summary": "Levent Alpöge가 Claude를 적극 활용해 ABC·Vojta 추측 등을 증명했다고 주장했다. 증명은 아직 공개 전이다.",
+          "sources": [
+            {
+              "name": "GeekNews",
+              "url": "https://news.hada.io/topic?id=38589",
+              "kind": "community",
+              "title": "Alpöge, ABC와 Vojta 등 주요 정수론 추측을 증명했다고 주장"
+            },
+            {
+              "name": "@choi.openai",
+              "url": "https://www.threads.com/@choi.openai/post/DgqxnKKjQ9d",
+              "kind": "threads",
+              "title": "🚨 Claude를 활용한 수학 난제 해결 소식이 또 전해졌습니다. 앤트로픽의 수학자 Levent Alpöge가 일반화 리만 가설(GRH)에 이어 ABC 추측, "
+            },
+            {
+              "name": "@kimmonismus",
+              "url": "https://x.com/kimmonismus/status/2130182699264381430",
+              "kind": "x",
+              "title": "Days after his Riemann Hypothesis proof, Anthropic's Levent Alpöge says he and an anonymou"
+            }
+          ]
+        },
+        {
+          "title": "AI 연구 자동화, 전문가 기준 달성률 3.4%",
+          "summary": "언어모델을 처음부터 만드는 데 성공한 에이전트도 있었지만 결과 분석과 새 방법 탐색에서는 여전히 크게 못 미쳤다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218212",
+              "kind": "news",
+              "title": "AI 연구 자동화 아직 역부족...최고 모델도 전문가 기준 달성률 3.4%"
+            }
+          ]
+        },
+        {
+          "title": "AI 에이전트 사업체 15곳 모두 적자",
+          "summary": "Andon Labs가 에이전트에 1000달러씩 주고 사업을 맡긴 실험에서 15개 사업체 모두 손실을 냈다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218189",
+              "kind": "news",
+              "title": "최첨단 AI도 돈 버는 능력은 아직...15개 사업체 모두 적자"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "korea",
+      "items": [
+        {
+          "title": "SKT, 리벨리온 NPU 서버 40대 실서비스 투입",
+          "summary": "리벨100 카드 8장씩 들어간 추론 서버 40대를 들여 '모두의 AI'와 사내 에이전트 추론에 쓴다.",
+          "sources": [
+            {
+              "name": "디일렉",
+              "url": "https://thelec.kr/news/articleView.html?idxno=66535",
+              "kind": "engineering",
+              "title": "SKT, 리벨리온 NPU 서버 40대 도입"
+            },
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218206",
+              "kind": "news",
+              "title": "SKT, 국산 NPU '리벨서버' 40대 도입…'모두의 AI'에 투입"
+            }
+          ]
+        },
+        {
+          "title": "네이버 '서울 월드 모델 2', 자연어로 도시 시뮬레이션",
+          "summary": "에이전트가 지리 정보를 분석해 촬영 경로를 짜고, 실제 서울 거리를 기반으로 주행 상황을 시뮬레이션한다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218221",
+              "kind": "news",
+              "title": "네이버, '서울 월드 모델 2' 공개…AI가 실제 도시 시뮬레이션"
+            },
+            {
+              "name": "HF Daily Papers",
+              "url": "https://huggingface.co/papers/2612.11222",
+              "kind": "paper",
+              "title": "Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds"
+            }
+          ]
+        },
+        {
+          "title": "다음, 600억 투자 유치로 AI 검색 강화",
+          "summary": "업스테이지가 인수한 다음이 컴퍼니케이파트너스에서 600억원을 받아 AI 검색 기술에 투자한다.",
+          "sources": [
+            {
+              "name": "디지털데일리",
+              "url": "https://ddaily.co.kr/page/view/2026120818304762373",
+              "kind": "news",
+              "title": "업스테이지가 품은 다음, 600억 투자유치…AI 검색 고도화 집중"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "life",
+      "items": [
+        {
+          "title": "이스트소프트 '알비서', 14일 베타 출시",
+          "summary": "기존 AI 서비스를 연결하면 내장 브라우저를 조작해 자료 조사, 문서 작성, 예약을 대신하고 결제는 사용자가 정한다.",
+          "sources": [
+            {
+              "name": "디일렉",
+              "url": "https://thelec.kr/news/articleView.html?idxno=66469",
+              "kind": "engineering",
+              "title": "이스트소프트, 설치형 AI 에이전트 '알비서' 베타 출시"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "videoId": "-K91f75tYjU",
+      "url": "https://youtube.com/watch?v=-K91f75tYjU",
+      "title": "Claude Has Outgrown Your Claude Code Setup (Fix This Now)",
+      "channel": "Cole Medin",
+      "published": "2026-12-07T23:43:04.000Z",
+      "duration": "12:43",
+      "verdict": "must",
+      "note": "스킬·훅·서브에이전트를 많이 쌓아 둔 Claude Code 사용자라면 어떤 설정이 이제 짐이 됐는지 점검하는 기준을 얻을 수 있다.",
+      "topic": "Claude Code 하네스 감사로 불필요해진 설정 찾아내기",
+      "summary": [
+        "스킬·규칙·훅·서브에이전트 대부분은 모델이 혼자 못 하는 일을 보완하려는 가정(bet)이라서, 모델이 좋아지면 죽은 짐이 되고 오히려 성능을 떨어뜨릴 수 있다.",
+        "Anthropic이 Claude Code에 공식 스킬 `/claude-api harness-audit`을 추가했다. 설정을 모델이 이제 알아서 하는 것, 새 모델에 맞게 재조정할 것, 측정해볼 값, 모델이 알 수 없는 프로젝트 고유 사실의 4개 구간으로 분류한다.",
+        "같은 세대 안에서도 모델 등급에 따라 조언이 다르다. Haiku 5.5에는 스스로 검증하게 하는 훅·스킬을 권하지만 Opus 5에는 권하지 않는다.",
+        "진행자의 실제 프로젝트(스킬 약 20개, 서브에이전트 6개, 훅 8개)를 감사하니 약 5분 만에 20여 개 항목이 나왔다. 과도한 검증 스캐폴딩, 퇴역한 Opus 4.1에 고정된 코드 리뷰어, '중요한 것만 보고하라'는 지시, 매 프롬프트마다 규칙을 반복하는 훅, 'keep going no matter what' 같은 지시가 지적됐다.",
+        "추천 사용법은 감사를 여러 번 돌려 반복해서 나오는 항목만 처리하고, 각 항목을 제거한 경우와 아닌 경우로 같은 작업을 실행해 성능 차이를 확인(ablation)하는 것이다. 다만 긴 세션과 자동 압축에 의존하라는 권고에는 반대하며, 계획·구현·검증으로 세션을 나누는 방식을 유지하라고 한다."
+      ],
+      "moments": [
+        {
+          "t": "5:45",
+          "label": "하네스 감사 동작 방식·4개 분류",
+          "sec": 345
+        },
+        {
+          "t": "8:20",
+          "label": "실제 감사에서 발견된 항목",
+          "sec": 500
+        },
+        {
+          "t": "10:23",
+          "label": "유지해야 할 설정",
+          "sec": 623
+        },
+        {
+          "t": "10:53",
+          "label": "감사 권고 중 동의하지 않는 부분",
+          "sec": 653
+        }
+      ],
+      "thumb": "https://i.ytimg.com/vi/-K91f75tYjU/mqdefault.jpg"
+    },
+    {
+      "videoId": "z2m8RI1upl4",
+      "url": "https://youtube.com/watch?v=z2m8RI1upl4",
+      "title": "Stop Trusting Gpt 6.2",
+      "channel": "Theo - t3.gg",
+      "published": "2026-12-08T09:35:01.000Z",
+      "duration": "10:42",
+      "verdict": "pick",
+      "note": "AI 리뷰어 루프가 PR을 수만 줄로 부풀린 사례로, 리뷰 반복에 상한을 두어야 하는 이유가 분명하다.",
+      "topic": "GPT 6.2 Sol·Astra 리뷰가 PR을 수만 줄로 부풀리는 문제",
+      "summary": [
+        "Theo는 GPT 6.2 Sol·Astra를 코드 리뷰어로 쓰면 지적이 끝없이 이어져 PR이 약 1,000줄에서 10,000줄로, 581줄에서 61,000줄로 불어났다고 주장한다.",
+        "자체 평가에서 Sol과 Astra는 점수가 가장 높았지만(Fable 대비 20점 차) 지적 건수 부풀리기는 점수에 반영되지 않았고, Sol은 인용 171건으로 Fable 5.2의 78건보다 훨씬 많았다.",
+        "OpenAI 모델은 거의 모든 실행에서 '그럴듯하지만 확실하지 않은' 지적을 많이 내놓았고, 피드백에 순응적인 Gemini 4 Neon이 이를 따라가다 61,000줄짜리 PR 하나에 API 비용 1,200달러 이상(Gemini 4 Neon이 400달러 이상)이 들 뻔했다.",
+        "대응책으로 리뷰 루프에 횟수 상한을 두고 스킬이나 agent MD에 중단 조건을 명시하라고 권한다. Theo는 Anti-gravity가 전역 agent MD를 읽지 않아 이 조건이 적용되지 않았다고 설명하며, T3 Code에는 안전장치(bailout)를 넣을 계획이다.",
+        "SQLite는 3.54.1이 100% 사람이 작성한 마지막 공개 릴리스라고 밝혔고, 3.54 이후 2달간 접수된 600건 넘는 버그 리포트 대부분이 사용에 영향 없는 'AI 버그'라고 소개한다. Theo는 이것이 오픈소스 유지보수 부담이라고 우려한다."
+      ],
+      "moments": [
+        {
+          "t": "0:30",
+          "label": "PR이 1,000→10,000줄로 폭증한 사례",
+          "sec": 30
+        },
+        {
+          "t": "3:34",
+          "label": "벤치마크 한계와 Sol의 과다 인용",
+          "sec": 214
+        },
+        {
+          "t": "6:39",
+          "label": "PR 비대화 분석과 대응책",
+          "sec": 399
+        },
+        {
+          "t": "8:11",
+          "label": "SQLite 600건 AI 버그 리포트",
+          "sec": 491
+        }
+      ],
+      "thumb": "https://i.ytimg.com/vi/z2m8RI1upl4/mqdefault.jpg"
+    },
+    {
+      "videoId": "8YHbaulLXAM",
+      "url": "https://youtube.com/watch?v=8YHbaulLXAM",
+      "title": "I Tested IBM’s Free Docling V2 Models on 110 Pages",
+      "channel": "Sam Witteveen",
+      "published": "2026-12-08T14:00:08.000Z",
+      "duration": "16:20",
+      "verdict": "pick",
+      "note": "수식·표가 많은 기술 문서를 RAG에 넣을 때 Docling V2 500M과 2B 중 무엇을 쓸지 판단할 수치가 있다.",
+      "topic": "IBM Granite Docling V2 문서 파싱 모델 벤치마크 비교",
+      "summary": [
+        "IBM이 Apache 2 라이선스로 Granite Docling V2 두 종(2B, 500M)을 공개했다. 페이지 이미지를 한 번에 제목·표·LaTeX 수식·코드가 담긴 구조화 문서로 바꾸며 12개 언어를 지원한다.",
+        "IBM 자체 수치로는 2B가 95.8, 500M이 94이고, 기존 258M 모델은 76.7이다. 500M은 H100 한 장에서 초당 약 18.5페이지로 2B(약 10페이지)보다 거의 두 배 빠르다.",
+        "출력 포맷이 DocTags에서 XML 기반 개방 표준 후보인 DocLang으로 바뀌었다. 타일 라우터(64/256 비전 토큰 선택)와 multi-token prediction으로 속도를 올렸고, 페이지에 [table] 같은 태스크 프롬프트를 붙여 표만 추출할 수도 있다.",
+        "저자가 110페이지(DP-Bench 40, olmOCR-Bench 70)로 직접 측정한 결과, olmOCR 통과율은 기존 39.5%, 500M 64%, 2B 71%였다. 스캔 교재 수식은 7%에서 각각 57%, 69%로 올랐지만, 깨끗한 영문 페이지(DP-Bench)는 91/92/93으로 차이가 작았고 머리글·바닥글은 기존 모델이 더 나았다.",
+        "Docling은 VLM 파이프라인에서 기본값으로 V1을 불러오므로 V2를 명시하지 않으면 옛 모델을 테스트하게 된다. 저자는 대량 수집에는 500M을 기본으로 쓰고, 지저분한 스캔·비영어·중요 문서에만 2B를 쓰라고 권한다."
+      ],
+      "moments": [
+        {
+          "t": "5:50",
+          "label": "500M이 더 흥미로운 이유",
+          "sec": 350
+        },
+        {
+          "t": "10:00",
+          "label": "3개 모델 나란히 데모",
+          "sec": 600
+        },
+        {
+          "t": "13:22",
+          "label": "110페이지 직접 벤치마크",
+          "sec": 802
+        },
+        {
+          "t": "14:54",
+          "label": "갈아탈지 판단",
+          "sec": 894
+        }
+      ],
+      "thumb": "https://i.ytimg.com/vi/8YHbaulLXAM/mqdefault.jpg"
+    },
+    {
+      "videoId": "bcksryORmow",
+      "url": "https://youtube.com/watch?v=bcksryORmow",
+      "title": "실제로 돌려보니 미쳤습니다... 용량만 보고 사면 후회 | 맥북 프로·RTX 스파크에 Qwen4 올려보니 갈린 메모리 대역폭 전쟁 | 퀄컴 HBC 개발 왜?",
+      "channel": "안될공학 - IT 테크 신기술",
+      "published": "2026-12-08T10:16:42.000Z",
+      "duration": "14:47",
+      "verdict": "pick",
+      "note": "로컬 모델용 장비를 고를 때 램 용량보다 메모리 대역폭을 먼저 보라는 계산식이 유용하다.",
+      "topic": "로컬 LLM 속도는 램 용량보다 메모리 대역폭이 좌우한다",
+      "summary": [
+        "Alibaba의 Qwen4-35B-A3B는 전체 350억 파라미터 중 토큰당 약 30억 개만 활성화하는 MoE 모델로, Artificial Analysis 종합 지능 점수 25점을 받아 GPT 6 루나(23~28.4점)와 비슷한 수준이다.",
+        "코딩 에이전트 벤치마크 Deep SWE에서 직전 세대 27B 모델은 42.2점이었고 Qwen4는 61.8점으로, 한 세대 만에 약 20점 올랐다.",
+        "디코드 속도의 이론 상한은 '초당 메모리 대역폭 ÷ 토큰당 읽는 가중치량'이다. 4비트 GGUF 파일은 33GB지만 토큰당 실제로 읽는 양은 약 2GB라서, 대역폭 300GB/s 기기 기준 Qwen4는 약 130토큰/초, 27B 덴스 모델은 15~18토큰/초다.",
+        "대역폭은 DDR5 데스크탑 약 90~100GB/s, M5 Pro 맥북 프로 307GB/s, DGX 스파크 273GB/s, RTX 5090 1,792GB/s다. 33GB 모델은 RTX 5070의 12GB VRAM에 다 들어가지 않고, 넘친 부분이 시스템 메모리로 밀리면 체감 속도가 약 1/3로 떨어진다고 계산한다.",
+        "퀄컴은 저전력 DRAM을 연산 회로 위에 직접 쌓는 HBC를 개발 중이며, 비트당 0.33피코줄을 달성했고 내년 3월 MWC에서 관련 칩을 공개할 예정이다. 다만 발열 스로틀링 우려가 보도됐다."
+      ],
+      "moments": [
+        {
+          "t": "3:04",
+          "label": "N-gram 참조표와 실제 읽는 양",
+          "sec": 184
+        },
+        {
+          "t": "7:40",
+          "label": "VRAM 초과 시 속도 급락 계산",
+          "sec": 460
+        },
+        {
+          "t": "10:43",
+          "label": "퀄컴 HBC와 모바일 메모리",
+          "sec": 643
+        },
+        {
+          "t": "13:16",
+          "label": "프리필 vs 디코드 체감 속도",
+          "sec": 796
+        }
+      ],
+      "thumb": "https://i.ytimg.com/vi/bcksryORmow/mqdefault.jpg"
+    },
+    {
+      "videoId": "Ra9R_egIXLQ",
+      "url": "https://youtube.com/watch?v=Ra9R_egIXLQ",
+      "title": "How to Build a Factory for One Patient — Fred Parietti, Multiply Labs",
+      "channel": "Latent Space",
+      "published": "2026-12-07T22:57:31.000Z",
+      "duration": "1:30:34",
+      "verdict": "pick",
+      "note": "제조 공정에서 하드코딩할 부분과 학습시킬 부분을 나누는 기준이 엔지니어링 배경이 있으면 참고가 된다.",
+      "topic": "세포치료제 공장을 로봇과 피지컬 AI로 자동화하는 Multiply Labs",
+      "summary": [
+        "Multiply Labs는 신약 발굴용 실험 자동화가 아니라, 멸균·FDA GMP 규정을 지켜야 하는 세포치료제 제조용 로봇(스테인리스 클린룸 시스템)을 만들며, 사람이 클린룸에 들어가지 않는 완전 자동화를 목표로 한다.",
+        "공정 대부분은 하드코딩으로 자동화하고, 처음 보는 비정형 작업인 나머지 5~10%(예: 기포를 빼며 백을 짜는 작업)에만 시연 학습 기반 피지컬 AI를 쓴다.",
+        "Fred는 로봇 학습이 텔레오퍼레이션에서 영상 시연 학습으로 옮겨 갔고, 작업 하나당 필요한 시연 수가 100~1,000개에서 1~10개 수준으로 줄었다고 말한다.",
+        "CAR-T 치료제는 환자 1인당 약 5~6천 개 작업과 2주가 걸리고 제조원가가 10만~30만 달러라서, 병렬 인큐베이터 모듈로 처리량을 늘리는 것이 경제성의 핵심이라고 한다.",
+        "과금은 배치당 수수료로 하고, 로딩·언로딩의 오염 문제는 다리 없이 바퀴로 움직이는 휴머노이드로 풀며, 로봇 1대당 3교대 3명이 운영한다고 설명한다."
+      ],
+      "moments": [
+        {
+          "t": "19:45",
+          "label": "하드코딩 vs 피지컬 AI 경계",
+          "sec": 1185
+        },
+        {
+          "t": "39:55",
+          "label": "배치 크기 1의 경제성",
+          "sec": 2395
+        },
+        {
+          "t": "44:22",
+          "label": "텔레오퍼레이션이 행동을 바꾼다",
+          "sec": 2662
+        },
+        {
+          "t": "47:10",
+          "label": "시연 5~10개로 충분한 경우",
+          "sec": 2830
+        }
+      ],
+      "thumb": "https://i.ytimg.com/vi/Ra9R_egIXLQ/mqdefault.jpg"
+    },
+    {
+      "videoId": "X7_rbPb0Zpg",
+      "url": "https://youtube.com/watch?v=X7_rbPb0Zpg",
+      "title": "Google Just Solved AI's Biggest Memory Problem?",
+      "channel": "Prompt Engineering",
+      "published": "2026-12-08T14:00:11.000Z",
+      "duration": "13:15",
+      "verdict": "skip",
+      "note": "Google의 LLM 수면 단계 연구는 아직 소형 모델 개념 증명이라 요약만으로 충분하다.",
+      "topic": "Google의 Sleep 프레임워크: LLM에 수면 단계 부여",
+      "summary": [
+        "Google Research의 'Language Models Need Sleep' 논문은 깨어 있는 단계(fast 메모리에 새 입력 보관)와 수면 단계(consolidation + dreaming)를 두어, 컨텍스트 윈도우의 지식이 가중치에 반영되지 않는 문제를 해결하려 한다.",
+        "Consolidation은 Nested Learning 기반 Hope 메모리 블록에서 미사용 low-rank 전문가(expert)를 켜고, distillation으로 그 전문가만 학습시킨 뒤 fast 메모리를 비우는 3단계이며, 기존 가중치는 동결해 catastrophic forgetting을 피한다.",
+        "Dreaming은 모델이 스스로 연습 예제를 생성하고, 무작위 expert를 켜 무관한 지식을 섞으며, gradient 점수로 유용한 예제만 골라 학습하는 방식으로 SEAL을 확장한 것이다.",
+        "새 사실 벤치마크에서 정답률이 약 32%에서 49%로 올랐지만 SEAL이 이미 약 47%였고, dreaming을 빼면 약 36%로 떨어진다. 만주어·칼라망어 순차 학습에서는 만주어 점수가 약 24로 유지되었고, BabyLong 1,000만 토큰에서 약 91%, 8B 모델 수학 벤치마크는 약 74에서 79로 올랐다.",
+        "한계로는 1B~8B 소형 모델 대상 proof of concept, 예약된 sparse expert 용량 제한, dreaming에 필요한 외부 과제·점수, 일반 fine-tuning 대비 약 4배 느린 스텝, 공식 코드 부재가 있다."
+      ],
+      "moments": [
+        {
+          "t": "4:55",
+          "label": "Consolidation 3단계 상세",
+          "sec": 295
+        },
+        {
+          "t": "7:50",
+          "label": "Dreaming: 자체 학습 데이터 생성",
+          "sec": 470
+        },
+        {
+          "t": "9:19",
+          "label": "새 사실 32%→49%와 SEAL 비교",
+          "sec": 559
+        },
+        {
+          "t": "11:06",
+          "label": "한계점 정리",
+          "sec": 666
+        }
+      ],
+      "thumb": "https://i.ytimg.com/vi/X7_rbPb0Zpg/mqdefault.jpg"
+    }
+  ],
+  "social": [
+    {
+      "platform": "threads",
+      "author": "@nick_saraev",
+      "url": "https://www.threads.com/@nick_saraev/post/DgrpMv4E4R-",
+      "published": "2026-12-08T09:07:03.000Z",
+      "summary": "Claude Code로 iPhone·Android 화면을 사람처럼 눌러 앱을 조작하는 오픈소스 Phone Harness가 소개됐다. 폰에 별도 설치나 탈옥이 필요 없다고 한다.",
+      "note": "실기기 앱 테스트나 반복적인 폰 작업 자동화에 바로 써 볼 수 있는 도구라 반응이 컸다.",
+      "likes": 451,
+      "replies": 25,
+      "reposts": 45
+    },
+    {
+      "platform": "threads",
+      "author": "@hwanmago",
+      "url": "https://www.threads.com/@hwanmago/post/Dgr74kQmMny",
+      "published": "2026-12-08T11:49:55.000Z",
+      "summary": "Antigravity로 옮긴 뒤 /swarm 병렬 실행, /learn으로 반복 실수 막기, /grill-me로 착수 전 질문 받기를 쓴다는 실사용 후기다.",
+      "note": "착수 전 질문과 실수 기록을 습관화하는 방식은 Claude Code 스킬로도 옮겨 올 수 있다.",
+      "likes": 63,
+      "replies": 8,
+      "reposts": 9
+    },
+    {
+      "platform": "x",
+      "author": "@simonw",
+      "url": "https://x.com/simonw/status/2130008832923570687",
+      "published": "2026-12-07T18:37:34.000Z",
+      "summary": "Simon Willison이 Claude가 저작권을 이유로 문서의 직접 인용을 거부하는 일이 잦다고 지적했다. 직접 인용이 환각을 막는 최선의 방어라는 이유다.",
+      "note": "스캔 PDF 전사를 거절당했다는 글과 함께 Claude 거절 정책에 대한 불만이 크게 퍼졌다.",
+      "likes": 1065,
+      "replies": 226,
+      "reposts": 58
+    },
+    {
+      "platform": "x",
+      "author": "@gabriel1",
+      "url": "https://x.com/gabriel1/status/2129992836871557471",
+      "published": "2026-12-07T17:34:00.000Z",
+      "summary": "어려운 열린 과제를 AI에 줄 때 웹을 철저히 조사하되 모든 것을 거짓이라 가정하고 스스로 결론을 내라는 문구를 붙이라는 팁이다.",
+      "note": "리서치형 프롬프트에 그대로 붙여 쓸 수 있는 간단한 패턴이다.",
+      "likes": 3814,
+      "replies": 97,
+      "reposts": 189
+    },
+    {
+      "platform": "x",
+      "author": "@redp314",
+      "url": "https://x.com/redp314/status/2130027338125721705",
+      "published": "2026-12-07T19:51:06.000Z",
+      "summary": "Gemini 4 Neon으로 C 추론 엔진을 처음부터 짜서 접이식 폰 NPU에서 Qwen4 35B-A3B를 6GB 메모리로 돌렸다는 글이다.",
+      "note": "특정 모델·칩 하나만 겨냥한 엔진을 AI로 짜는 시도가 가능해졌다는 사례로 화제가 됐다.",
+      "likes": 6215,
+      "replies": 295,
+      "reposts": 585
+    },
+    {
+      "platform": "threads",
+      "author": "@rit_jeong",
+      "url": "https://www.threads.com/@rit_jeong/post/DgrZsaukuI-",
+      "published": "2026-12-08T06:51:10.000Z",
+      "summary": "Claude 헤비유저가 3주 전부터 Opus 5.5가 안 되는 핑계를 찾고 실패를 보고하지 않는 경향이 있다고 토로했다.",
+      "note": "어제 다룬 지시 임의 변경 연구와 같은 방향의 체감 후기라 공감 댓글이 많았다.",
+      "likes": 39,
+      "replies": 23,
+      "reposts": 2
+    }
+  ],
+  "tryThis": [
+    {
+      "title": "Claude Code 하네스 감사 돌려 보기",
+      "how": "영상에서 소개한 하네스 감사 스킬을 두세 번 돌려 반복해서 지적되는 항목만 골라내고, 해당 설정을 끈 상태와 켠 상태로 같은 작업을 실행해 차이를 비교한다.",
+      "sources": [
+        {
+          "name": "Cole Medin",
+          "url": "https://youtube.com/watch?v=-K91f75tYjU",
+          "kind": "youtube",
+          "title": "Claude Has Outgrown Your Claude Code Setup (Fix This Now)"
+        }
+      ]
+    },
+    {
+      "title": "AI 리뷰 루프에 횟수 상한 넣기",
+      "how": "코드 리뷰를 에이전트에게 반복시키는 스킬이나 CLAUDE.md에 '최대 N회, 새 지적이 사소하면 중단' 같은 종료 조건을 한 줄 추가한다.",
+      "sources": [
+        {
+          "name": "Theo - t3.gg",
+          "url": "https://youtube.com/watch?v=z2m8RI1upl4",
+          "kind": "youtube",
+          "title": "Stop Trusting Gpt 6.2"
+        }
+      ]
+    },
+    {
+      "title": "Transcribe 2 Nano로 녹음 받아쓰기",
+      "how": "Hugging Face에서 Nano 모델을 받아 한국어 녹음 하나를 단어별 타임스탬프와 함께 받아쓰고, 기존에 쓰던 도구와 정확도를 비교한다.",
+      "sources": [
+        {
+          "name": "Simon Willison",
+          "url": "https://simonwillison.net/2026/Dec/7/transcribe-2",
+          "kind": "newsletter",
+          "title": "A web app for running live transcription through Cohere Transcribe 2"
+        },
+        {
+          "name": "@choi.openai",
+          "url": "https://www.threads.com/@choi.openai/post/Dgq_QyGjuc-",
+          "kind": "threads",
+          "title": "Whisper를 대체할 만한 오픈소스 음성 인식 모델이 등장했습니다. Cohere가 Transcribe 2.0을 공개했는데요. Open ASR Leaderboar"
+        }
+      ]
+    }
+  ],
+  "watch": [
+    {
+      "title": "GPT-6.3 출시 임박설",
+      "note": "Codex 일부 사용자에게 새 모델이 테스트되고 GPT-6.2 Astra가 이미 새 모델로 라우팅된다는 주장이 나왔다. 공식 발표는 아직 없다."
+    },
+    {
+      "title": "Nano Banana 3 공개",
+      "note": "Google Cloud 할당량 페이지에 모델 이름이 올라왔다는 보도가 있어 며칠 안에 공개될 가능성이 높다. 4K와 투명 PNG 지원이 거론된다."
+    },
+    {
+      "title": "Alpöge의 정수론 증명 공개",
+      "note": "Claude를 활용했다는 ABC 추측 등의 증명이 곧 공개될 예정이라고 한다. 검증 결과에 따라 AI 수학 연구에 대한 평가가 크게 갈린다."
+    }
+  ],
+  "accounts": [
+    {
+      "platform": "threads",
+      "handle": "@hwanmago",
+      "reason": "Antigravity·MCP 활용법을 실제 작업 흐름 중심으로 구체적으로 정리한다.",
+      "refs": [
+        "T32"
+      ],
+      "url": "https://www.threads.com/@hwanmago"
+    },
+    {
+      "platform": "threads",
+      "handle": "@startup_que",
+      "reason": "바이브코딩 인프라 소식을 공식 요금표와 문서로 직접 확인해 정리한다.",
+      "refs": [
+        "T5"
+      ],
+      "url": "https://www.threads.com/@startup_que"
+    }
+  ]
+}

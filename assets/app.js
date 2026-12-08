@@ -1,4 +1,4 @@
-// AI 조간 — 화면 테마 전환, 섹션 내비 강조, 지난 호 검색
+// AI 조간 — 화면 테마 전환, 연결 상태, 섹션 내비 강조, 지난 호 검색
 {
   const root = document.documentElement;
   const btn = document.getElementById('theme');
@@ -15,6 +15,38 @@
     setLabel();
   });
   setLabel();
+
+  // 연결 상태: 단추로 패널 열고 닫기, '몇 분 전' 표시, 예정된 자동 발행이 늦어지면 경고
+  const cbtn = document.getElementById('conn-btn');
+  const cpanel = document.getElementById('conn');
+  const calert = document.getElementById('conn-alert');
+  if (cbtn && cpanel) {
+    const toggle = (open) => { cpanel.hidden = !open; cbtn.setAttribute('aria-expanded', String(open)); };
+    cbtn.addEventListener('click', () => toggle(cpanel.hidden));
+    if (location.hash === '#conn') toggle(true);
+    const ago = (iso) => {
+      const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
+      if (!(m >= 0)) return '';
+      if (m < 1) return '방금';
+      if (m < 60) return m + '분 전';
+      const h = Math.round(m / 60);
+      return h < 48 ? h + '시간 전' : Math.round(h / 24) + '일 전';
+    };
+    cpanel.querySelectorAll('[data-rel]').forEach(el => { const t = ago(el.dataset.rel); el.textContent = t ? '(' + t + ')' : ''; });
+    // 자정 작업이 끝났을 시각(+90분)이 지났는데 페이지가 그대로면 PC 꺼짐·잠자기·실행 실패
+    const next = Date.parse(cpanel.dataset.next || '');
+    if (next && Date.now() > next + 90 * 60000 && calert) {
+      const p = Object.fromEntries(new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(next)).map(x => [x.type, x.value]));
+      const li = document.createElement('li');
+      const b = document.createElement('b');
+      b.textContent = p.month + '월 ' + p.day + '일 ' + p.hour + ':' + p.minute + ' 자동 발행이 아직 반영되지 않았습니다.';
+      li.append(b, ' PC가 꺼져 있었거나 잠자기 상태였다면 켜는 즉시 실행됩니다. 계속되면 PC의 logs 폴더(scheduler.log)를 확인하세요.');
+      calert.querySelector('ul').prepend(li);
+      calert.hidden = false;
+      cbtn.dataset.state = 'fail';
+      cbtn.querySelector('span').textContent = '발행 지연';
+    }
+  }
 
   const links = [...document.querySelectorAll('.snav a[href^="#"]')];
   if (links.length && 'IntersectionObserver' in window) {

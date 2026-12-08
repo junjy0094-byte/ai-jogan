@@ -3,7 +3,7 @@
    IDEA   한 사람을 위해 매일 자정 인쇄되는 신문 1면
    COLOUR 신문지 흰색과 먹색, 강조는 주홍 하나. 분야 색은 작은 점과 칩에만
    TYPE   Noto Serif KR(제목) + Pretendard(본문)
-   LAYOUT 제호 → 오늘의 한 줄 → TOP(리드 1 + 2열) → 분야별 → 영상 → 소셜 → 해볼 것 → 발행 정보 */
+   LAYOUT 제호(+연결 상태) → 오늘의 한 줄 → TOP(리드 1 + 2열) → 분야별 → 영상 → 소셜 → 해볼 것 → 발행 정보 */
 :root{
   color-scheme:light;
   --bg:#F5F4EF;--paper:#FFFFFF;--ink:#121417;--ink2:#373D47;--muted:#686E7A;--faint:#9EA3AC;
@@ -48,6 +48,34 @@ a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thic
 .dateline{display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin-top:18px;padding:9px 0;border-top:3px solid var(--strong);border-bottom:1px solid var(--strong);font-size:13.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
 .dateline span+span::before{content:"·";margin-right:10px;color:var(--faint)}
 .dateline .l,.dateline .r{display:flex;flex-wrap:wrap;gap:0 10px}
+
+/* 연결 상태: 제호 옆 단추 → 펼침 패널. 문제가 있으면 날짜 줄 아래에 알림 */
+[data-state]{--st:var(--faint)}
+[data-state=ok]{--st:var(--c-engineering)}
+[data-state=warn]{--st:var(--c-industry)}
+[data-state=fail]{--st:var(--c-korea)}
+.dot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--st);box-shadow:0 0 0 3px color-mix(in srgb,var(--st) 20%,transparent)}
+.conn-btn[data-state=fail]{color:var(--c-korea);border-color:color-mix(in srgb,var(--c-korea) 40%,var(--rule2))}
+.conn-btn[aria-expanded=true]{border-color:var(--ink2)}
+.conn[hidden],.conn-alert[hidden]{display:none}
+.conn{margin-top:16px;padding:16px 20px 14px}
+.conn-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px;padding-bottom:8px;border-bottom:1px solid var(--rule2)}
+.conn-h h2{margin:0;font:800 18px/1.35 var(--serif);letter-spacing:-.02em}
+.conn-h p{margin:0;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.conn-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));column-gap:26px}
+.conn-list li{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-bottom:1px solid var(--rule)}
+.conn-list .dot{margin-top:8px}
+.conn-list div{flex:1;display:grid;line-height:1.45}
+.conn-list b{font-size:14.5px}
+.conn-list span{font-size:13.5px;color:var(--muted)}
+.conn-list li[data-state=fail] span{color:var(--c-korea);font-weight:600}
+.conn-list time{flex:none;margin-top:2px;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.conn-foot{margin:10px 0 0;font-size:13px;line-height:1.65;color:var(--muted)}
+.conn-foot code{font:600 12.5px/1 ui-monospace,SFMono-Regular,Consolas,monospace;padding:2px 6px;border-radius:6px;background:var(--bg);border:1px solid var(--rule);color:var(--ink2)}
+.conn-alert{margin-top:14px;padding:11px 16px;border:1px solid color-mix(in srgb,var(--st) 30%,var(--rule));border-left:4px solid var(--st);border-radius:12px;background:color-mix(in srgb,var(--st) 6%,var(--paper))}
+.conn-alert ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.conn-alert li{font-size:14.5px;line-height:1.6;color:var(--ink2)}
+.conn-alert b{color:var(--ink);margin-right:4px}
 
 /* 오늘의 한 줄 */
 .hero{padding:clamp(30px,5.4vw,60px) 0 6px;display:grid;gap:18px}
