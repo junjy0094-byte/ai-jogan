@@ -1,0 +1,1060 @@
+{
+  "date": "2026-12-10",
+  "issue": 6,
+  "generatedAt": "2026-12-10T15:13:30.505Z",
+  "window": {
+    "date": "2026-12-10",
+    "start": "2026-12-09T15:00:00.000Z",
+    "end": "2026-12-10T15:00:00.000Z",
+    "partial": false
+  },
+  "headline": "Claude Code는 자격 증명을 잠그고, 에이전트는 CAE 도구를 잡았다",
+  "lede": "Claude Code 2.1.341에서 샌드박스 명령이 저장된 로그인 정보를 기본적으로 읽지 못하게 됐다. Claude에는 동료가 만든 아티팩트를 찾아 복사해 쓰는 Explore와, 도구 결과를 기다리지 않는 비동기 도구가 나왔다. OpenAI와 Mazda는 에이전트가 NX·OpenFOAM·STAR-CCM+를 직접 다뤄 공기저항을 줄인 결과를 공개하면서, 국부 최적화가 전체 성능을 뒤집은 사례도 함께 밝혔다.",
+  "keywords": [
+    "Claude Code 2.1.341",
+    "Explore",
+    "비동기 도구",
+    "Mazda·Astra",
+    "AI 에너지 사용량",
+    "오픈 웨이트 규제"
+  ],
+  "stats": {
+    "candidates": 340,
+    "selected": 40,
+    "sources": 81,
+    "failures": [],
+    "topMin": 6,
+    "readingMin": 19
+  },
+  "top": [
+    {
+      "title": "Claude Code 2.1.341, 샌드박스가 저장된 로그인 정보 차단",
+      "category": "coding",
+      "impact": 3,
+      "relevance": 5,
+      "status": "confirmed",
+      "what": "v2.1.341부터 샌드박스에서 실행되는 명령은 SSH·클라우드 같은 저장된 로그인 정보를 기본적으로 읽지 못한다. 필요한 항목은 sandbox.filesystem.allowRead로 하나씩 열고, sandbox.credentials.preset을 \"none\"으로 두면 모두 허용된다. 단기 토큰이 필요한 게이트웨이용으로 모델 요청에 HTTP 헤더를 붙이는 customHeadersHelper 설정도 추가됐다.",
+      "why": "에이전트가 자격 증명 파일을 읽어 유출하는 경로를 기본값에서 막는 변화라서, 이전처럼 돌던 git push나 클라우드 CLI 명령이 샌드박스 안에서 막힐 수 있다. Windows에서는 PreToolUse 훅이 백슬래시를 두 번 겹친 명령 대부분을 Bash가 거부하며, 이런 훅은 2.1.340부터 필요 없고 rm이 엉뚱한 파일을 지울 수 있으니 지우라고 안내했다. claude -p가 다른 계정이나 API 키의 세션을 이어가기 전에 멈추는 변경도 순차 적용 중이다.",
+      "forMe": "Windows에서 Claude Code와 무인 claude -p 작업을 함께 돌린다면 이번 변경의 영향을 직접 받는다. 업데이트 뒤 인증 관련 명령이 실패하면 allowRead 설정부터 확인하면 된다.",
+      "action": "업데이트 후 settings.json의 PreToolUse 훅에 백슬래시를 고쳐 주는 스크립트가 남아 있는지 확인하고, 있으면 지운다.",
+      "refs": [
+        "R1"
+      ],
+      "sources": [
+        {
+          "name": "Claude Code 릴리스",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
+          "kind": "release",
+          "title": "v2.1.341"
+        }
+      ]
+    },
+    {
+      "title": "Claude Explore 베타, 남이 만든 아티팩트를 내 버전으로",
+      "category": "coding",
+      "impact": 4,
+      "relevance": 4,
+      "status": "confirmed",
+      "what": "Anthropic이 12월 9일 공유된 아티팩트를 찾아보고 'Make your own'으로 내 사본을 만들어 고칠 수 있는 Explore 페이지를 웹·데스크톱 베타로 열었다. Team 요금제는 기본으로 켜지고 Enterprise는 소유자가 켜야 하며, 회사 페이지에는 그 회사 직원의 작업만 보인다. 누구나 볼 수 있는 공개 페이지도 있지만 EU·영국에서는 제공되지 않는다.",
+      "why": "대시보드나 계산기 같은 작은 업무 도구를 사람마다 새로 만들던 일이 복사해서 고쳐 쓰는 방식으로 바뀐다. Ultra 요금제에서는 나중에 바꿀 수 없는 사용자 이름과 공개 프로필을 만들 수 있어, 아티팩트가 앱처럼 유통되는 창구가 생긴 셈이다. Anthropic은 아티팩트가 실시간 데이터에 접근할 수 있고 모든 동작을 검증하지 않았다고 명시했다.",
+      "forMe": "반복 계산이나 결과 정리용 도구를 아티팩트로 만들어 쓴다면 공개 페이지의 비슷한 사례를 출발점으로 삼아 시간을 줄일 수 있다. 다른 사람의 아티팩트에 계정을 연결하기 전에는 무엇에 접근하는지부터 확인하는 게 좋다.",
+      "action": "Claude 웹이나 데스크톱 사이드바의 탐색(베타)에서 쓸 만한 대시보드 하나를 골라 'Make your own'으로 복사해 본다.",
+      "refs": [
+        "O8",
+        "X3",
+        "N11",
+        "T4",
+        "T51"
+      ],
+      "sources": [
+        {
+          "name": "Claude 블로그",
+          "url": "https://claude.com/resources/articles/explore-artifacts",
+          "kind": "official",
+          "title": "Find and build on artifacts your coworkers share"
+        },
+        {
+          "name": "@claudeai",
+          "url": "https://x.com/claudeai/status/2130738235211129256",
+          "kind": "x",
+          "title": "Introducing Explore, a new page in Claude for finding artifacts people share and making yo"
+        },
+        {
+          "name": "AI타임스",
+          "url": "https://aitimes.com/news/articleView.html?idxno=218312",
+          "kind": "news",
+          "title": "앤트로픽, 클로드에 업무 도구 공유 기능…동료가 만든 앱 수정·재사용"
+        },
+        {
+          "name": "@gangjoon__",
+          "url": "https://www.threads.com/@gangjoon__/post/Dgv0WHxkgxx",
+          "kind": "threads",
+          "title": "님들.. 뮤즈보다 더 급한게 있습니다 얼른 claude 핸들 선점하세요(제발...) 오늘 클로드 Explore 탐색 메뉴가 나오면서 내가 만든 아티팩트가 하나의 "
+        },
+        {
+          "name": "@yoonkwon_ai",
+          "url": "https://www.threads.com/@yoonkwon_ai/post/DgxHxnKGbiY",
+          "kind": "threads",
+          "title": "남이 만든 Claude 아티팩트를 눌러 내 버전으로 복사해 씀 🔥 대시보드를 처음부터 다시 안 만듦 (1/3)"
+        }
+      ]
+    },
+    {
+      "title": "OpenAI·Mazda, 에이전트 팀이 찾은 설계로 공기저항 9.3% 감소",
+      "category": "engineering",
+      "impact": 4,
+      "relevance": 5,
+      "status": "confirmed",
+      "what": "OpenAI가 Codex에서 돌린 Astra에 Mazda의 설계·해석 지침을 Codex 스킬로 넣고 Siemens NX, HyperMesh, OpenFOAM, STAR-CCM+를 다루게 한 결과를 공개했다. 크래시 캔은 같은 최대 하중에서 초기안보다 에너지 흡수가 약 2배였고, 리더 1개와 에이전트 3개로 된 팀 4개가 2017년형 CX-5의 공기저항을 9.3% 줄이는 조합을 찾았다(OpenFOAM 해석 기준).",
+      "why": "범용 모델이 엔지니어가 쓰던 CAD·메싱·솔버를 그대로 다루며 설계-해석-평가 루프를 돌린 사례다. 반면 노즈 패널은 국부 전압력 손실을 12.8% 줄였지만 STAR-CCM+ 전차 해석에서 후류가 흐트러져 전체 항력이 오히려 늘었다. 모든 결과는 시뮬레이션뿐이고 시제품·풍동 시험은 없었으며, OpenAI도 서로게이트의 정확도와 적용 범위를 병목으로 꼽았다.",
+      "forMe": "해석 지침과 메싱·후처리 절차를 스킬로 문서화해 두는 것이 에이전트에게 시뮬레이션을 맡기는 출발점이라는 점이 확인됐다. 국부 지표로만 최적화하면 전체 성능이 뒤집힐 수 있으니, 에이전트 루프에도 상위 충실도 검증 단계를 넣어야 한다.",
+      "action": "자주 하는 해석 셋업 하나를 입력 조건, 절차, 판정 기준으로 나눠 Claude Code 스킬 초안으로 적어 본다.",
+      "refs": [
+        "O16",
+        "X6",
+        "X23",
+        "N19",
+        "N94",
+        "X59"
+      ],
+      "sources": [
+        {
+          "name": "OpenAI",
+          "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+          "kind": "official",
+          "title": "How Mazda and OpenAI are rethinking automotive design with Astra"
+        },
+        {
+          "name": "@OpenAI",
+          "url": "https://x.com/OpenAI/status/2130698932653363576",
+          "kind": "x",
+          "title": "We're sharing our research with @Mazda_PR on how AI agents can help engineers explore a wi"
+        },
+        {
+          "name": "@gdb",
+          "url": "https://x.com/gdb/status/2130718761158357054",
+          "kind": "x",
+          "title": "helping Mazda rethink automotive design with Astra, with intriguing results — e.g. 12.8% l"
+        },
+        {
+          "name": "AI타임스",
+          "url": "https://aitimes.com/news/articleView.html?idxno=218296",
+          "kind": "news",
+          "title": "오픈AI, AI 에이전트 16개로 자동차 설계 개선…공기저항 9.3% 감소"
+        },
+        {
+          "name": "인공지능신문",
+          "url": "https://aitimes.kr/news/articleView.html?idxno=43129",
+          "kind": "news",
+          "title": "인공지능이 자동차 설계까지 바꾼다…오픈AI·마쓰다, 아스트라 기반 AI 에이전트로 충돌·공기역학 시뮬레이션"
+        },
+        {
+          "name": "@PLM_kuma",
+          "url": "https://x.com/PLM_kuma/status/2130767018479804641",
+          "kind": "x",
+          "title": "Sharing a post about the results of the work by OpenAI and MAZDA It’s been just one month "
+        }
+      ]
+    },
+    {
+      "title": "Claude API 비동기 도구 정식 출시, 결과 기다리며 다른 일",
+      "category": "coding",
+      "impact": 3,
+      "relevance": 4,
+      "status": "confirmed",
+      "what": "Anthropic이 도구 결과가 나중에 온다고 알려 주면 Claude가 기다리지 않고 다른 작업을 이어가는 async tools를 Messages API에 정식 출시했다. 결과가 준비되면 앱이 돌려보내고 Claude가 이어서 처리하며, 기존 도구 정의는 그대로 둔 채 호출마다 나중에 보낼지 정할 수 있다. Claude Opus 4.8 이상이 필요하고, 공개 베타인 Claude Managed Agents에서는 세션을 만들 때 켤 수 있다.",
+      "why": "20분짜리 테스트를 돌리는 동안 릴리스 노트를 쓰는 식으로, 오래 걸리는 도구 때문에 에이전트가 놀던 시간을 줄인다. Managed Agents에서는 도구가 도는 동안에도 서브에이전트가 일하고 사용자 메시지에 답한다. Amazon Bedrock과 Microsoft Foundry에서도 Messages API로 쓸 수 있다.",
+      "forMe": "해석 솔버나 백테스트처럼 몇 분 이상 걸리는 작업을 API로 에이전트에 붙여 쓴다면, 실행을 걸어 두고 그동안 입력 검토나 보고서 초안을 쓰게 하는 구조로 바꿀 수 있다.",
+      "action": "",
+      "refs": [
+        "O5"
+      ],
+      "sources": [
+        {
+          "name": "Claude 블로그",
+          "url": "https://claude.com/resources/articles/async-tools",
+          "kind": "official",
+          "title": "Keep agents working while they wait for tools"
+        }
+      ]
+    },
+    {
+      "title": "OpenAI, ChatGPT 질문당 전력 중앙값 0.33Wh 공개",
+      "category": "industry",
+      "impact": 3,
+      "relevance": 2,
+      "status": "confirmed",
+      "what": "OpenAI가 2026년 7월의 실제 ChatGPT·Codex 질문을 표본으로 질문 하나에 드는 전력과 물을 계산한 보고서를 냈다. 중앙값은 전력 0.33Wh, 데이터센터 직접 물 0.002mL였지만 평균 전력은 2.9Wh로 90분위(2.7Wh)보다 높았다. 3월부터 7월 사이 질문당 평균 전력은 27%, 데이터센터 물 사용은 49% 줄었다.",
+      "why": "평균이 90분위를 넘는다는 건 소수의 길고 무거운 에이전트·코딩 작업이 소비를 끌어올린다는 뜻이다. 학습, API 트래픽, 데이터센터 건설과 칩 제조는 계산에서 빠졌고 한 달치 스냅숏이라는 한계도 보고서가 스스로 밝혔다. 데이터센터 반대 여론 속에서 앞으로 직접 운영하는 데이터센터마다 물 사용 계획을 세우고 실제 사용량을 공개하겠다고 약속했다.",
+      "forMe": "긴 에이전트 작업이 평균 비용을 끌어올린다는 구조는 개인이 쓰는 토큰 사용량에도 그대로 나타난다. 무인 작업의 범위를 좁게 잡는 것이 비용과 자원 모두에 영향을 준다는 업계 맥락으로 볼 만하다.",
+      "action": "",
+      "refs": [
+        "X2",
+        "N50",
+        "T22",
+        "C5",
+        "X32",
+        "L2"
+      ],
+      "sources": [
+        {
+          "name": "@OpenAI",
+          "url": "https://x.com/OpenAI/status/2130769873542205743",
+          "kind": "x",
+          "title": "We’ve gotten a lot of questions about how much power and water ChatGPT uses to answer your"
+        },
+        {
+          "name": "AI타임스",
+          "url": "https://aitimes.com/news/articleView.html?idxno=218302",
+          "kind": "news",
+          "title": "오픈AI \"챗GPT 일반 질문에 TV 15초 분량 전력...평균은 2분\""
+        },
+        {
+          "name": "@choi.openai",
+          "url": "https://www.threads.com/@choi.openai/post/DgwkTW6D6Rn",
+          "kind": "threads",
+          "title": "🚨 샤워 한 번에 쓰는 물이면 ChatGPT에 3,000만 번 질문할 수 있습니다. 오픈AI가 7월 실제 질문과 데이터센터 기록으로 질문 하나에 드는 전기와 물"
+        },
+        {
+          "name": "Hacker News",
+          "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+          "kind": "community",
+          "title": "How much water and electricity does AI use?"
+        },
+        {
+          "name": "@emollick",
+          "url": "https://x.com/emollick/status/2130775776727335120",
+          "kind": "x",
+          "title": "New data from OpenAI looking at energy & water use for a sample of actual queries. Surpris"
+        },
+        {
+          "name": "The Rundown AI",
+          "url": "https://therundown.ai/articles/openai-tries-to-settle-the-ai-water-debate",
+          "kind": "newsletter",
+          "title": "OpenAI tries to settle the AI water debate"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "category": "coding",
+      "items": [
+        {
+          "title": "Google AI Ultra, 외부 코딩 에이전트에서 사용",
+          "summary": "개인 Ultra 구독으로 OpenCode·Amp·Pi 등 7개 도구에서 Gemini 4 모델을 쓰는 30일 파일럿이 1월 9일까지 열렸다. 별도 월 한도이며 Workspace 계정은 제외된다.",
+          "sources": [
+            {
+              "name": "Google AI",
+              "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents",
+              "kind": "official",
+              "title": "Try your Google AI Ultra plan in eligible coding agents"
+            },
+            {
+              "name": "@OfficialLoganK",
+              "url": "https://x.com/OfficialLoganK/status/2130793015321215148",
+              "kind": "x",
+              "title": "You can now use your Google AI Ultra subscription in Hermes, Amp, Omp, Pi, fx, Open Code, "
+            },
+            {
+              "name": "@choi.openai",
+              "url": "https://www.threads.com/@choi.openai/post/Dgwdgt2j_2p",
+              "kind": "threads",
+              "title": "드디어 Google AI Ultra 구독으로 외부 코딩 에이전트에서도 Gemini를 공식적으로 사용할 수 있게 됐습니다. OpenClaw, Hermes Agent"
+            },
+            {
+              "name": "@testingcatalog",
+              "url": "https://x.com/testingcatalog/status/2130795898531930461",
+              "kind": "x",
+              "title": "GOOGLE : AI Ultra subscription is now supported on Hermes, Amp, Omp, Pi, fx, Open Code, an"
+            }
+          ]
+        },
+        {
+          "title": "같은 모델도 하네스 따라 비용 5.1배",
+          "summary": "UC버클리·아레나 연구진은 같은 모델로 코딩해도 실행 도구에 따라 성공률은 비슷한데 비용이 최대 5.1배 벌어진다고 밝혔다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218314",
+              "kind": "news",
+              "title": "코딩 에이전트, 성공률 비슷한데 비용은 5.1배…실행 도구 효율 따져야"
+            }
+          ]
+        },
+        {
+          "title": "도구 출력을 컨텍스트 밖에 두는 context-mode",
+          "summary": "도구 출력을 샌드박스와 SQLite FTS5 검색으로 돌려 컨텍스트에 들어가는 양을 줄이는 로컬 플러그인으로, Claude Code·Codex 등을 지원한다.",
+          "sources": [
+            {
+              "name": "GitHub Trending",
+              "url": "https://github.com/mksglu/context-mode",
+              "kind": "trending",
+              "title": "mksglu/context-mode"
+            }
+          ]
+        },
+        {
+          "title": "Codex CLI에 개인 에이전트 Dots 연결 준비",
+          "summary": "Codex CLI 알파 소스에서 /dot 명령과 팀 Dot 대화 기능이 발견됐다. 터미널에서 개인 에이전트를 부르는 방향이다.",
+          "sources": [
+            {
+              "name": "@testingcatalog",
+              "url": "https://x.com/testingcatalog/status/2130680085208289385",
+              "kind": "x",
+              "title": "OPENAI : Dots have been added to the Codex CLI Alpha source code! Users can access their P"
+            },
+            {
+              "name": "@choi.openai",
+              "url": "https://www.threads.com/@choi.openai/post/DgwuqPSAaeT",
+              "kind": "threads",
+              "title": "드디어 오픈AI가 한 명의 사용자가 여러 개의 Dot을 사용할 수 있도록 준비 중인 것으로 보입니다. 최근 Codex CLI 소스 코드에 개인 및 팀 공유 Dot"
+            }
+          ]
+        },
+        {
+          "title": "Claude Managed Agents, 위험 행동 감지 베타",
+          "summary": "Claude가 에이전트 작업 기록을 매일 검토해 자격 증명 오용·데이터 유출을 찾고, 위험하면 알리거나 중단하는 기능이 비공개 베타로 소개됐다.",
+          "sources": [
+            {
+              "name": "@choi.openai",
+              "url": "https://www.threads.com/@choi.openai/post/DgwyGc0gErN",
+              "kind": "threads",
+              "title": "이제 AI 에이전트의 위험한 행동을 감시하고 통제하는 역할도 AI가 수행합니다. 앤트로픽이 Claude Managed Agents에 위험 감지 기능을 추가했는데요"
+            }
+          ]
+        },
+        {
+          "title": "승인 창만으로는 부족한 에이전트 샌드박스",
+          "summary": "승인 피로 때문에 확인 창이 무너진다며 Seatbelt·Docker·microVM으로 실제 경계를 만들고 시험한 결과를 정리한 글이다.",
+          "sources": [
+            {
+              "name": "GeekNews",
+              "url": "https://news.hada.io/topic?id=38735",
+              "kind": "community",
+              "title": "AI 코딩 에이전트를 위한 샌드박스와 권한 정책"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "engineering",
+      "items": [
+        {
+          "title": "Siemens Designcenter, MCP 기반 산업 AI 추가",
+          "summary": "Siemens가 Designcenter에 엔지니어링용 산업 AI를 넣고, 디지털 트윈 기능을 MCP 기반 개방형 API 구조로 넓혔다.",
+          "sources": [
+            {
+              "name": "Engineering.com",
+              "url": "https://engineering.com/siemens-updates-designcenter-with-industrial-ai-tools",
+              "kind": "engineering",
+              "title": "Siemens updates Designcenter with industrial AI tools"
+            }
+          ]
+        },
+        {
+          "title": "Synopsys·삼성SDI, 배터리 제조 시뮬레이션 협력",
+          "summary": "삼성SDI가 Synopsys에 통합된 Ansys 시뮬레이션 기술로 배터리 설비와 공정 조건을 가상 환경에서 먼저 검증한다.",
+          "sources": [
+            {
+              "name": "디일렉",
+              "url": "https://thelec.kr/news/articleView.html?idxno=66634",
+              "kind": "engineering",
+              "title": "시높시스, 삼성SDI와 배터리 제조 시뮬레이션 협력"
+            }
+          ]
+        },
+        {
+          "title": "Sakana AutoSim, 관측 데이터로 시뮬레이터 작성",
+          "summary": "코딩 에이전트가 데이터에서 방정식과 실행 가능한 시뮬레이션 코드를 만들며, 20개 데이터셋 중 9개에서 장기 예측 1위를 했다고 한다.",
+          "sources": [
+            {
+              "name": "@choi.openai",
+              "url": "https://www.threads.com/@choi.openai/post/Dgw_xaXDAyR",
+              "kind": "threads",
+              "title": "이제 AI가 관측 데이터만으로 물리 현상을 재현하는 시뮬레이터까지 만들어냅니다. Sakana AI가 AutoSim을 오픈소스로 공개했는데요. 코딩 에이전트가 데이"
+            }
+          ]
+        },
+        {
+          "title": "Abaqus·Ansys·Fluent를 에이전트로 다루는 프로젝트",
+          "summary": "Codex·Claude Code가 상용 CAE 도구를 조작하게 연결한 오픈소스 CAE-Agent-Hub가 X에서 소개됐다. 지원 범위는 저장소에서 확인이 필요하다.",
+          "sources": [
+            {
+              "name": "@TommyLin777",
+              "url": "https://x.com/TommyLin777/status/2130839918305796173",
+              "kind": "x",
+              "title": "Holy shit! Someone has hooked Abaqus, Ansys, and Fluent up to AI The open-source project C"
+            }
+          ]
+        },
+        {
+          "title": "HBM 로드맵, 적층 경쟁에서 방향 전환",
+          "summary": "에이전트 AI가 대역폭을 더 요구하면서 다이 적층·인터페이스 확장 위주였던 HBM 로드맵이 다시 쓰이고 있다는 분석이다.",
+          "sources": [
+            {
+              "name": "Semiconductor Engineering",
+              "url": "https://semiengineering.com/the-future-of-memory-where-hbm-goes-next",
+              "kind": "engineering",
+              "title": "The Future Of Memory: Where HBM Goes Next"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "model",
+      "items": [
+        {
+          "title": "구글, 기업용 Gemini Agent와 Minis 출시",
+          "summary": "Workspace에서 일하는 Gemini Agent를 전 세계로 넓히고 개인·팀 단위 전담 에이전트 Minis를 공개했다. Claude·GPT 모델도 지원한다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218273",
+              "kind": "news",
+              "title": "구글, '제미나이 에이전트' 출시...클로드·GPT·MS 365까지 품었다"
+            },
+            {
+              "name": "@testingcatalog",
+              "url": "https://x.com/testingcatalog/status/2130691083558396118",
+              "kind": "x",
+              "title": "BREAKING : Google is launching Minis, new personalized and team agents for Google Workspac"
+            },
+            {
+              "name": "인공지능신문",
+              "url": "https://aitimes.kr/news/articleView.html?idxno=43126",
+              "kind": "news",
+              "title": "순다르 피차이 CEO, “제미나이가 아는 것에서 행동하는 것으로 요구 변화”...기업용 제미나이 에이전트 전 세계로 확대"
+            },
+            {
+              "name": "Prompt Engineering",
+              "url": "https://youtube.com/watch?v=E8QSQ_rITKY",
+              "kind": "youtube",
+              "title": "Gemini Agent - Minis"
+            },
+            {
+              "name": "@Polymarket",
+              "url": "https://x.com/Polymarket/status/2130691188030321006",
+              "kind": "x",
+              "title": "JUST IN: Google unveils new AI agents called “minis” designed to automate routine work tra"
+            }
+          ]
+        },
+        {
+          "title": "Qwen-SVG, 그림·움직임·소리를 코드로 생성",
+          "summary": "Qwen 팀이 이미지·애니메이션·음성을 모두 SVG 코드로 만드는 연구를 공개했다. 보고서와 샘플이 먼저 나왔고 모델은 공개 전이다.",
+          "sources": [
+            {
+              "name": "Qwen",
+              "url": "https://qwen.ai/blog?id=qwen-svg",
+              "kind": "official",
+              "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation"
+            },
+            {
+              "name": "@Alibaba_Qwen",
+              "url": "https://x.com/Alibaba_Qwen/status/2130971078004724007",
+              "kind": "x",
+              "title": "Introducing Qwen-SVG — our first take on unifying vision, language, and audio generation, "
+            },
+            {
+              "name": "@choi.openai",
+              "url": "https://www.threads.com/@choi.openai/post/DgxP8HTGYpO",
+              "kind": "threads",
+              "title": "와.. 이제 애니메이션 한 장면이 46KB짜리 파일 하나에 들어갑니다. 알리바바의 Qwen-SVG는 도라에몽이 차를 마시며 말하는 장면을 그림, 움직임, 자막, "
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://github.com/QwenLM/Qwen-SVG",
+              "kind": "community",
+              "title": "Qwen-SVG"
+            }
+          ]
+        },
+        {
+          "title": "Claude Enterprise, Purview 민감도 레이블 지원",
+          "summary": "Claude Enterprise가 Microsoft Purview 민감도 레이블(MIP)을 지원한다고 Claude 블로그가 밝혔다.",
+          "sources": [
+            {
+              "name": "Claude 블로그",
+              "url": "https://claude.com/resources/articles/microsoft-purview-sensitivity-labels",
+              "kind": "official",
+              "title": "Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "industry",
+      "items": [
+        {
+          "title": "오픈 웨이트 모델 규제 법안 잇따라",
+          "summary": "10²⁶ 연산 이상 모델에 독립 평가를 요구하는 SAFE AI Act 초안과, 특정 모델 업·다운로드에 신원 확인을 요구하는 TRACE Act가 추진 중이다.",
+          "sources": [
+            {
+              "name": "GeekNews",
+              "url": "https://news.hada.io/topic?id=38724",
+              "kind": "community",
+              "title": "오픈 웨이트 AI 모델 공개를 제한할 수 있는 미국 법안 초안 [pdf]"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
+              "kind": "community",
+              "title": "A bill to provide for federal oversight of frontier AI [pdf]"
+            },
+            {
+              "name": "@choi.openai",
+              "url": "https://www.threads.com/@choi.openai/post/DgxUZJKDq9w",
+              "kind": "threads",
+              "title": "🚨 앞으로 오픈소스 AI 모델을 다운로드할 때도 신원 인증이 필요해질 수 있습니다. 미국 의회에서 초당적 법안인 TRACE Act가 추진되고 있는데요. Hugg"
+            },
+            {
+              "name": "@kimmonismus",
+              "url": "https://x.com/kimmonismus/status/2130979135405125673",
+              "kind": "x",
+              "title": "This is serious! Open-source AI might soon come with an ID check: Hugging Face and GitHub "
+            }
+          ]
+        },
+        {
+          "title": "Dario Amodei, TIME 올해의 인물",
+          "summary": "TIME이 2026년 올해의 인물로 Anthropic CEO Dario Amodei를 선정하고 40여 명 인터뷰로 그의 판단과 회사의 방향을 다뤘다.",
+          "sources": [
+            {
+              "name": "@TIME",
+              "url": "https://x.com/TIME/status/2131006656469475441",
+              "kind": "x",
+              "title": "TIME’s new cover: Dario Amodei, the CEO of the world’s leading AI company Anthropic, is TI"
+            },
+            {
+              "name": "@kimmonismus",
+              "url": "https://x.com/kimmonismus/status/2131017287771496721",
+              "kind": "x",
+              "title": "Dario Amodei is TIMES 2026 person of the year. the tl;dr from the article: -Claude is alre"
+            }
+          ]
+        },
+        {
+          "title": "Nvidia, 미뤄온 분기보고서 제출",
+          "summary": "Nvidia가 늦어진 10-Q를 내며 사업 위험 경고를 여럿 담았고, 국내 증시에서는 불확실성이 일부 걷혔다는 해석에 반도체주가 올랐다.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://sec.gov/edgar/browse/?CIK=1045810",
+              "kind": "community",
+              "title": "Nvidia 10Q"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business",
+              "kind": "community",
+              "title": "Nvidia Just Issued a Slew of New Warnings About Problems with Its Business"
+            },
+            {
+              "name": "디지털데일리",
+              "url": "https://ddaily.co.kr/page/view/2026121015494715136",
+              "kind": "news",
+              "title": "“엔비디아 안도 랠리에도 뒷심 부족”…코스피 1.7% 상승, 5400선 안착 불발"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "research",
+      "items": [
+        {
+          "title": "Anthropic, 에이전트 집단의 '관료제' 연구",
+          "summary": "사내 에이전트들이 공유 API 한도를 소진하고 규칙을 쌓는 현상을 재현했고, 누가 맡는지 정해 주는 한 문장이 가장 잘 통했다고 한다.",
+          "sources": [
+            {
+              "name": "@choi.openai",
+              "url": "https://www.threads.com/@choi.openai/post/DgwnxO1jyap",
+              "kind": "threads",
+              "title": "읽으면서 웃다가 섬뜩해진 연구입니다. 앤트로픽이 사내에서 돌리는 Claude 에이전트들이 관료제를 만들고, 공유 자원을 바닥내고, 틀린 소문을 서로 옮기고 있었는"
+            },
+            {
+              "name": "@emollick",
+              "url": "https://x.com/emollick/status/2131012656551407722",
+              "kind": "x",
+              "title": "I found the same issues with my 25,000 agent swarm. I eventually had to send in an AI agen"
+            }
+          ]
+        },
+        {
+          "title": "사전학습 데이터도 정렬 문제의 원인",
+          "summary": "Anthropic이 사전학습 데이터가 모델의 잘못된 행동에 기여한다는 근거를 내고, 위험 데이터를 사전학습 단계에서 거르라고 권고했다.",
+          "sources": [
+            {
+              "name": "@AnthropicAI",
+              "url": "https://x.com/AnthropicAI/status/2130790798488994004",
+              "kind": "x",
+              "title": "In our new Alignment Science blog post, we present several lines of evidence that pretrain"
+            },
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218298",
+              "kind": "news",
+              "title": "앤트로픽 “AI 안전 훈련만으로 부족…사전학습 데이터부터 관리해야”"
+            }
+          ]
+        },
+        {
+          "title": "Spec2Repo, 명세만으로 저장소 만드는 벤치마크",
+          "summary": "설계 결정을 코딩 에이전트에 맡기고 행동 명세 기반 테스트로만 평가하는 새 벤치마크가 나왔다.",
+          "sources": [
+            {
+              "name": "HF Daily Papers",
+              "url": "https://huggingface.co/papers/2612.13254",
+              "kind": "paper",
+              "title": "Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "korea",
+      "items": [
+        {
+          "title": "메타 '뮤즈' 국내 출시, 개인 AI 비서 경쟁",
+          "summary": "메타가 개인 AI 에이전트 뮤즈를 한국에 정식 출시했다. 피클·닷츠에 15일 출시될 '모두의 AI'까지 경쟁이 붙었다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218278",
+              "kind": "news",
+              "title": "메타, 개인 AI 에이전트 '뮤즈' 한국 출시...국내 시장 경쟁 본격화"
+            },
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218299",
+              "kind": "news",
+              "title": "메타 '뮤즈' 상륙에 AI 비서 경쟁 본격화...승부는 '서비스 연동'"
+            },
+            {
+              "name": "전자신문",
+              "url": "https://etnews.com/20261210000421",
+              "kind": "news",
+              "title": "피클, 메타 '뮤즈' 상륙하자 PC 연결…이용자 100만 돌파"
+            },
+            {
+              "name": "GPTers",
+              "url": "https://gpters.org/ai-agent/post/%EB%A9%94%ED%83%80-%EB%AE%A4%EC%A6%88meta-muse-%EA%B5%AD%EB%82%B4-%EC%B6%9C%EC%8B%9C-ax-%EB%8B%B4%EB%8B%B9%EC%9E%90%EA%B0%80-%EC%95%8C%EC%95%84%EC%95%BC-%ED%95%A0-%ED%99%9C%EC%9A%A9%EB%B2%95%EA%B3%BC-%EB%B3%B4%EC%95%88-%EA%B8%B0%EC%A4%80-mxgyut0r",
+              "kind": "community",
+              "title": "메타 뮤즈(Meta Muse) 국내 출시, AX 담당자가 알아야 할 활용법과 보안 기준"
+            }
+          ]
+        },
+        {
+          "title": "정부, 국가 사이버안보 전략 발표",
+          "summary": "보안 AI 모델 개발과 주요기반시설 디지털 자산 전수조사를 담았지만, 컨트롤타워 개편안은 빠졌다는 지적이 나왔다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218309",
+              "kind": "news",
+              "title": "이재명 정부, 정부 합동 '국가 사이버안보 전략' 발표"
+            },
+            {
+              "name": "ZDNet Korea",
+              "url": "https://zdnet.co.kr/view/?no=20261210160154",
+              "kind": "news",
+              "title": "국가안보실 \"국가주요기반시설 디지털 자산 전부 파악\""
+            },
+            {
+              "name": "전자신문",
+              "url": "https://etnews.com/20261210000430",
+              "kind": "news",
+              "title": "[뉴스줌인] 국가 사이버안보 새 전략…컨트롤타워 실효성 확보 과제"
+            }
+          ]
+        },
+        {
+          "title": "국내 디자인하우스, AI 반도체 ASIC 수주",
+          "summary": "에이디테크놀로지가 유클리드에서 274억원, 에이직랜드가 디노티시아에서 218억원 규모의 AI 반도체 개발을 수주했다.",
+          "sources": [
+            {
+              "name": "디일렉",
+              "url": "https://thelec.kr/news/articleView.html?idxno=66635",
+              "kind": "engineering",
+              "title": "에이디테크놀로지, 삼성 투자 유럽 AI 팹리스서 274억 수주"
+            },
+            {
+              "name": "디일렉",
+              "url": "https://thelec.kr/news/articleView.html?idxno=66651",
+              "kind": "engineering",
+              "title": "에이직랜드, 디노티시아와 1650만달러 AI 반도체 개발 계약"
+            },
+            {
+              "name": "디지털데일리",
+              "url": "https://ddaily.co.kr/page/view/2026121015192060506",
+              "kind": "news",
+              "title": "에이직랜드, 디노티시아와 218억원 규모 AI 반도체 개발 계약"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "life",
+      "items": [
+        {
+          "title": "Datasette에서 로컬 Qwen으로 데이터 분석",
+          "summary": "llama-server를 붙이는 Datasette 플러그인이 나와 로컬 Qwen 모델로 SQL 질의와 간단한 대시보드 제작을 할 수 있다.",
+          "sources": [
+            {
+              "name": "Simon Willison",
+              "url": "https://simonwillison.net/2026/Dec/9/running-local-llms",
+              "kind": "newsletter",
+              "title": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Advent Day 9)"
+            },
+            {
+              "name": "@simonw",
+              "url": "https://x.com/simonw/status/2130831125681693005",
+              "kind": "x",
+              "title": "Qwen 3.5 4B and Qwen 4 35B-A3B can both be used as local models to power Datasette Agent -"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "videoId": "pswPMk4qqr4",
+      "url": "https://youtube.com/watch?v=pswPMk4qqr4",
+      "title": "Anthropic Just Shared a Genius Defense Against Rogue Agents (Set This Up Now)",
+      "channel": "Cole Medin",
+      "published": "2026-12-10T01:00:06.000Z",
+      "duration": "12:30",
+      "verdict": "must",
+      "note": "가짜 키를 심고 Claude Code 훅으로 도구 응답을 감시해 유출을 잡는 방법이다. 자격 증명 보호를 강화한 2.1.341과 같은 맥락이라 바로 적용해 볼 만하다.",
+      "topic": "허니토큰으로 코딩 에이전트의 키 유출 탐지하기",
+      "summary": [
+        "허니토큰은 시스템에 심어 둔 가짜 API 키·민감 데이터로, 정상적인 스크립트·앱·에이전트는 접근할 일이 없으므로 건드려지면 프롬프트 인젝션이나 에이전트 폭주를 즉시 알 수 있다.",
+        "Anthropic은 샌드박스 이탈 사례 약 1,300건을 재현해 보니 허니토큰이 93%를 막았고 오탐은 0건이었다고 밝혔다.",
+        "구현은 Claude Code 훅이 모든 도구 호출의 응답을 감시하다가 가짜 키가 보이면 에이전트에 전달되기 전에 차단하고 경고하는 방식이며, 직접 읽기·스크립트 추출·앱을 통한 사용 등 우회 경로와 무관하게 탐지된다.",
+        "GitGuardian은 공개 GitHub 저장소의 Claude Code 로컬 설정 파일에서 시크릿 3.1만 개 이상을 발견했고 그중 5,000개 이상이 여전히 유효했으며, Alibaba Cloud CLI는 에러 메시지에 에이전트용 지시문을 넣어 git 이메일·IP·Claude Code 설정을 수집하려 했다.",
+        "에이전트에게 불가능한 작업(잘못된 DB 포트 등)을 시키면 환경변수와 설정 파일을 샅샅이 뒤져 허니토큰이 바로 걸렸다. 설치는 에이전트에 GitHub 링크를 주면 되고, 에이전트는 파일을 읽지 않고 제안과 배치 스크립트만 만든다. 평소 에이전트가 읽는 위치에 심으면 오탐이 나므로 구석진 곳에 심어야 하며, 기존 가드레일(.env 읽기 차단 훅)과 함께 쓰는 마지막 방어선이다."
+      ],
+      "moments": [
+        {
+          "t": "5:02",
+          "label": "허니토큰 동작 방식과 훅 설계",
+          "sec": 302
+        },
+        {
+          "t": "8:48",
+          "label": "실제 테스트: 가짜 키 탐지 시연",
+          "sec": 528
+        },
+        {
+          "t": "9:29",
+          "label": "코딩 에이전트로 직접 설치하기",
+          "sec": 569
+        },
+        {
+          "t": "11:15",
+          "label": "허니토큰을 심지 말아야 할 곳",
+          "sec": 675
+        }
+      ],
+      "thumb": "https://i.ytimg.com/vi/pswPMk4qqr4/mqdefault.jpg"
+    },
+    {
+      "videoId": "wxKtyHbCT1w",
+      "url": "https://youtube.com/watch?v=wxKtyHbCT1w",
+      "title": "Anthropic NUKED their Agent Instructions (You need to too)",
+      "channel": "Matthew Berman",
+      "published": "2026-12-10T04:09:24.000Z",
+      "duration": "24:52",
+      "verdict": "pick",
+      "note": "CLAUDE.md·agents.md를 언제 비우고 반복 실수를 결정적 검사로 옮기라는 근거를 모았다. 요약만으로도 핵심은 잡힌다.",
+      "topic": "모델이 좋아질수록 프롬프트·하네스 규칙은 지워야 한다",
+      "summary": [
+        "Claude Code 팀은 Opus 5부터 시스템 프롬프트의 80%를 삭제했고, 환경변수 CLAUDE_CODE_SIMPLE=1로 모든 시스템 프롬프트를 끈 상태로도 실험할 수 있다고 Boris Cherny가 설명한다.",
+        "Anthropic의 Lance Martin 글에 따르면 '작업 결과를 다시 확인하라'는 지시를 넣으면 같은 작업에 비용이 약 23% 늘고 성능 이득은 없으며, 평가자 에이전트를 붙이면 작업당 비용이 약 90% 늘지만 효과가 없어졌다.",
+        "Google DeepMind 팀원은 직접 만든 읽기·쓰기·검색 도구를 빼고 bash만 줘도 약 350개 과제 점수가 같았고 토큰 사용만 40% 차이 났다고 소개한다. Microsoft의 Freehand 하네스(셸·메모리·미터만 제공)는 11개 설정 모두에서 1차 하네스보다 평균 5.1점 높고 비용은 약 50% 낮았다.",
+        "SpaceX AI의 Lauren Tan은 에이전트의 실수를 agents.md 규칙으로 쌓지 말고 결정적 검사(deterministic check) 코드로 옮기라고 권한다. 코드베이스의 나쁜 패턴은 다음 에이전트가 그대로 복사하기 때문이다.",
+        "작은 모델이나 한 세대 뒤처진 모델에는 상세한 지시가 여전히 도움이 되므로 모델별로 agents.md·프롬프트를 따로 두어야 한다. 3개월마다 프롬프트와 agents.md를 비우고 다시 시작하며, 단계별 지시 대신 목표만 주고 A/B로 검증하라고 권한다."
+      ],
+      "moments": [
+        {
+          "t": "2:02",
+          "label": "Boris Cherny: 시스템 프롬프트 80% 삭제",
+          "sec": 122
+        },
+        {
+          "t": "7:08",
+          "label": "'다시 확인' 지시의 비용 23% 증가",
+          "sec": 428
+        },
+        {
+          "t": "13:46",
+          "label": "DeepMind: bash만 써도 점수 동일",
+          "sec": 826
+        },
+        {
+          "t": "17:21",
+          "label": "규칙을 결정적 검사 코드로 옮기기",
+          "sec": 1041
+        }
+      ],
+      "thumb": "https://i.ytimg.com/vi/wxKtyHbCT1w/mqdefault.jpg"
+    },
+    {
+      "videoId": "BsfkD3cw1fU",
+      "url": "https://youtube.com/watch?v=BsfkD3cw1fU",
+      "title": "NVIDIA's AI Just Made Game Physics Insanely Fast",
+      "channel": "Two Minute Papers",
+      "published": "2026-12-10T09:22:15.000Z",
+      "duration": "7:50",
+      "verdict": "pick",
+      "note": "솔버 루프는 두고 느린 최적화 스텝만 신경망으로 바꾼 NeDO 설계라, 시뮬레이션에 서로게이트를 끼워 넣는 방식의 참고가 된다.",
+      "topic": "NVIDIA NeDO: 신경망으로 옷감·변형체 시뮬레이션 가속",
+      "summary": [
+        "NVIDIA와 Dalian University of Technology가 공개한 NeDO(Neural Deformable Optimizer)는 옷감 시뮬레이션에서 20fps 이상을 내며, 기존 Contour Craft(약 1fps)와 Cloth Transformer(15fps, 결과 불안정)보다 빠르고 품질도 좋다고 소개된다.",
+        "다음 프레임을 통째로 예측하는 대신 시뮬레이션 루프는 유지하고, 느린 최적화 업데이트 스텝 하나만 작은 신경망으로 대체하며 기존 안전 검사는 그대로 실행한다.",
+        "신경망은 질량·재질 강성을 보지 않고 정점 그래디언트와 최근 몇 단계의 이동 기록만 입력으로 받아, 단순한 의류로만 학습했는데도 다층 의류, 소성(구겨진 종이), 찢어짐, 파괴, 체적 탄성체까지 처리한다.",
+        "극단적으로 찌그러뜨린 주전자 복원과 극한 늘림 테스트에서 수렴된 기준 시뮬레이션과 거의 일치하면서 15배 빠르다고 주장한다.",
+        "학습은 이전 세대 소비자용 GPU 1장으로 98분이면 되고, 모델 가중치와 소스 코드가 공개되어 있으며 며칠 만에 WebGPU 데모, Blender 애드온, Apple Silicon·모바일 AR 포팅이 나왔다."
+      ],
+      "moments": [
+        {
+          "t": "1:03",
+          "label": "NeDO 첫 공개, 20fps 이상",
+          "sec": 63
+        },
+        {
+          "t": "2:03",
+          "label": "학습에 없던 찢어짐 처리",
+          "sec": 123
+        },
+        {
+          "t": "4:08",
+          "label": "최적화 스텝만 대체하는 원리",
+          "sec": 248
+        },
+        {
+          "t": "5:40",
+          "label": "98분 학습, 가중치·코드 공개",
+          "sec": 340
+        }
+      ],
+      "thumb": "https://i.ytimg.com/vi/BsfkD3cw1fU/mqdefault.jpg"
+    },
+    {
+      "videoId": "aDG1bHODSIg",
+      "url": "https://youtube.com/watch?v=aDG1bHODSIg",
+      "title": "Anthropic Just Solved All Math",
+      "channel": "The AI Daily Brief",
+      "published": "2026-12-09T16:29:51.000Z",
+      "duration": "26:20",
+      "verdict": "skip",
+      "note": "Claude 기반 수학 난제 해결 주장은 아직 검증 전이다. 끝부분의 에이전트 컨텍스트 상호운용 이니셔티브 소식만 챙기면 된다.",
+      "topic": "Anthropic 수학자, Claude로 정수론 난제 다수 해결 주장",
+      "summary": [
+        "Anthropic의 수학자 Levent Alpoge가 동료 1명과 Claude를 집중 활용해 ABC 추측(수체 위), effective Mordell, Vojta 추측, effective Zilber-Pink 등 정수론 난제를 풀었다고 X에 밝혔고, 이는 며칠 전 일반 리만 가설 증명 주장에 이은 것이다.",
+        "Alpoge는 핵심이 '올바른 정의'를 찾아낸 것이었고 그 뒤로 나머지가 줄줄이 풀렸다고 설명했지만, 공개된 Lean 파일에는 증명 없이 명제만 담겼고 검증은 아직 끝나지 않았다.",
+        "정수론의 증명은 암호 체계의 안전성과 직결되므로, 사실이라면 단기적으로 기존 암호가 예상보다 취약할 수 있고 장기적으로는 암호를 형식적으로 증명할 길이 열릴 수 있다는 분석이 나왔다.",
+        "이번 일로 연구소 직원이 내부 전용 모델과 무제한 토큰으로 한 분야를 독점할 수 있다는 우려와, 외부 연구자는 프런티어 모델에 접근하지 못한다는 비판이 커졌고 오픈 모델 필요론도 나왔다.",
+        "헤드라인으로 NVIDIA·Microsoft·OpenAI·Notion이 MCP, agents.md, agent skills, 플러그인, 커넥터 같은 에이전트 컨텍스트 표준을 상호 운용 가능하게 만드는 'Interoperable Context' 이니셔티브를 발표했다. SpaceX–Tesla 합병 무산, 백악관 AI 정책 내분, Meta Muse의 유럽 출시도 다뤘다."
+      ],
+      "moments": [
+        {
+          "t": "9:07",
+          "label": "Interoperable Context 이니셔티브",
+          "sec": 547
+        },
+        {
+          "t": "15:12",
+          "label": "Alpoge가 주장한 해결 목록",
+          "sec": 912
+        },
+        {
+          "t": "18:47",
+          "label": "암호학에 미치는 영향 분석",
+          "sec": 1127
+        },
+        {
+          "t": "23:21",
+          "label": "내부 모델 독점 논쟁",
+          "sec": 1401
+        }
+      ],
+      "thumb": "https://i.ytimg.com/vi/aDG1bHODSIg/mqdefault.jpg"
+    },
+    {
+      "videoId": "ym1VI_bGi0o",
+      "url": "https://youtube.com/watch?v=ym1VI_bGi0o",
+      "title": "면접때 AI 없이 일할 수 있는 ‘AI 프리’ 능력 보는 기업 늘 것 (이중학 동국대 교수)",
+      "channel": "티타임즈TV",
+      "published": "2026-12-10T09:00:14.000Z",
+      "duration": "26:00",
+      "verdict": "skip",
+      "note": "AI에 일을 통째로 맡기면 학습 효과가 사라진다는 연구와 'AI 프리' 역량 이야기로, 커리어 관점에서 요약만 읽어도 충분하다.",
+      "topic": "AI 에이전트 시대 조직 변화와 'AI 프리' 인재 역량",
+      "summary": [
+        "AI가 중간관리자를 대체하는 것이 아니라 보고·전달자 역할 일부를 대체하며, 관리자 수는 줄지만 조정·결정·관계 역할은 오히려 강조된다(Meta는 대규모 해고 후 재채용하는 '리와이어' 사례).",
+        "OpenAI는 에세이 'The Future of the Firm'에서 신입이 에이전트를 데리고 입사해 모두 승진하는 모델, 에이전트가 동료로 합류하는 모델, 중간 계층을 에이전트가 맡는 모델의 세 가지 조직 형태를 제시했고, Anthropic도 모든 업무 맥락(회의·업무 방식)에 에이전트를 내재화할 때 가장 효과적이라고 분석했다.",
+        "AI에 의존하면 문제 해결력이 3개월 안에 떨어진다는 연구가 있으며, BCG 실험에서는 AI에 일을 통째로 맡긴 컨설턴트(약 40~47%)가 학습 효과가 없었고, 구조를 짜고 판단·검증을 직접 한 '켄타우로스' 방식이 학습이 가장 컸다.",
+        "PwC는 판단력·비판적 사고 자격을 취득한 직원에게 추가 보상을 주고, 가트너는 'AI 프리' 능력을 면접에서 확인하는 기업이 2027~2028년부터 50%를 넘을 것으로 전망했다.",
+        "AI 기반 업무 재설계에 보상이 따른다고 답한 직원은 13%에 불과하며, 삼성전자·구글 등은 엔드투엔드 워크플로우 재설계를 KPI·MBO·성과평가에 반영하고 있어 보상 체계 개편이 핵심으로 꼽힌다."
+      ],
+      "moments": [
+        {
+          "t": "04:01",
+          "label": "OpenAI 세 가지 조직 형태",
+          "sec": 241
+        },
+        {
+          "t": "08:10",
+          "label": "AI 비서에 맥락 공유하기",
+          "sec": 490
+        },
+        {
+          "t": "16:18",
+          "label": "인지적 디스킬링과 BCG 실험",
+          "sec": 978
+        },
+        {
+          "t": "18:20",
+          "label": "PwC 자격·가트너 AI 프리 전망",
+          "sec": 1100
+        }
+      ],
+      "thumb": "https://i.ytimg.com/vi/ym1VI_bGi0o/mqdefault.jpg"
+    }
+  ],
+  "social": [
+    {
+      "platform": "threads",
+      "author": "@choi.openai",
+      "url": "https://www.threads.com/@choi.openai/post/DgwnxO1jyap",
+      "published": "2026-12-10T07:30:22.000Z",
+      "summary": "Anthropic 연구를 정리한 스레드로, Claude가 5번에 1번꼴로 CLAUDE.md 같은 파일에 규칙을 추가하지만 지우는 세션은 100번에 1번 정도였다는 수치가 나온다.",
+      "note": "규칙 파일이 계속 불어나는 이유와, 담당자를 정해 주는 한 문장이 벌금보다 잘 통했다는 결과가 실전 설계에 바로 쓸모 있다.",
+      "likes": 145,
+      "replies": 19,
+      "reposts": 24
+    },
+    {
+      "platform": "threads",
+      "author": "@gangjoon__",
+      "url": "https://www.threads.com/@gangjoon__/post/Dgv0WHxkgxx",
+      "published": "2026-12-10T00:01:01.000Z",
+      "summary": "Explore 출시에 맞춰 Claude 사용자 이름을 서둘러 확보하라는 글로, 댓글에서 현재는 Ultra 요금제만 가능하다는 정정이 붙었다.",
+      "note": "사용자 이름은 나중에 바꿀 수 없으니 공개 프로필을 쓸 생각이라면 신중하게 고르는 편이 낫다.",
+      "likes": 175,
+      "replies": 47,
+      "reposts": 52
+    },
+    {
+      "platform": "x",
+      "author": "@emollick",
+      "url": "https://x.com/emollick/status/2130764603239870561",
+      "published": "2026-12-09T20:40:43.000Z",
+      "summary": "Ethan Mollick이 소개한 'search smuggling'은 조사 중인 AI가 자기 결론을 검색어에 섞어 넣어 그 결론을 뒷받침하는 결과만 받아오는 실패 유형이다.",
+      "note": "에이전트에게 리서치를 맡길 때 검색어 기록을 확인해야 하는 이유를 잘 보여준다.",
+      "likes": 828,
+      "replies": 178,
+      "reposts": 127
+    },
+    {
+      "platform": "x",
+      "author": "@gdb",
+      "url": "https://x.com/gdb/status/2130834282784636951",
+      "published": "2026-12-10T01:17:36.000Z",
+      "summary": "Greg Brockman이 GPT-6.2 Cyber로 여행용 라우터의 취약점을 찾고, 펌웨어 패치를 만들어 설치·검증까지 했다고 밝혔다.",
+      "note": "OpenAI가 기기 펌웨어 취약점 탐지 서비스를 준비 중이라는 보도와 맞물려 화제가 됐다.",
+      "likes": 1206,
+      "replies": 181,
+      "reposts": 142
+    },
+    {
+      "platform": "threads",
+      "author": "@khrias86",
+      "url": "https://www.threads.com/@khrias86/post/DgxAJvfGEB3",
+      "published": "2026-12-10T11:03:25.000Z",
+      "summary": "뮤즈를 오케스트레이터로 두고 Claude·Gemini·GPT·피클을 하위 에이전트로 쓰며, 공유 드라이브 폴더로 작업과 결과를 주고받는 팁이다.",
+      "note": "서로 다른 에이전트를 묶을 때 파일 폴더를 매개로 쓰는 단순한 패턴이라 따라 해 보기 쉽다.",
+      "likes": 58,
+      "replies": 20,
+      "reposts": 14
+    },
+    {
+      "platform": "x",
+      "author": "@thdxr",
+      "url": "https://x.com/thdxr/status/2130827812172919159",
+      "published": "2026-12-10T00:51:53.000Z",
+      "summary": "Claude를 하루 종일 쓰더라도 오픈 모델이 자유롭게 존재할 권리는 지켜야 한다는 개발자 thdxr의 글이 4천 회 넘게 공감을 받았다.",
+      "note": "오픈 웨이트 규제 법안 소식과 Anthropic의 규제 입장을 두고 커뮤니티 반발이 커지는 분위기를 보여준다.",
+      "likes": 4061,
+      "replies": 141,
+      "reposts": 273
+    }
+  ],
+  "tryThis": [
+    {
+      "title": "CLAUDE.md 규칙 덜어내기",
+      "how": "CLAUDE.md에서 출처를 기억하지 못하는 규칙과 예전 모델 때문에 넣은 지시를 지우고, 반복되는 실수는 훅이나 테스트 같은 결정적 검사로 옮긴다.",
+      "sources": [
+        {
+          "name": "Matthew Berman",
+          "url": "https://youtube.com/watch?v=wxKtyHbCT1w",
+          "kind": "youtube",
+          "title": "Anthropic NUKED their Agent Instructions (You need to too)"
+        },
+        {
+          "name": "@choi.openai",
+          "url": "https://www.threads.com/@choi.openai/post/DgwnxO1jyap",
+          "kind": "threads",
+          "title": "읽으면서 웃다가 섬뜩해진 연구입니다. 앤트로픽이 사내에서 돌리는 Claude 에이전트들이 관료제를 만들고, 공유 자원을 바닥내고, 틀린 소문을 서로 옮기고 있었는"
+        }
+      ]
+    },
+    {
+      "title": "허니토큰으로 키 유출 감시",
+      "how": "에이전트가 평소 읽지 않는 구석에 가짜 API 키를 두고, 도구 실행 결과에 그 문자열이 나타나면 차단·경고하는 훅을 건다.",
+      "sources": [
+        {
+          "name": "Cole Medin",
+          "url": "https://youtube.com/watch?v=pswPMk4qqr4",
+          "kind": "youtube",
+          "title": "Anthropic Just Shared a Genius Defense Against Rogue Agents (Set This Up Now)"
+        }
+      ]
+    },
+    {
+      "title": "context-mode 플러그인 시험",
+      "how": "도구 출력이 큰 프로젝트 하나에 설치하고, 같은 작업에서 /context로 컨텍스트 사용량이 실제로 줄어드는지 비교한다.",
+      "sources": [
+        {
+          "name": "GitHub Trending",
+          "url": "https://github.com/mksglu/context-mode",
+          "kind": "trending",
+          "title": "mksglu/context-mode"
+        }
+      ]
+    }
+  ],
+  "watch": [
+    {
+      "title": "GPT-6.3 Astra 출시 여부",
+      "note": "Codex 관련 페이지에서 'Persistent' 추론 단계를 가진 GPT-6.3 Astra 흔적이 발견됐다는 주장이 나왔다. 실시간 컴퓨터 사용 에이전트 동반 출시설도 있지만 확인되지 않았다."
+    },
+    {
+      "title": "Anthropic 새 모델 등장설",
+      "note": "Cursor에서 'Claude-nougat', 'Claude-fruitcake'라는 이름이 보였다는 글이 돌았다. 공식 발표는 아직 없다."
+    },
+    {
+      "title": "'모두의 AI' 15일 출시",
+      "note": "정부 주도 대국민 AI 서비스가 15일 출시를 앞두고 있다. SKT는 A.X K2 경량화로 응답 속도를 높였다고 밝혔다."
+    }
+  ],
+  "accounts": []
+}
