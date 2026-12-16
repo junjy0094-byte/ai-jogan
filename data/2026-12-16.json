@@ -1,0 +1,1010 @@
+{
+  "date": "2026-12-16",
+  "issue": 12,
+  "generatedAt": "2026-12-16T15:12:46.014Z",
+  "window": {
+    "date": "2026-12-16",
+    "start": "2026-12-15T15:00:00.000Z",
+    "end": "2026-12-16T15:00:00.000Z",
+    "partial": false
+  },
+  "headline": "AI가 시뮬레이션 엔진을 고치고, 판단 전용 모델이 에이전트를 받친다",
+  "lede": "구글이 Gemini 4로 LAMMPS·GROMACS 같은 오픈소스 시뮬레이션 엔진을 직접 고쳐 실행 시간을 줄였고, 구글과 NVIDIA는 에이전트의 갈림길 판단만 맡는 전용 모델을 나란히 내놨다. Claude Code는 훅과 자동 메모리 동작을 손봤고, Codex는 기본 모델을 GPT-6.3 Astra로 바꾸며 ChatGPT와 사용량을 합쳤다. 보안 쪽에서는 GPT-6 Cyber가 실행 중에 공격 방식을 바꿔 성공하면서 패치 우선순위를 다시 보라는 경고가 나왔다.",
+  "keywords": [
+    "시뮬레이션 가속",
+    "Claude Code 2.1.348",
+    "판단 모델",
+    "Codex 사용량 통합",
+    "AI 익스플로잇"
+  ],
+  "stats": {
+    "candidates": 317,
+    "selected": 42,
+    "sources": 81,
+    "failures": [
+      {
+        "key": "microsoft-ai",
+        "error": "fetch failed"
+      },
+      {
+        "key": "x",
+        "error": "X 로그인 필요"
+      }
+    ],
+    "topMin": 6,
+    "readingMin": 20
+  },
+  "top": [
+    {
+      "title": "Gemini 4, 오픈소스 시뮬레이션 엔진 9종 가속 패치",
+      "category": "engineering",
+      "impact": 4,
+      "relevance": 5,
+      "status": "confirmed",
+      "what": "구글은 Gemini 4와 에이전트 플랫폼 Antigravity로 가장 많이 인용되는 오픈소스 과학 시뮬레이션 엔진 10개 중 9개의 속도를 높였다고 밝혔다. CP2K, xTB, LAMMPS, GROMACS, AutoDock Vina, CESM 등 8개 패키지 계열에 풀 리퀘스트 63건이 병합됐고 WRF 패치는 검토 중이다. 대표 워크플로 기준 실행 시간이 평균 최대 54%, 개별 사례에서는 최대 96% 줄었다.",
+      "why": "새 모델을 만든 것이 아니라 연구자들이 이미 쓰는 솔버 코드를 업스트림에서 고쳤다는 점이 다르다. 구글은 모두 채택되면 연간 수십억 CPU 코어시간, 중형 국가 슈퍼컴퓨터 한 대를 상시 돌리는 만큼의 효과라고 추산했다. 같은 발표에서 Stanford 물리학자가 Gemini와 Lean으로 3차원 수동 양자 메모리의 안정성을 형식 검증한 사례도 공개됐다.",
+      "forMe": "시뮬레이션 업무를 하는 엔지니어라면 쓰고 있는 오픈소스 해석 도구를 최신 버전으로 올리는 것만으로 이득을 볼 수 있다. 사내 해석 스크립트의 병목 구간을 코딩 에이전트에 프로파일링·최적화시키는 접근의 참고 사례로도 쓸 만하다.",
+      "action": "자주 쓰는 오픈소스 해석·전처리 도구 하나의 최근 릴리스 노트에서 성능 개선 PR이 들어왔는지 확인한다.",
+      "refs": [
+        "O13",
+        "O12",
+        "N89",
+        "V8"
+      ],
+      "sources": [
+        {
+          "name": "Google AI",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science",
+          "kind": "official",
+          "title": "How Gemini 4 is helping scientists accelerate their research"
+        },
+        {
+          "name": "Google DeepMind",
+          "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research",
+          "kind": "official",
+          "title": "How Gemini 4 is helping scientists accelerate their research"
+        },
+        {
+          "name": "인공지능신문",
+          "url": "https://aitimes.kr/news/articleView.html?idxno=43256",
+          "kind": "news",
+          "title": "과학 연구의 에이전틱 AI 시대 열어...\"수십 년 난제 양자물리학 증명부터 새로운 효소 설계까지\""
+        },
+        {
+          "name": "Google DeepMind",
+          "url": "https://youtube.com/watch?v=gDcIGyv1BKI",
+          "kind": "youtube",
+          "title": "Proving passive 3D quantum memory with Gemini 4 and Lean"
+        }
+      ]
+    },
+    {
+      "title": "Claude Code 2.1.348, 훅 첨부 파일·MEMORY.md 성격 변경",
+      "category": "coding",
+      "impact": 3,
+      "relevance": 5,
+      "status": "confirmed",
+      "what": "UserPromptSubmit 훅이 프롬프트와 함께 보낸 이미지·문서를 attachments로 받고, 이미지마다 파일 경로가 붙는다. /cd로 폴더를 옮기면 InstructionsLoaded 훅이 새 폴더의 CLAUDE.md·AGENTS.md를 다시 읽고 서브에이전트에도 전달된다. /code-review는 Opus 5.5와 Fable(max 미만)에서 사소한 지적을 숨기고 놓친 버그에 집중하며, Windows Git Bash에서는 홈 폴더 rm을 직접 입력하면 거부한다.",
+      "why": "자동 메모리의 MEMORY.md가 이제 반드시 따를 지시가 아니라 참고 정보로 취급된다. 꼭 지켜야 할 규칙은 CLAUDE.md에 두라는 것이 공식 안내다. 무인 실행(claude -p)에서는 관리형 훅이 실패하면 stderr로 경고하고, 손상된 ~/.claude.json을 백업에서 복원하는 환경 변수도 생겼다.",
+      "forMe": "Claude Code를 매일 쓰고 claude -p로 자동화를 돌린다면 MEMORY.md에 적어 둔 강한 규칙을 CLAUDE.md로 옮기는 정리가 필요하다. 훅에서 첨부 이미지 경로를 받을 수 있으니 스크린샷을 자동으로 저장·분류하는 훅도 만들 수 있다.",
+      "action": "MEMORY.md에서 '반드시 지켜야 하는' 규칙만 골라 CLAUDE.md로 옮긴다.",
+      "refs": [
+        "R3"
+      ],
+      "sources": [
+        {
+          "name": "Claude Code 릴리스",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+          "kind": "release",
+          "title": "v2.1.348"
+        }
+      ]
+    },
+    {
+      "title": "판단 전용 모델 경쟁, Gemini Decision 2와 Nemotron",
+      "category": "model",
+      "impact": 3,
+      "relevance": 4,
+      "status": "confirmed",
+      "what": "구글은 텍스트·이미지·음성·영상·PDF를 받아 미리 정한 보기마다 확률 점수를 돌려주는 Gemini Decision 2를 공개했고, Artificial Analysis 판단 모델 지수에서 이전보다 13점 오른 79점으로 공동 1위가 됐다. NVIDIA는 8B 오픈 모델 Nemotron 3.5 Decision을 내놨는데, RTX PRO 6000 한 장에서 판단 한 건당 중앙값 약 18ms이고 Hugging Face 가중치와 vLLM·llama.cpp 로컬 실행을 지원한다.",
+      "why": "에이전트가 단계마다 내리는 '이 도구를 부를까', '이 행동이 안전한가' 같은 판단을 큰 생성 모델 대신 빠른 분류형 모델에 맡기는 구조가 자리 잡고 있다. NVIDIA는 Thoughtworks 은행 업무 시험에서 숨은 프롬프트 인젝션 66건 중 59건을 메시지당 0.48초에 잡았다고 밝혔다.",
+      "forMe": "직접 만든 에이전트 파이프라인에서 라우팅이나 안전 검사에 매번 LLM을 부르고 있다면, 판단 모델로 확률을 받고 확신이 낮을 때만 큰 모델로 넘기는 설계로 비용과 지연을 줄일 수 있다.",
+      "action": "",
+      "refs": [
+        "O16",
+        "C26",
+        "N32",
+        "T13",
+        "C3"
+      ],
+      "sources": [
+        {
+          "name": "NVIDIA Developer",
+          "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents",
+          "kind": "official",
+          "title": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents"
+        },
+        {
+          "name": "GeekNews",
+          "url": "https://news.hada.io/topic?id=39091",
+          "kind": "community",
+          "title": "Gemini Decision 2 - 멀티모달 입력과 긴 문맥을 더 빠르고 정확하게 평가하는 의사결정 모델"
+        },
+        {
+          "name": "AI타임스",
+          "url": "https://aitimes.com/news/articleView.html?idxno=218520",
+          "kind": "news",
+          "title": "엔비디아, 0.018초 만에 판단 내리는 에이전트용 오픈 모델 공개"
+        },
+        {
+          "name": "@choi.openai",
+          "url": "https://www.threads.com/@choi.openai/post/Dg_F68RDC_n",
+          "kind": "threads",
+          "title": "🚨 구글이 판단 전용 모델을 한 달 만에 새로 내놨습니다. Gemini Decision 2는 독립 평가 기관 Artificial Analysis의 판단 모델 지"
+        },
+        {
+          "name": "Hacker News",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2",
+          "kind": "community",
+          "title": "Gemini Decision 2"
+        }
+      ]
+    },
+    {
+      "title": "Codex 기본 모델 Astra로, ChatGPT와 사용량 통합",
+      "category": "coding",
+      "impact": 3,
+      "relevance": 4,
+      "status": "confirmed",
+      "what": "Codex CLI 0.178.0은 모델을 지정하지 않은 대상 계정의 새 대화를 GPT-6.3 Astra로 시작하고, /goal 단독 실행과 /persistent로 Persistent 모드 전환을 지원한다. /status에 월 지출이 표시되고 한도의 70%·85%에서 경고한다. 이와 별도로 OpenAI는 12월 14일부터 Plus·Pro·Business에서 ChatGPT와 Codex가 하나의 사용량을 함께 쓰도록 바꿨고, Instant 텍스트 채팅만 한도와 상관없이 무제한으로 남겼다.",
+      "why": "채팅을 많이 쓰면 코딩 에이전트 몫이 줄어드는 구조가 되어, 구독 하나로 여러 용도를 돌리는 사람은 사용량을 따로 관리해야 한다. HN에서는 'AI 없이 일할 수 없게 되자 비싸졌다'는 글이 함께 화제가 되며 사용량 통합을 경계하는 반응이 이어졌다.",
+      "forMe": "Claude Code를 주력으로 쓰고 Codex를 보조로 쓴다면, Codex 소모가 ChatGPT 사용과 묶인다는 점을 감안해 역할을 나누는 편이 낫다. codex exec --json 출력에 도구 호출·훅·서브에이전트 활동이 더 담겨 자동화 스크립트에서 다루기도 쉬워졌다.",
+      "action": "ChatGPT 설정의 Usage 화면에서 남은 사용량과 리셋 시각을 확인해 둔다.",
+      "refs": [
+        "R1",
+        "C10",
+        "C6",
+        "C22"
+      ],
+      "sources": [
+        {
+          "name": "Codex CLI 릴리스",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0",
+          "kind": "release",
+          "title": "0.178.0"
+        },
+        {
+          "name": "Hacker News",
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+          "kind": "community",
+          "title": "ChatGPT: Chat, Work and Codex now share usage limits"
+        },
+        {
+          "name": "Hacker News",
+          "url": "https://thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it",
+          "kind": "community",
+          "title": "AI was cheap until we couldn't work without it"
+        },
+        {
+          "name": "GeekNews",
+          "url": "https://news.hada.io/topic?id=39096",
+          "kind": "community",
+          "title": "AI 없이는 일할 수 없게 되기 전까지 AI는 저렴했다"
+        }
+      ]
+    },
+    {
+      "title": "GPT-6 Cyber, 실행 중 공격을 고쳐 NGINX 원격 실행 성공",
+      "category": "industry",
+      "impact": 4,
+      "relevance": 3,
+      "status": "confirmed",
+      "what": "OpenAI는 'Dynamic Weird Machine Programming' 글에서 이미 패치된 NGINX HTTP/2 취약점(CVE-2026-123007)을 부하가 걸린 Rocky Linux 서버에서 시험했다. 고정된 기존 공격 스크립트는 관찰한 모든 실행에서 멈췄지만, GPT-6 Cyber가 서버 반응을 보며 다음 행동을 고르는 방식은 모든 시도에서 코드 실행에 성공했다. 수정 버전은 NGINX 오픈소스 1.31.9와 1.30.7이다.",
+      "why": "그동안 '취약점이 있다'와 '안정적으로 공격된다' 사이의 간격이 방어자에게 패치할 시간을 줬는데, 모델이 그 간격을 메우기 시작했다는 뜻이다. OpenAI는 취약점 분류 단계에 AI 테스트를 넣고, 근거가 있으면 CVSS 점수를 올려 패치 순서를 다시 정하라고 권했다. GPT-6 Cyber는 Daybreak Trusted Access 승인을 거쳐야 쓸 수 있다.",
+      "forMe": "웹앱이나 봇 서버를 외부에 열어 둔 사람이라면 NGINX 버전부터 확인할 일이다. AI 공격 도구가 오래 방치된 설정 오류와 노출된 인증 정보를 엮어 들어온다는 분석도 같은 흐름이다.",
+      "action": "운영 중인 서버에서 nginx -v로 버전을 확인하고 1.31.9 또는 1.30.7 이상으로 올린다.",
+      "refs": [
+        "O8",
+        "N34",
+        "T35",
+        "C20"
+      ],
+      "sources": [
+        {
+          "name": "OpenAI",
+          "url": "https://openai.com/index/dynamic-weird-machine-programming",
+          "kind": "official",
+          "title": "Dynamic Weird Machine Programming"
+        },
+        {
+          "name": "AI타임스",
+          "url": "https://aitimes.com/news/articleView.html?idxno=218523",
+          "kind": "news",
+          "title": "오픈AI 'GPT-6 사이버', 기존 공격 실패하자 실시간으로 공격 방식 변경"
+        },
+        {
+          "name": "@choi.openai",
+          "url": "https://www.threads.com/@choi.openai/post/Dg_UdRLj1A7",
+          "kind": "threads",
+          "title": "기존 보안 취약점의 위험도를 재평가해야 하는 상황입니다. AI가 해킹에 실패하면 실시간으로 상황을 판단해 공격 방식까지 바꾸기 시작했습니다. 오픈AI의 보안 실험"
+        },
+        {
+          "name": "GeekNews",
+          "url": "https://news.hada.io/topic?id=39105",
+          "kind": "community",
+          "title": "AI 공격 도구, 기술 부채에 마진콜을 걸다"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "category": "coding",
+      "items": [
+        {
+          "title": "Claude Code에 실시간 음성 대화 베타",
+          "summary": "데스크톱 앱과 웹에서 원하는 기능을 말로 설명하면 Claude가 음성으로 답하고 세션에 반영한다. 터미널·VS Code는 아직 미지원이다.",
+          "sources": [
+            {
+              "name": "@choi.openai",
+              "url": "https://www.threads.com/@choi.openai/post/Dg_v-fTCWTw",
+              "kind": "threads",
+              "title": "앤트로픽이 Claude Code에 실시간 음성 대화 기능을 추가했습니다. 이제 개발하고 싶은 기능이나 수정 사항을 음성으로 설명하면 Claude가 음성으로 응답하"
+            }
+          ]
+        },
+        {
+          "title": "Claude 데스크톱 '방송 모드' 베타",
+          "summary": "화면 공유나 방송 중 이메일·IP·결제 정보·API 키 같은 민감 정보를 자동으로 가린다. 설정의 Desktop app에서 켠다.",
+          "sources": [
+            {
+              "name": "@choi.openai",
+              "url": "https://www.threads.com/@choi.openai/post/Dg_lsePAcK4",
+              "kind": "threads",
+              "title": "앤트로픽이 Claude 데스크톱 앱에 방송 모드(Broadcast Mode)를 추가했습니다. 화면 공유나 라이브 스트리밍 중 이메일 주소, IP 주소, 결제 정보"
+            }
+          ]
+        },
+        {
+          "title": "GitHub Copilot Fusion, 모델 조합으로 비용 58% 절감",
+          "summary": "작업 특성에 맞게 여러 모델을 섞는 방식으로 에너지 소비 41%, 비용 58%를 줄였다는 분석을 GitHub이 내놨다.",
+          "sources": [
+            {
+              "name": "인공지능신문",
+              "url": "https://aitimes.kr/news/articleView.html?idxno=43265",
+              "kind": "news",
+              "title": "더 적은 에너지로 더 뛰어난 코딩 성능 구현…깃허브 ‘코파일럿 퓨전’, AI 에너지 소비 41%·비용 58% 절감"
+            }
+          ]
+        },
+        {
+          "title": "Antigravity, SSD 과다 기록 문제 수정",
+          "summary": "3시간 반 동안 287GB를 기록해 SSD 수명을 깎을 수 있다는 지적이 나오자 구글이 쓰기량을 줄이는 업데이트를 배포했다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218519",
+              "kind": "news",
+              "title": "구글 '안티그래비티', SSD 수명 단축 오류 수정...3시간 반 동안 287GB 기록"
+            }
+          ]
+        },
+        {
+          "title": "Anthropic·OpenAI SDK가 Go 바이너리 75MB 키워",
+          "summary": "두 공식 SDK를 넣자 Go 실행 파일이 75MB 커졌다는 글이 HN에서 화제가 됐다. 배포 크기가 중요하면 직접 HTTP 호출도 대안이다.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://jo3-l.dev/posts/chonky-sdk",
+              "kind": "community",
+              "title": "The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB"
+            }
+          ]
+        },
+        {
+          "title": "DeepSeek 새 Flash, 코딩 에이전트 지수 12점 상승",
+          "summary": "Artificial Analysis 코딩 에이전트 지수에서 이전보다 12점 올랐다. 가중치가 공개된 코딩 모델 선택지가 넓어졌다.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://twitter.com/ArtificialAnlys/status/2133008110524805444",
+              "kind": "community",
+              "title": "New DeepSeek Flash gains 12 points on the Artificial Analysis Coding Agent Index"
+            },
+            {
+              "name": "Two Minute Papers",
+              "url": "https://youtube.com/watch?v=WsdgTvE8N4A",
+              "kind": "youtube",
+              "title": "DeepSeek’s New AI: This Is Where It Gets Insane"
+            }
+          ]
+        },
+        {
+          "title": "Spring Boot 앱 안에 MCP 서버를 넣는 스타터",
+          "summary": "실행 중인 앱의 API별 SQL 실행 내역과 설정 출처를 Claude Desktop·Gemini CLI가 직접 조회하게 하는 오픈소스다.",
+          "sources": [
+            {
+              "name": "GeekNews",
+              "url": "https://news.hada.io/topic?id=39117",
+              "kind": "community",
+              "title": "Show GN: spring-dev-mcp - Spring Boot의 N+1 쿼리와 설정 출처 조회를 위한 내장형 MCP 스타터"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "engineering",
+      "items": [
+        {
+          "title": "Dust, 이미지를 치수 있는 3D 파이썬 코드로",
+          "summary": "2B·4B·9B 오픈 가중치 모델로, 참조 이미지나 도면에서 부품별 치수·재질이 정의된 파이썬 코드를 만든다. 단일 GPU에서 돈다.",
+          "sources": [
+            {
+              "name": "@choi.openai",
+              "url": "https://www.threads.com/@choi.openai/post/Dg_6P0LCYdL",
+              "kind": "threads",
+              "title": "이미지와 텍스트를 수정 가능한 3D 모델로 변환하는 경량 AI 모델 Dust가 공개되었습니다. 2B, 4B, 9B 규모의 모델로, 일반적인 3D 생성 AI와 달리"
+            }
+          ]
+        },
+        {
+          "title": "Siemens Mendix, AI 코딩 에이전트용 헤드리스 개발",
+          "summary": "Mendix 앱을 화면 없이 AI 코딩 에이전트로 만들고 고칠 수 있게 했다. Siemens 산업용 에이전트 시스템의 실행 계층이다.",
+          "sources": [
+            {
+              "name": "Engineering.com",
+              "url": "https://engineering.com/siemens-adds-headless-development-to-mendix",
+              "kind": "engineering",
+              "title": "Siemens adds headless development to Mendix"
+            }
+          ]
+        },
+        {
+          "title": "삼성, LPDDR6 SOCAMM은 AI 서버에서 먼저",
+          "summary": "모바일보다 AI 서버에서 LPDDR6 전환이 빠를 것이라며 내년부터 SOCAMM 모듈을 여러 GPU·CPU에 공급한다고 밝혔다.",
+          "sources": [
+            {
+              "name": "디일렉",
+              "url": "https://thelec.kr/news/articleView.html?idxno=66933",
+              "kind": "engineering",
+              "title": "삼성 차세대 저전력 D램, 스마트폰보다 AI 서버서 전환 빠를 듯"
+            }
+          ]
+        },
+        {
+          "title": "옴디아, 범용 D램 가격 2028년부터 하락 전망",
+          "summary": "AI 투자 증가세 둔화와 생산 확대로 공급이 수요를 넘을 것이란 분석으로, 장기 공급 부족 전망과 엇갈린다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218518",
+              "kind": "news",
+              "title": "옴디아 \"D램 가격 2028년부터 하락...공급이 수요 추월\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "industry",
+      "items": [
+        {
+          "title": "엔비디아, 중국 수출용 AI 칩 4종 공급 중단",
+          "summary": "규정에 맞춰 성능을 낮춘 L20 등 4종의 중국 공급을 멈춘 것으로 알려졌다. 로이터가 관계자 2명을 인용해 보도했다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218498",
+              "kind": "news",
+              "title": "엔비디아, 중국 수출 가능한 AI 칩마저 공급 중단"
+            }
+          ]
+        },
+        {
+          "title": "스타게이트 1호 데이터센터 조기 완공",
+          "summary": "텍사스 애빌린 시설에 엔비디아 GPU 45만5000개가 들어갔다. 4년간 5000억 달러 투자 계획의 첫 결과물이다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218512",
+              "kind": "news",
+              "title": "오픈AI '스타게이트' 1호 데이터센터 조기 완공...GPU 45만개 규모"
+            }
+          ]
+        },
+        {
+          "title": "OpenAI, '완전한 RSI'는 추진하지 않겠다",
+          "summary": "사람의 이해·검증 속도를 넘는 재귀적 자기개선은 멈추겠다는 원칙을 냈다. 딥시크는 반대로 RSI를 개발 목표로 내걸었다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218495",
+              "kind": "news",
+              "title": "오픈AI, 완전한 RSI 추진 않기로...\"인간 이해 못 따라가면 중단\""
+            },
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218521",
+              "kind": "news",
+              "title": "딥시크도 'RSI' 개발 선언...중국 AI 자기개선 경쟁 본격화"
+            },
+            {
+              "name": "@yoonkwon_ai",
+              "url": "https://www.threads.com/@yoonkwon_ai/post/DhAjg9-meN2",
+              "kind": "threads",
+              "title": "OpenAI가 AI 능력을 사람이 이해할 수 있는 만큼으로 묶겠다고 공식 글을 냈음 (1/4)"
+            }
+          ]
+        },
+        {
+          "title": "앤트로픽 경제지수, AI 노출 산업 생산성 급등",
+          "summary": "노출 큰 산업의 시간당 산출이 2022년 11월 이후 20% 넘게 늘었지만 임금은 정체됐고 신입 채용이 먼저 줄었다는 분석이다.",
+          "sources": [
+            {
+              "name": "@choi.openai",
+              "url": "https://www.threads.com/@choi.openai/post/DhAgN-loyKi",
+              "kind": "threads",
+              "title": "AI로 생산성은 급격히 높아지고 있지만, 그 혜택이 노동자에게 돌아가고 있지는 않습니다. 앤트로픽이 AI 시대의 노동시장 변화를 분석한 경제 보고서를 공개했습니다"
+            }
+          ]
+        },
+        {
+          "title": "Claude 악용한 러시아 기만 모병 조직 차단",
+          "summary": "앤트로픽·OpenAI·메타가 첫 공동 위협 보고를 내고, 최소 52명 규모 조직이 CRM 구축 등에 AI를 쓴 사실을 공개했다.",
+          "sources": [
+            {
+              "name": "Anthropic",
+              "url": "https://anthropic.com/news/disrupting-deceptive-recruitment-russia",
+              "kind": "official",
+              "title": "Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine"
+            },
+            {
+              "name": "ZDNet Korea",
+              "url": "https://zdnet.co.kr/view/?no=20261216204737",
+              "kind": "news",
+              "title": "앤트로픽, 클로드로 러시아군 병력 모은 조직 적발…최소 52명 가담"
+            },
+            {
+              "name": "@choi.openai",
+              "url": "https://www.threads.com/@choi.openai/post/Dg_NlFDE1ZU",
+              "kind": "threads",
+              "title": "와.. 운전기사·배관공 일자리 광고를 보고 러시아로 간 사람들은 도착하는 대로 전투 병력으로 입대시킬 대상이었습니다. 모스크바의 52명짜리 소프트웨어 회사가 짐바"
+            }
+          ]
+        },
+        {
+          "title": "미 TRACE Act에 맞선 오픈웨이트 보호 서한",
+          "summary": "외국산 AI 모델 내려받기에 신원 기록을 요구하는 법안에 반대하는 공개서한이 HN에서 989점을 받았다.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://openintelligence.foundation/protect-open-models",
+              "kind": "community",
+              "title": "We call upon Congress to protect open source and open-weight A.I."
+            },
+            {
+              "name": "GeekNews",
+              "url": "https://news.hada.io/topic?id=39092",
+              "kind": "community",
+              "title": "미국 의회에 보내는 공개서한과 공개 청원: 오픈소스와 오픈웨이트 AI 보호 촉구"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "research",
+      "items": [
+        {
+          "title": "OpenAI, 빌의 추측 증명 주장 논문 공개",
+          "summary": "100만 달러 상금이 걸린 난제를 풀었다며 논문과 형식 증명을 냈고, 외부 수학자의 컴퓨터 검증을 통과했다고 알려졌다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218499",
+              "kind": "news",
+              "title": "오픈AI, 100만달러 수학 난제 증명 주장...외부 형식 검증도 통과"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://raw.githubusercontent.com/openai/math/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf",
+              "kind": "community",
+              "title": "Beal's Conjecture has been solved by OpenAI [pdf]"
+            }
+          ]
+        },
+        {
+          "title": "범용 AI, CT 종합 판독 81~93%에서 중대 오류",
+          "summary": "RadAIBench에서 골절 탐지는 약 90%였지만, 흉부·복부 CT 70건 중 중대 오류 없는 판독문은 최고 모델도 13건이었다.",
+          "sources": [
+            {
+              "name": "GeekNews",
+              "url": "https://news.hada.io/topic?id=39112",
+              "kind": "community",
+              "title": "“영상의학과 의사 양성을 중단하라”는 발언 10년 후, 범용 AI가 작성한 CT 종합 판독문의 81~93%에서 중..."
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports",
+              "kind": "community",
+              "title": "10 years after \"stop training radiologists\", AI fails 81-93% of full CT reports"
+            }
+          ]
+        },
+        {
+          "title": "LLM 무손실 압축 ilogs, paq8px보다 26배 빨라",
+          "summary": "층을 줄인 Qwen3와 추측 기반 해제로 H100 한 장에서 압축률 1.4배, 속도 26배를 냈다고 한다. 오픈소스로 공개됐다.",
+          "sources": [
+            {
+              "name": "GeekNews",
+              "url": "https://news.hada.io/topic?id=39121",
+              "kind": "community",
+              "title": "LLM을 활용한 무손실 압축, 훨씬 빨라지다"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms",
+              "kind": "community",
+              "title": "Way faster lossless compression with LLMs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "korea",
+      "items": [
+        {
+          "title": "네이버, AI 에이전트 '버드' 출시",
+          "summary": "초대 방식으로 열었고 쇼핑·예약·메일 등 네이버 도구 약 150개를 직접 연결한다. 외부 사이트는 클라우드 브라우저로 처리한다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218501",
+              "kind": "news",
+              "title": "네이버, AI 에이전트 '버드' 출시...생태계 앞세워 에이전트 대전 참전"
+            },
+            {
+              "name": "GeekNews",
+              "url": "https://news.hada.io/topic?id=39090",
+              "kind": "community",
+              "title": "네이버 AI 에이전트 서비스, 버드 출시"
+            },
+            {
+              "name": "@choi.openai",
+              "url": "https://www.threads.com/@choi.openai/post/DhADfDvD1xD",
+              "kind": "threads",
+              "title": "🚨 네이버 AI 비서 '버드'가 나왔습니다. 네이버가 가진 생태계는 강력한 경쟁력이지만, 폐쇄적인 전략과 기존 광고 사업과의 충돌은 해결해야 할 문제인데요. 버"
+            }
+          ]
+        },
+        {
+          "title": "카카오, 카톡에 외부 쇼핑몰 여는 에이전트 플랫폼",
+          "summary": "'카나나 비즈니스 커넥트'로 자사몰을 연동하면 카카오톡 대화창에서 추천부터 카카오페이 결제까지 끝난다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218508",
+              "kind": "news",
+              "title": "카카오, 사업자용 AI 에이전트 플랫폼 ‘카나나 비즈니스 커넥트’ 출시"
+            },
+            {
+              "name": "디일렉",
+              "url": "https://thelec.kr/news/articleView.html?idxno=66917",
+              "kind": "engineering",
+              "title": "카카오톡, 외부 쇼핑몰 개방…오픈 쇼핑으로 네이버·쿠팡에 도전장"
+            },
+            {
+              "name": "바이라인네트워크",
+              "url": "https://byline.network/2026/12/kakao-ai-agent",
+              "kind": "news",
+              "title": "살을 내주고 뼈를 취한다…카카오의 AI 커머스 전략"
+            }
+          ]
+        },
+        {
+          "title": "서울대, 연산 90% 줄인 AI 기상예측 모델",
+          "summary": "구글 GenCast와 대등한 성능을 내면서 학습 연산은 10분의 1로 줄였다. 물리 시뮬레이션을 대신하는 AI 모델 사례다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218504",
+              "kind": "news",
+              "title": "서울대 연구팀, 구글급 AI 기상예측 모델 개발…연산자원 90% 절감"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "life",
+      "items": [
+        {
+          "title": "맥용 Gemini '컴퓨터 유즈', 한국 무료 제공",
+          "summary": "맥용 Gemini가 파일과 프로그램을 직접 조작하는 기능을 한국 등 4개국에서 무료로 열었다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=218505",
+              "kind": "news",
+              "title": "구글, 맥용 제미나이 '컴퓨터 유즈' 무료 제공...한국도 포함"
+            }
+          ]
+        },
+        {
+          "title": "브라질 Nubank, 계좌용 MCP 서버 예정",
+          "summary": "ChatGPT·Claude 등에서 계좌 조회와 Pix 결제 요청을 할 수 있고, 모든 결제는 은행 앱에서 직접 승인해야 한다.",
+          "sources": [
+            {
+              "name": "GeekNews",
+              "url": "https://news.hada.io/topic?id=39095",
+              "kind": "community",
+              "title": "브라질 Nubank, AI 에이전트용 MCP 서버 제공 예정"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "videoId": "RCHv_id4yJU",
+      "url": "https://youtube.com/watch?v=RCHv_id4yJU",
+      "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
+      "channel": "Latent Space",
+      "published": "2026-12-15T21:45:59.000Z",
+      "duration": "56:35",
+      "verdict": "pick",
+      "note": "에이전트 평가 표준 Harbor 이야기. 구현보다 '좋은 결과의 기준을 검증기로 만드는 능력'이 경쟁력이라는 관점은 Claude Code로 하네스를 짜는 사람에게 참고가 된다.",
+      "topic": "Harbor 에이전트 평가 표준과 Manifest 창업",
+      "summary": [
+        "Terminal-Bench 팀이 만든 오픈소스 프레임워크 Harbor는 RL 환경·에이전트 평가를 직접 만들고 실행하게 해주며, 주당 약 500조 토큰(출시 시점 600조+)과 4억 달러 토큰 비용이 처리되고 있다.",
+        "SWE-bench가 모델 호출 1회로 diff를 만드는 방식이었다면 Terminal-Bench는 터미널이 있는 컴퓨터 전체를 과제로 삼으며, Harbor는 클라우드 샌드박스로 롤아웃을 8~10개에서 수백 개로 확장하고 마일스톤 기반 멀티스텝 검증과 사용자 시뮬레이션을 추가했다.",
+        "과제 품질 검증을 위해 에이전트에게 일부러 치팅(보상 해킹)을 시켜 허점을 찾는 QA를 돌리는데, 허점이 없으면 문제를 정직하게 풀고 치팅한 척 거짓 보고를 하는 사례가 나왔다. 다른 에이전트가 그 궤적을 다시 검증한다.",
+        "Alex Shaw는 소프트웨어 구현이 병목이 아니게 되면서 사람의 역할이 목표 설정과 결과 검증으로 옮겨가고, 비즈니스 성과와 좋은 결과의 기준을 평가(verifier)로 인코딩하는 능력이 경쟁력이 된다고 주장한다.",
+        "Brendan Foody의 기준으로, 추론 비용이 연 1000만 달러를 넘으면 평가를 의도적으로 구축해 모델을 골라야 하고, 1억 달러를 넘으면 자사 용도에 맞춘 post-training을 고려해야 한다."
+      ],
+      "moments": [
+        {
+          "t": "06:46",
+          "label": "Harbor 과제의 구성과 기능 확장",
+          "sec": 406
+        },
+        {
+          "t": "16:30",
+          "label": "Harbor Hub의 수학 과제 살펴보기",
+          "sec": 990
+        },
+        {
+          "t": "20:30",
+          "label": "에이전트에게 치팅을 시켜 채점기 검증",
+          "sec": 1230
+        },
+        {
+          "t": "55:13",
+          "label": "평가 투자와 post-training 시점",
+          "sec": 3313
+        }
+      ],
+      "thumb": "https://i.ytimg.com/vi/RCHv_id4yJU/mqdefault.jpg"
+    },
+    {
+      "videoId": "doT2Ngir3KA",
+      "url": "https://youtube.com/watch?v=doT2Ngir3KA",
+      "title": "Why AI Agents Break in Production (And How to Make Them Unbreakable)",
+      "channel": "Cole Medin",
+      "published": "2026-12-15T22:23:26.000Z",
+      "duration": "41:52",
+      "verdict": "pick",
+      "note": "PR 머지·티켓 해결 같은 실제 결과로 에이전트를 채점하는 방식과, 서브에이전트가 요약해 넘기는 컨텍스트 패턴을 정리했다. 후원 인터뷰라 요약만으로도 충분하다.",
+      "topic": "AI 에이전트 프로덕션 안정성: 내구성 실행과 성과 기반 평가",
+      "summary": [
+        "Inngest 창업자 Tony는 오케스트레이션이 하네스(harness)의 핵심이며, 상태·컨텍스트·에이전트 간 통신·장시간 실행 에이전트 관리가 모두 오케스트레이션 엔진에 달려 있다고 주장한다.",
+        "로컬 단일 사용자 환경(Claude Code 등)은 단순 재시도 루프로 충분하지만, 클라우드·멀티테넌트로 가면 다중 인스턴스 복구, 컨텍스트 격리, 사용자별 동시성·레이트 리밋 관리가 필요해진다. 프로토타입 단계에서는 오케스트레이션을 미루거나 방해되지 않는 도구를 고르라고 조언한다.",
+        "장기 메모리는 RAG 위주에서 파일시스템을 grep하게 하는 방식으로 옮겨가는 추세이며, 컨텍스트를 모으는 서브에이전트가 요약해 부모에게 넘기는 패턴을 권장한다. 또 서브에이전트를 부모가 직접 계속 감시하면 토큰 소모가 커져 오케스트레이션 엔진이 이를 대신하는 편이 낫다고 한다.",
+        "Evals는 에이전트에 대한 유닛 테스트일 뿐이며, 프로덕션에서는 PR 머지 여부나 티켓 해결 여부 같은 실제 이벤트로 성과를 0~1 점수로 매기는 outcome scoring(최대 30~365일 뒤 이벤트 포함)이 더 중요하다고 말한다.",
+        "step.waitForEvent로 이벤트를 기다렸다가 점수를 매기고, 이를 바탕으로 프롬프트·모델·도구를 A/B 테스트하는 구조를 제시한다. 에이전트에 outcome 추적·궤적 분석·A/B 테스트 스킬 3가지를 주면 자기 개선이 가능하다고 한다."
+      ],
+      "moments": [
+        {
+          "t": "6:12",
+          "label": "내구성 실행이 필요한 시점",
+          "sec": 372
+        },
+        {
+          "t": "17:17",
+          "label": "서브에이전트와 컨텍스트 손실",
+          "sec": 1037
+        },
+        {
+          "t": "24:18",
+          "label": "Evals는 유닛 테스트일 뿐",
+          "sec": 1458
+        },
+        {
+          "t": "37:00",
+          "label": "자기 개선 에이전트용 스킬",
+          "sec": 2220
+        }
+      ],
+      "thumb": "https://i.ytimg.com/vi/doT2Ngir3KA/mqdefault.jpg"
+    },
+    {
+      "videoId": "gDcIGyv1BKI",
+      "url": "https://youtube.com/watch?v=gDcIGyv1BKI",
+      "title": "Proving passive 3D quantum memory with Gemini 4 and Lean",
+      "channel": "Google DeepMind",
+      "published": "2026-12-16T10:28:33.000Z",
+      "duration": "2:33",
+      "verdict": "pick",
+      "note": "2분 33초. 증명 설계자·Lean 작업자·회의적 감사자로 역할을 나눈 에이전트 팀을 사람이 감독하는 구조가 오늘 TOP의 시뮬레이션 가속 소식과 이어진다.",
+      "topic": "Gemini 4와 Lean으로 수동 3D 양자 메모리 증명",
+      "summary": [
+        "양자 컴퓨터는 시간의 99.9%를 오류 정정에 쓰며, 오류를 능동적으로 정정하지 않아도 되는 '수동(passive) 양자 메모리'는 이 분야의 오랜 숙원이다.",
+        "2차원에서는 수동 양자 메모리가 불가능하고 4차원에서는 가능하다고 알려져 있었으며, 3차원에서 가능한지가 핵심 질문이었다.",
+        "올해 초 Balasubramanian, Davodova, Lin 그룹이 열적 안정성을 보였으나, 정밀한 튜닝 없이도 동작함을 보장하는 섭동 안정성(perturbative stability)은 남아 있었다.",
+        "Stanford의 Patrick Hayden 교수는 9월부터 Gemini 4와 증명 검증 언어 Lean을 결합해 이 마지막 조각을 풀었고, 3차원 수동 양자 메모리가 원리적으로 가능함을 형식 검증했다.",
+        "증명 설계자, Lean 작업자, 회의적 감사자 역할의 에이전트 팀을 병렬로 돌리고 본인은 감독하는 방식으로 진행했으며, 전문가 팀이 약 1년 걸릴 작업을 약 6주 만에 끝냈다."
+      ],
+      "moments": [
+        {
+          "t": "1:00",
+          "label": "기존 연구와 남은 문제(섭동 안정성)",
+          "sec": 60
+        },
+        {
+          "t": "1:31",
+          "label": "Gemini와 Lean 결합, 에이전트 역할 분담",
+          "sec": 91
+        },
+        {
+          "t": "2:02",
+          "label": "1년 걸릴 작업을 6주로 단축",
+          "sec": 122
+        }
+      ],
+      "thumb": "https://i.ytimg.com/vi/gDcIGyv1BKI/mqdefault.jpg"
+    },
+    {
+      "videoId": "B8VvqTBBnYE",
+      "url": "https://youtube.com/watch?v=B8VvqTBBnYE",
+      "title": "The Last Model Tier List of 2026 (I hope)",
+      "channel": "Theo - t3.gg",
+      "published": "2026-12-16T13:00:17.000Z",
+      "duration": "29:40",
+      "verdict": "pick",
+      "note": "연말 모델 티어 리스트. Opus 5.5·Fable과 Astra, Gemini 4 Neon을 어떤 역할로 섞어 쓰는지 개인 경험 기반으로 설명한다.",
+      "topic": "2026년 말 기준 Theo의 AI 모델 티어 리스트와 실사용 평가",
+      "summary": [
+        "Theo는 벤치마크가 아니라 모델 선택기에서 실제로 얼마나 자주, 어떤 고유 가치로 쓰는지를 기준으로 순위를 매기며, 최상위 두 티어는 매일 쓰는 모델이고 그 아래는 거의 쓰지 않는 모델이다.",
+        "현재 가장 선호하는 모델은 OpenAI의 6.3 Astra로, 이전 모델보다 훨씬 어려운 문제를 일관되게 풀고 출력도 읽을 만해졌지만 단점도 많아 별도 영상을 예고했다.",
+        "Gemini 4 Neon은 A+ 티어로, 일관성과 설명 명료도가 뛰어나고 성능 최적화처럼 끈질기게 오래 돌아야 하는 작업에서 Astra보다 낫다고 평가했으며, 지시에 너무 순응해서 메인 모델보다는 다른 모델이 호출하는 리뷰어로 쓴다.",
+        "Opus 5.5와 Fable은 A 티어로, 후한 사용량 한도와 장시간 작업 집중력 덕에 $200 Claude 구독은 여전히 좋은 선택이며, Fable은 막힌 작업을 풀어주는 해결사로 쓴다.",
+        "Sonnet 5.5는 max 추론에서 작업당 약 $10, 토큰 28.5만 개로 매우 비싸지만 낮은 추론 수준에서는 제목 생성에 적합해 C 티어로 올렸고, 6.2 Soul·Haiku 5.5·6.1 Terra·Luna·Muse Wonderful은 D 이하, Gemini 4 Carbon과 Grok은 최하위로 평가했다."
+      ],
+      "moments": [
+        {
+          "t": "4:39",
+          "label": "6.3 Astra를 1순위로 꼽는 이유",
+          "sec": 279
+        },
+        {
+          "t": "12:54",
+          "label": "Sonnet 5.5 비용·토큰 분석",
+          "sec": 774
+        },
+        {
+          "t": "22:40",
+          "label": "Neon의 성능 최적화 강점과 리뷰어 활용",
+          "sec": 1360
+        },
+        {
+          "t": "26:19",
+          "label": "Opus·Fable과 $200 Claude 구독 평가",
+          "sec": 1579
+        }
+      ],
+      "thumb": "https://i.ytimg.com/vi/B8VvqTBBnYE/mqdefault.jpg"
+    },
+    {
+      "videoId": "BZaovfFnIqk",
+      "url": "https://youtube.com/watch?v=BZaovfFnIqk",
+      "title": "The New LLM Architecture That Is Changing Reasoning Forever",
+      "channel": "bycloud",
+      "published": "2026-12-15T15:09:57.000Z",
+      "duration": "20:31",
+      "verdict": "skip",
+      "note": "레이어를 반복하는 루프 트랜스포머로 추론 토큰을 줄이는 흐름. 업계 기술 흐름이 궁금할 때만 요약으로 보면 된다.",
+      "topic": "루프 트랜스포머: Inkling 2 Mini와 GLM-5.4의 추론 방식",
+      "summary": [
+        "Thinking Machines Lab의 Inkling 2 Mini(26B, MoE)는 24개 레이어 중 중간 12개를 3번 반복해 토큰당 48회 레이어 연산을 수행하며, 활성 고유 파라미터 3.4B로 실제 가중치 활성화는 약 5.4B에 이른다.",
+        "중간 레이어를 반복한 구성이 마지막 레이어를 반복한 구성보다 28개 평가 중 27개에서 앞섰고, 같은 학습 연산 대비 효율 이득은 약 1.5~1.9배 대 1.24~1.36배로 추정됐다.",
+        "반복 간 불안정성은 블록 단위 depth-wise attention과 직전 반복의 출력을 읽는 cross-loop attention, 그리고 학습 초반에 피드백을 막는 게이트 워밍업으로 해결했고, Goodfire 분석에서는 모델이 18번 레이어의 특정 차원 하나를 반복 간 신호로 쓰는 것으로 보였다.",
+        "반복 횟수를 1에서 3으로 늘리면 사고 토큰 없이 풀 수 있는 과제 길이(50% 신뢰 지평)가 사람 기준 16초에서 39초로 늘었고, GPQA Diamond에서는 1~5회 반복 시 추론 토큰이 3,700개에서 1,661개로 약 55% 줄었으며 CoT 가독성 저하는 뚜렷하지 않았다.",
+        "Z.ai의 GLM-5.4(750B)는 사전학습된 GLM-5 베이스에서 28개 레이어를 2번 반복하도록 추가 학습했고, 게이트 기반 progressive update와 첫 패스 KV·희소 어텐션 인덱스 재사용으로 비용을 줄였으며, 30B 대조 실험에서 약 10% 추가 학습 연산으로 출력 길이가 10~14% 짧아졌다."
+      ],
+      "moments": [
+        {
+          "t": "3:02",
+          "label": "반복할 레이어 선택과 구조",
+          "sec": 182
+        },
+        {
+          "t": "6:35",
+          "label": "cross-loop attention 설명",
+          "sec": 395
+        },
+        {
+          "t": "13:08",
+          "label": "반복 횟수별 추론 성능 실험",
+          "sec": 788
+        },
+        {
+          "t": "16:42",
+          "label": "GLM-5.4 루프 구현",
+          "sec": 1002
+        }
+      ],
+      "thumb": "https://i.ytimg.com/vi/BZaovfFnIqk/mqdefault.jpg"
+    },
+    {
+      "videoId": "6pXrp2Kvqsw",
+      "url": "https://youtube.com/watch?v=6pXrp2Kvqsw",
+      "title": "How OpenAI Astra 6.3 Changes AI Building",
+      "channel": "The AI Daily Brief",
+      "published": "2026-12-15T19:00:09.000Z",
+      "duration": "28:09",
+      "verdict": "skip",
+      "note": "GPT-6.3 Astra 정리 영상. 출시는 이미 다뤘고, 비용·persistent 모드 평가는 요약만으로 충분하다.",
+      "topic": "OpenAI GPT-6.3 Astra: 저비용·네이티브 영상/음성 이해",
+      "summary": [
+        "GPT-6.3 Astra는 오디오를 직접 토큰화하고 여러 프레임을 한꺼번에 처리하는 네이티브 영상·음성 이해를 처음 도입했으며, LVBench에서 정확도 90.6%(6.2는 89.5%)에 답변당 비용은 $5.11에서 26센트로 떨어졌다.",
+        "Codex와 Responses API에 최대 24시간 자기 검증·개선을 반복하는 persistent mode가 추가되었고, 수학 벤치마크 78.5%(max effort 67.3%), 커널 벤치마크 76.5%(60.8%)를 기록했지만 각각 13시간·19시간이 걸렸다.",
+        "Artificial Analysis 지수는 Astra 64점으로 Fable 5.2(65점)에 근접하지만 벤치마크 실행 비용은 $6.13 대 $26.54이며, Terminal Bench 4.1은 Astra가 근소 우위, Frontier Code는 Fable이 0.4%p 앞선다. 다만 코딩 지수는 Gemini 4 Neon과 Claude 상위 3개 모델보다 낮다.",
+        "API 가격은 입력 $8/출력 $40 (100만 토큰당) 그대로이고 속도는 25% 빨라졌으며, Plus·Pro·Business 사용 한도는 3배로 늘었다. 최대 effort보다 extra high나 medium이 비용 대비 효율적이라는 평가다.",
+        "Every는 빠르고 간결하고 저렴하지만 창의성이 부족하고 persistent mode가 점수를 낮추기도 해 Claude·Gemini에서 갈아타기엔 부족하다고 평가했다. Matt Shumer·Theo는 극찬했으나 Shumer 데모에 토큰 3,000억 개가 쓰였다는 논란이 있고, Grums는 Pro 구독 사용량 16%로 비슷한 게임을 재현했다."
+      ],
+      "moments": [
+        {
+          "t": "3:35",
+          "label": "네이티브 영상·음성 처리와 비용",
+          "sec": 215
+        },
+        {
+          "t": "4:37",
+          "label": "persistent mode와 시간 예산",
+          "sec": 277
+        },
+        {
+          "t": "8:10",
+          "label": "벤치마크별 비용 대비 성능",
+          "sec": 490
+        },
+        {
+          "t": "14:19",
+          "label": "Every·Shumer 등 초기 리뷰",
+          "sec": 859
+        }
+      ],
+      "thumb": "https://i.ytimg.com/vi/6pXrp2Kvqsw/mqdefault.jpg"
+    }
+  ],
+  "social": [
+    {
+      "platform": "threads",
+      "author": "@chunghwemo",
+      "url": "https://www.threads.com/@chunghwemo/post/Dg-xIeeE41m",
+      "published": "2026-12-15T19:21:33.000Z",
+      "summary": "목표를 터무니없을 만큼 크게(로딩 0.1초, 용량 1%) 정확히 요구하고 만드는 방법은 일절 지시하지 않을 때 Opus 5.5·Fable 5.2의 결과가 가장 좋았다는 경험담이다.",
+      "note": "좋아요 450개 이상. 세부 지시를 덧붙이는 습관과 반대되는 프롬프트 패턴이라 직접 비교해 볼 만하다.",
+      "likes": 454,
+      "replies": 45,
+      "reposts": 52
+    },
+    {
+      "platform": "threads",
+      "author": "@gangjoon__",
+      "url": "https://www.threads.com/@gangjoon__/post/Dg_pWDMoA8G",
+      "published": "2026-12-16T03:32:44.000Z",
+      "summary": "Skydive와 네이버 버드 출시를 계기로, 에이전트가 쇼핑하는 시대에 판매자가 바꿔야 할 지표와 데이터 구조화·봇 선별 허용·결제 프로토콜 대응을 정리했다.",
+      "note": "JSON-LD, UCP·ACP, WAF 예외 설정까지 실무 항목으로 묶어 웹앱을 운영하는 사람에게 체크리스트로 쓸 수 있다.",
+      "likes": 48,
+      "replies": 21,
+      "reposts": 23
+    },
+    {
+      "platform": "threads",
+      "author": "@leadgenman",
+      "url": "https://www.threads.com/@leadgenman/post/DhAc1p8CHel",
+      "published": "2026-12-16T11:02:42.000Z",
+      "summary": "영상 편집·자막 정리·숏폼 추출 등 영상 제작용 Claude Code 무료 스킬 10종을 목록으로 정리한 글이다.",
+      "note": "리포스트 140여 회. 별 수는 작성자 표기라 설치 전 저장소를 직접 확인하는 편이 좋다.",
+      "likes": 1200,
+      "replies": 18,
+      "reposts": 148
+    },
+    {
+      "platform": "threads",
+      "author": "@jinkaye_",
+      "url": "https://www.threads.com/@jinkaye_/post/DhAInJ1E9Wy",
+      "published": "2026-12-16T08:05:57.000Z",
+      "summary": "AI 헤비 유저는 5시간 사용량을 4시간에 다 쓰고, 잠자는 동안 AI를 못 돌리는 것이 아깝다고 고민한다는 관찰이다.",
+      "note": "야간 무인 실행과 사용량 배분이 일상 고민이 됐다는 점에서 오늘 Codex 사용량 통합 소식과 맞물린다.",
+      "likes": 33,
+      "replies": 24,
+      "reposts": 2
+    },
+    {
+      "platform": "threads",
+      "author": "@slamslam__",
+      "url": "https://www.threads.com/@slamslam__/post/DhAPJJ1GJcn",
+      "published": "2026-12-16T09:03:01.000Z",
+      "summary": "Tenstorrent QuietBox 2로 DeepSeek 1214와 Qwen4를 로컬에서 돌리고, RTX 5090은 Isaac Sim·Omniverse 로보틱스 시뮬레이션에 쓰는 구성을 공유했다.",
+      "note": "로컬 추론과 물리 시뮬레이션을 한 워크스테이션에 나눠 맡기는 실제 구성 사례이고, 국내 총판 정보도 있다.",
+      "likes": 94,
+      "replies": 37,
+      "reposts": 3
+    },
+    {
+      "platform": "threads",
+      "author": "@taehyeong_lim",
+      "url": "https://www.threads.com/@taehyeong_lim/post/DhAnJG-keKI",
+      "published": "2026-12-16T12:32:44.000Z",
+      "summary": "저전력·무소음 맥미니를 상시 켜 두고 Claude Code나 Codex에 일을 시키는 에이전트 워크플로를 권하는 글이다.",
+      "note": "항상 켜 둔 기기에서 에이전트를 돌리는 방식이 대중화되는 흐름을 보여 준다.",
+      "likes": 116,
+      "replies": 41,
+      "reposts": 3
+    }
+  ],
+  "tryThis": [
+    {
+      "title": "MEMORY.md 규칙을 CLAUDE.md로 옮기기",
+      "how": "Claude Code를 2.1.348로 올린 뒤 MEMORY.md에서 꼭 지켜야 하는 규칙만 골라 CLAUDE.md로 옮기고, 나머지는 참고 메모로 남긴다.",
+      "sources": [
+        {
+          "name": "Claude Code 릴리스",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+          "kind": "release",
+          "title": "v2.1.348"
+        }
+      ]
+    },
+    {
+      "title": "/code-review 기본값과 nits 비교",
+      "how": "같은 변경에 /code-review와 /code-review --include-nits를 각각 돌려 숨겨진 사소한 지적이 무엇인지 보고, 평소 쓸 옵션을 정한다.",
+      "sources": [
+        {
+          "name": "Claude Code 릴리스",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+          "kind": "release",
+          "title": "v2.1.348"
+        }
+      ]
+    },
+    {
+      "title": "판단 모델로 분기 하나 바꿔 보기",
+      "how": "OpenRouter에 올라온 Nemotron 3.5 Decision에 '이 단계에 도구 호출이 필요한가' 같은 질문과 보기를 넣어 확률을 받고, 기존 LLM 판단과 결과·지연을 비교한다.",
+      "sources": [
+        {
+          "name": "NVIDIA Developer",
+          "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents",
+          "kind": "official",
+          "title": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents"
+        }
+      ]
+    }
+  ],
+  "watch": [
+    {
+      "title": "OpenAI 빌의 추측 증명 검증",
+      "note": "형식 증명이 외부 검증을 통과했다고 알려졌지만 수학계의 본격 검토는 이제 시작이다. 며칠 안에 확인이나 반론이 나올 수 있다."
+    },
+    {
+      "title": "NGINX 취약점 공격 시도 확산 여부",
+      "note": "공격 가능성이 높게 재평가된 만큼 미패치 서버를 노린 스캔이 늘 수 있다. F5와 보안 업체 공지를 지켜본다."
+    }
+  ],
+  "accounts": []
+}
