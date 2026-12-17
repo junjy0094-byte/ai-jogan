@@ -33,7 +33,7 @@
       return h < 48 ? h + '시간 전' : Math.round(h / 24) + '일 전';
     };
     cpanel.querySelectorAll('[data-rel]').forEach(el => { const t = ago(el.dataset.rel); el.textContent = t ? '(' + t + ')' : ''; });
-    // 자정 작업이 끝났을 시각(+90분)이 지났는데 페이지가 그대로면 PC 꺼짐·잠자기·실행 실패
+    // 자동 발행 작업이 끝났을 시각(+90분)이 지났는데 페이지가 그대로면 PC 꺼짐·잠자기·실행 실패
     const next = Date.parse(cpanel.dataset.next || '');
     if (next && Date.now() > next + 90 * 60000 && calert) {
       const p = Object.fromEntries(new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(next)).map(x => [x.type, x.value]));
