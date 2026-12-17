@@ -1,17 +1,17 @@
 {
-  "checkedAt": "2026-12-17T15:04:34.895Z",
-  "lastCheckAt": "2026-12-17T15:00:07.754Z",
-  "state": "fail",
-  "label": "확인 필요",
+  "checkedAt": "2026-12-17T18:11:11.181Z",
+  "lastCheckAt": "2026-12-17T18:11:08.890Z",
+  "state": "ok",
+  "label": "연결 정상",
   "latest": {
-    "date": "2026-12-16",
-    "issue": 12,
-    "publishedAt": "2026-12-16T15:12:46.014Z"
+    "date": "2026-12-17",
+    "issue": 13,
+    "publishedAt": "2026-12-17T18:11:08.890Z"
   },
   "lastRun": {
-    "date": "2026-12-16",
-    "startedAt": "2026-12-16T15:00:02.309Z",
-    "finishedAt": "2026-12-16T15:12:46.014Z",
+    "date": "2026-12-17",
+    "startedAt": "2026-12-17T18:00:00.960Z",
+    "finishedAt": "2026-12-17T18:11:08.890Z",
     "ok": true
   },
   "schedule": {
@@ -20,8 +20,8 @@
       "06:00",
       "09:00"
     ],
-    "nextIssueAt": "2026-12-17T18:00:00.000Z",
-    "retryAt": null
+    "nextIssueAt": "2026-12-18T18:00:00.000Z",
+    "retryAt": "2026-12-17T21:00:00Z"
   },
   "items": [
     {
@@ -29,57 +29,50 @@
       "label": "Aside 브라우저",
       "state": "ok",
       "detail": "연결됨",
-      "at": "2026-12-16T15:05:33.491Z"
+      "at": "2026-12-17T18:05:11.210Z"
     },
     {
       "key": "threads",
       "label": "Threads",
       "state": "ok",
-      "detail": "로그인됨 · 글 94개",
-      "at": "2026-12-16T15:05:33.491Z"
+      "detail": "로그인됨 · 글 79개",
+      "at": "2026-12-17T18:05:11.210Z"
     },
     {
       "key": "x",
       "label": "X",
-      "state": "fail",
-      "detail": "로그인 필요",
-      "at": "2026-12-16T15:05:33.491Z",
-      "fix": "Aside 브라우저에서 x.com에 로그인해 주세요"
+      "state": "ok",
+      "detail": "로그인됨 · 글 47개",
+      "at": "2026-12-17T18:05:11.210Z"
     },
     {
       "key": "youtube",
       "label": "YouTube 자막",
       "state": "ok",
       "detail": "영상 26개 중 26개",
-      "at": "2026-12-16T15:05:33.491Z"
+      "at": "2026-12-17T18:05:11.210Z"
     },
     {
       "key": "feeds",
       "label": "뉴스·블로그 피드",
       "state": "ok",
       "detail": "76곳 모두 정상",
-      "at": "2026-12-17T15:00:07.754Z"
+      "at": "2026-12-17T18:00:06.288Z"
     },
     {
       "key": "claude",
       "label": "Claude 요약·편집",
       "state": "ok",
       "detail": "정상",
-      "at": "2026-12-16T15:12:46.014Z"
+      "at": "2026-12-17T18:11:08.890Z"
     },
     {
       "key": "schedule",
       "label": "자동 발행",
       "state": "ok",
-      "detail": "매일 03:00 · 다음 12월 18일 03:00",
+      "detail": "매일 03:00 · 다음 12월 19일 03:00",
       "at": null
     }
   ],
-  "alerts": [
-    {
-      "level": "fail",
-      "title": "X 로그인 필요",
-      "text": "Aside 브라우저에서 x.com에 로그인해 주세요"
-    }
-  ]
+  "alerts": []
 }
