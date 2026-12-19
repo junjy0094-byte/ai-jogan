@@ -1,18 +1,18 @@
 {
-  "checkedAt": "2026-12-18T21:08:07.054Z",
-  "lastCheckAt": "2026-12-18T21:08:04.690Z",
-  "state": "warn",
-  "label": "일부 주의",
+  "checkedAt": "2026-12-19T18:05:18.476Z",
+  "lastCheckAt": "2026-12-19T18:05:15.594Z",
+  "state": "fail",
+  "label": "확인 필요",
   "latest": {
     "date": "2026-12-18",
     "issue": 14,
     "publishedAt": "2026-12-18T21:08:04.690Z"
   },
   "lastRun": {
-    "date": "2026-12-18",
-    "startedAt": "2026-12-18T21:00:02.047Z",
-    "finishedAt": "2026-12-18T21:08:04.690Z",
-    "ok": true
+    "date": "2026-12-19",
+    "startedAt": "2026-12-19T18:00:02.140Z",
+    "finishedAt": "2026-12-19T18:05:15.600Z",
+    "ok": false
   },
   "schedule": {
     "times": [
@@ -20,8 +20,8 @@
       "06:00",
       "09:00"
     ],
-    "nextIssueAt": "2026-12-19T18:00:00.000Z",
-    "retryAt": "2026-12-19T00:00:00Z"
+    "nextIssueAt": "2026-12-20T18:00:00.000Z",
+    "retryAt": "2026-12-19T21:00:00Z"
   },
   "items": [
     {
@@ -29,50 +29,59 @@
       "label": "Aside 브라우저",
       "state": "ok",
       "detail": "연결됨",
-      "at": "2026-12-18T18:05:40.816Z"
+      "at": "2026-12-19T18:05:10.856Z"
     },
     {
       "key": "threads",
       "label": "Threads",
-      "state": "warn",
-      "detail": "일부만 수집 · 글 53개",
-      "at": "2026-12-18T18:05:40.816Z"
+      "state": "ok",
+      "detail": "로그인됨 · 글 44개",
+      "at": "2026-12-19T18:05:10.856Z"
     },
     {
       "key": "x",
       "label": "X",
       "state": "ok",
-      "detail": "로그인됨 · 글 52개",
-      "at": "2026-12-18T18:05:40.816Z"
+      "detail": "로그인됨 · 글 76개",
+      "at": "2026-12-19T18:05:10.856Z"
     },
     {
       "key": "youtube",
       "label": "YouTube 자막",
-      "state": "warn",
-      "detail": "영상 17개 중 16개",
-      "at": "2026-12-18T18:05:40.816Z"
+      "state": "ok",
+      "detail": "영상 19개 중 19개",
+      "at": "2026-12-19T18:05:10.856Z"
     },
     {
       "key": "feeds",
       "label": "뉴스·블로그 피드",
       "state": "ok",
       "detail": "76곳 모두 정상",
-      "at": "2026-12-18T18:00:15.198Z"
+      "at": "2026-12-19T18:00:06.919Z"
     },
     {
       "key": "claude",
       "label": "Claude 요약·편집",
-      "state": "ok",
-      "detail": "정상",
-      "at": "2026-12-18T21:08:04.690Z"
+      "state": "fail",
+      "detail": "사용량 한도 초과 · Dec 22, 5pm (Asia/Seoul) 재설정",
+      "at": "2026-12-19T18:05:15.594Z",
+      "fix": "한도가 풀린 뒤 자동 재시도 때 이어서 만듭니다"
     },
     {
       "key": "schedule",
       "label": "자동 발행",
       "state": "ok",
-      "detail": "매일 03:00 · 다음 12월 20일 03:00",
+      "detail": "매일 03:00 · 다음 12월 21일 03:00",
       "at": null
     }
   ],
-  "alerts": []
+  "alerts": [
+    {
+      "level": "fail",
+      "issue": true,
+      "date": "2026-12-19",
+      "title": "12월 19일 호를 아직 만들지 못했습니다",
+      "text": "Claude 사용량 한도에 걸렸습니다 (Dec 22, 5pm (Asia/Seoul) 재설정). 06:00에 자동으로 다시 시도합니다."
+    }
+  ]
 }
