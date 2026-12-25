@@ -1,17 +1,17 @@
 {
-  "checkedAt": "2026-12-24T18:17:31.396Z",
-  "lastCheckAt": "2026-12-24T18:17:29.657Z",
-  "state": "fail",
-  "label": "확인 필요",
+  "checkedAt": "2026-12-25T18:10:27.390Z",
+  "lastCheckAt": "2026-12-25T18:10:25.082Z",
+  "state": "warn",
+  "label": "일부 주의",
   "latest": {
-    "date": "2026-12-24",
-    "issue": 16,
-    "publishedAt": "2026-12-24T18:17:29.657Z"
+    "date": "2026-12-25",
+    "issue": 17,
+    "publishedAt": "2026-12-25T18:10:25.082Z"
   },
   "lastRun": {
-    "date": "2026-12-24",
-    "startedAt": "2026-12-24T18:07:06.793Z",
-    "finishedAt": "2026-12-24T18:17:29.657Z",
+    "date": "2026-12-25",
+    "startedAt": "2026-12-25T18:00:02.580Z",
+    "finishedAt": "2026-12-25T18:10:25.082Z",
     "ok": true
   },
   "schedule": {
@@ -20,8 +20,8 @@
       "06:00",
       "09:00"
     ],
-    "nextIssueAt": "2026-12-25T18:00:00.000Z",
-    "retryAt": "2026-12-24T21:00:00Z"
+    "nextIssueAt": "2026-12-26T18:00:00.000Z",
+    "retryAt": "2026-12-25T21:00:00Z"
   },
   "items": [
     {
@@ -29,58 +29,50 @@
       "label": "Aside 브라우저",
       "state": "ok",
       "detail": "연결됨",
-      "at": "2026-12-24T18:12:56.196Z"
+      "at": "2026-12-25T18:05:24.161Z"
     },
     {
       "key": "threads",
       "label": "Threads",
-      "state": "ok",
-      "detail": "로그인됨 · 글 69개",
-      "at": "2026-12-24T18:12:56.196Z"
+      "state": "warn",
+      "detail": "일부만 수집 · 글 35개",
+      "at": "2026-12-25T18:05:24.161Z"
     },
     {
       "key": "x",
       "label": "X",
       "state": "ok",
-      "detail": "로그인됨 · 글 58개",
-      "at": "2026-12-24T18:12:56.196Z"
+      "detail": "로그인됨 · 글 47개",
+      "at": "2026-12-25T18:05:24.161Z"
     },
     {
       "key": "youtube",
       "label": "YouTube 자막",
       "state": "ok",
-      "detail": "영상 16개 중 16개",
-      "at": "2026-12-24T18:12:56.196Z"
+      "detail": "영상 18개 중 18개",
+      "at": "2026-12-25T18:05:24.161Z"
     },
     {
       "key": "feeds",
       "label": "뉴스·블로그 피드",
       "state": "ok",
       "detail": "76곳 모두 정상",
-      "at": "2026-12-24T18:07:10.500Z"
+      "at": "2026-12-25T18:00:10.506Z"
     },
     {
       "key": "claude",
       "label": "Claude 요약·편집",
       "state": "ok",
       "detail": "정상",
-      "at": "2026-12-24T18:17:29.657Z"
+      "at": "2026-12-25T18:10:25.082Z"
     },
     {
       "key": "schedule",
       "label": "자동 발행",
       "state": "ok",
-      "detail": "매일 03:00 · 다음 12월 26일 03:00",
+      "detail": "매일 03:00 · 다음 12월 27일 03:00",
       "at": null
     }
   ],
-  "alerts": [
-    {
-      "level": "fail",
-      "issue": true,
-      "date": "2026-12-22",
-      "title": "12월 22일 호를 아직 만들지 못했습니다",
-      "text": "편집 단계에서 실패했습니다. 자동 재시도는 끝났습니다. PC에서 node src/run_daily.mjs --date 2026-12-22 --ensure 로 만들 수 있습니다."
-    }
-  ]
+  "alerts": []
 }
