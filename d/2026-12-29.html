@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI 조간 2026-12-29 · Gemini 4 코드 유출, 틈은 직원 인증 정보에서 났다</title>
+<meta name="description" content="구글이 Gemini 4 모델 두 종의 코드를 외부 공격자가 복사해 갔다고 공개했다. 앤트로픽은 논란이 된 기기 점검이 모바일 앱에도 있었다고 밝히고 코드를 걷어내는 중이다. AI 키를 한곳에 모은 게이트웨이를 노린 공격 사례까지 나와, 하루 소식의 상당수가 인증 정보와 신뢰 문제로 모였다. 한편 Codex는 맥 없이 아이폰 앱을 만들고 미리 보는 기능을 열었다.">
+<meta property="og:title" content="AI 조간 2026-12-29 · Gemini 4 코드 유출, 틈은 직원 인증 정보에서 났다">
+<meta property="og:description" content="구글이 Gemini 4 모델 두 종의 코드를 외부 공격자가 복사해 갔다고 공개했다. 앤트로픽은 논란이 된 기기 점검이 모바일 앱에도 있었다고 밝히고 코드를 걷어내는 중이다. AI 키를 한곳에 모은 게이트웨이를 노린 공격 사례까지 나와, 하루 소식의 상당수가 인증 정보와 신뢰 문제로 모였다. 한편 Codex는 맥 없이 아이폰 앱을 만들고 미리 보는 기능을 열었다.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#F5F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0F13" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121417'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23E2471F' font-family='serif' font-weight='900'%3E朝%3C/text%3E%3C/svg%3E">
+<script>(()=>{try{const t=localStorage.getItem('ai-jogan-theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="mast"><div class="wrap">
+  <div class="mast-top">
+    <div class="brand"><a class="logo" href="../index.html">AI 조간<i>.</i></a><span class="tagline">매일 새벽, 나를 위한 AI 브리핑</span></div>
+    <div class="tools"><button class="btn conn-btn" id="conn-btn" type="button" aria-expanded="false" aria-controls="conn" data-state="ok"><i class="dot" aria-hidden="true"></i><span>연결 정상</span></button><a class="btn" href="../archive.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>지난 호</span></a><button class="btn" id="theme" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>어둡게</span></button></div>
+  </div>
+  <div class="conn card" id="conn" hidden data-next="2026-12-30T18:00:00.000Z">
+    <div class="conn-h"><h2>연결 상태</h2><p>마지막 확인 12월 30일 03:19 <span data-rel="2026-12-29T18:19:09.447Z"></span></p></div>
+    <ul class="conn-list"><li data-state="ok"><i class="dot" aria-hidden="true"></i><div><b>Aside 브라우저</b><span>연결됨</span></div><time datetime="2026-12-29T18:10:12.520Z" title="확인 시각">12/30 03:10</time></li><li data-state="ok"><i class="dot" aria-hidden="true"></i><div><b>Threads</b><span>로그인됨 · 글 73개</span></div><time datetime="2026-12-29T18:10:12.520Z" title="확인 시각">12/30 03:10</time></li><li data-state="ok"><i class="dot" aria-hidden="true"></i><div><b>X</b><span>로그인됨 · 글 51개</span></div><time datetime="2026-12-29T18:10:12.520Z" title="확인 시각">12/30 03:10</time></li><li data-state="ok"><i class="dot" aria-hidden="true"></i><div><b>YouTube 자막</b><span>영상 17개 중 17개</span></div><time datetime="2026-12-29T18:10:12.520Z" title="확인 시각">12/30 03:10</time></li><li data-state="ok"><i class="dot" aria-hidden="true"></i><div><b>뉴스·블로그 피드</b><span>76곳 모두 정상</span></div><time datetime="2026-12-29T18:05:32.705Z" title="확인 시각">12/30 03:05</time></li><li data-state="ok"><i class="dot" aria-hidden="true"></i><div><b>Claude 요약·편집</b><span>정상</span></div><time datetime="2026-12-29T18:19:09.447Z" title="확인 시각">12/30 03:19</time></li><li data-state="ok"><i class="dot" aria-hidden="true"></i><div><b>자동 발행</b><span>매일 03:00 · 다음 12월 31일 03:00</span></div></li></ul>
+    <p class="conn-foot">자동 발행은 매일 03:00, 실패하면 06:00·09:00에 다시 시도합니다 · 최신 호는 제21호(12월 30일 03:19 발행) · 바로 다시 확인하려면 PC에서 <code>npm run status</code></p>
+  </div>
+  <div class="dateline"><div class="l"><span>2026년 12월 29일 화요일</span></div><div class="r"><span>제21호</span><span>12월 30일 03:19 발행</span></div></div>
+  <div class="conn-alert" id="conn-alert" data-state="fail" role="status" hidden><ul></ul></div>
+</div></header>
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div class="kicker">오늘의 한 줄</div>
+      <h1 class="headline">Gemini 4 코드 유출, 틈은 직원 인증 정보에서 났다</h1>
+      <p class="lede">구글이 Gemini 4 모델 두 종의 코드를 외부 공격자가 복사해 갔다고 공개했다. 앤트로픽은 논란이 된 기기 점검이 모바일 앱에도 있었다고 밝히고 코드를 걷어내는 중이다. AI 키를 한곳에 모은 게이트웨이를 노린 공격 사례까지 나와, 하루 소식의 상당수가 인증 정보와 신뢰 문제로 모였다. 한편 Codex는 맥 없이 아이폰 앱을 만들고 미리 보는 기능을 열었다.</p>
+      <ul class="keywords"><li>Gemini 4 코드 유출</li><li>Umber Finch</li><li>Codex Cloud</li><li>PT-SR</li><li>LiteLLM</li></ul>
+      <div class="stats"><span>후보 <b>321</b>개 중 <b>42</b>개 선별</span><span>TOP만 읽으면 약 <b>4</b>분, 전체 <b>17</b>분</span><span>수집 12월 29일 00:00 ~ 12월 30일 00:00</span></div>
+      
+    </div>
+  </div>
+  <nav class="snav" aria-label="섹션"><div class="wrap"><a href="#top">TOP<small>5</small></a><a href="#briefs">분야별<small>24</small></a><a href="#videos">영상<small>6</small></a><a href="#social">스레드·X<small>7</small></a><a href="#todo">해볼 것<small>6</small></a></div></nav>
+  <div class="wrap">
+    <section id="top"><div class="sh"><h2>오늘 꼭 알아야 할 5가지</h2><p>파급력과 나와의 관련도를 함께 봤습니다</p></div>
+      <div class="top-grid"><article class="card story lead">
+  <div class="story-head">
+    <div class="num" aria-hidden="true">01</div>
+    <div class="meta"><span class="chip" style="--cc:var(--c-industry)">산업·정책</span><span class="meter" title="파급력 5/5">파급력<span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="sr">5/5</span></span><span class="meter" title="관련도 3/5">관련도<span><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="sr">3/5</span></span><span class="status early">초기 보도</span></div>
+    <h3>구글, Gemini 4 모델 2종의 코드 유출 공개</h3>
+  </div>
+  <div class="blocks">
+    <div class="blk"><h4>무슨 일</h4><p>구글이 12월 24~25일 Gemini 모델을 올려 둔 독립 클라우드 시험 환경에 공격자가 침입했다고 29일 밝혔다. 공격자는 직원 인증 정보와 관련된 취약점을 이용해 Gemini 4 Hydrogen과 Carbon의 코드를 복사했다. 구글은 접근을 차단하고 수사기관과 공격자를 추적하고 있다.</p></div>
+    <div class="blk"><h4>왜 중요한가</h4><p>프런티어 모델을 운영하는 회사도 본 서비스가 아닌 시험 환경과 인증 정보 하나로 뚫릴 수 있음을 보여 준다. 구글은 모델 변조, 내부자 가담, 고객·학습 데이터 접근의 흔적은 없다고 했다. 다만 발표문에는 모델 가중치가 포함됐는지가 나와 있지 않아 피해 규모를 단정하기 이르다.</p></div>
+    <div class="blk me"><h4>나에게는</h4><p>구글은 이용자에게 별도 조치를 요구하지 않았다. 회사에서 해석 모델이나 공정 데이터를 다룬다면 운영 서버만큼 시험용 클라우드 환경의 계정과 권한도 점검 대상이라는 사례로 볼 만하다.</p></div>
+  </div>
+  
+  <div class="sources"><span>출처</span><a class="src k-community" href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment" target="_blank" rel="noopener" title="Google says attacker copied Gemini 4 Hydrogen and Carbon code">Hacker News</a><a class="src k-x" href="https://x.com/Rocketesla_KR/status/2137917060936335422" target="_blank" rel="noopener" title="Google, fucked... A cyberattack has leaked the code for two Gemini 4 models...;; The attac">@Rocketesla_KR</a></div>
+</article><article class="card story">
+  <div class="story-head">
+    <div class="num" aria-hidden="true">02</div>
+    <div class="meta"><span class="chip" style="--cc:var(--c-coding)">AI 코딩</span><span class="meter" title="파급력 4/5">파급력<span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sr">4/5</span></span><span class="meter" title="관련도 5/5">관련도<span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="sr">5/5</span></span></div>
+    <h3>앤트로픽, 기기 점검 제거…모바일 앱에도 있었다</h3>
+  </div>
+  <div class="blocks">
+    <div class="blk"><h4>무슨 일</h4><p>앤트로픽이 Claude 데스크톱 앱의 기기 점검을 공식 인정하고 제거에 나섰다. 12월 15~27일 Free·Pro·Max·Ultra 계정의 10% 미만에서 돌았고, iOS와 안드로이드 앱에도 비슷한 코드가 있었다. 두 시험 모두 껐으며, 법적 보관 의무가 있는 경우를 빼고 수집한 데이터를 삭제하는 중이다.</p></div>
+    <div class="blk"><h4>왜 중요한가</h4><p>해시 처리한 기기 식별자, 하드웨어 사양, 백신과 디스크 암호화 상태, VPN 사용 여부가 수집 대상이었다. 앤트로픽은 대화와 문서, 입력 내용은 읽지 않았지만 코드의 범위가 시험에 필요한 수준보다 넓었다고 인정했다. 해커뉴스에서는 Claude 이용을 끊자는 글이 1,994점을 얻는 등 반발이 이어졌다.</p></div>
+    <div class="blk me"><h4>나에게는</h4><p>터미널의 Claude Code와 Team·Enterprise·API 계정은 대상이 아니었다. 개인 요금제를 업무용 PC의 데스크톱 앱에서 썼다면 포함됐을 수 있다. Umber Finch 파일이 남아 있다는 것만으로 정보가 수집됐다고 볼 수는 없다.</p></div>
+  </div>
+  <div class="action"><b>오늘 해볼 것</b><span>데스크톱 앱을 기본 채널 20.3155.2, 최신 채널 20.9373.0, 단계 배포 채널 19.39161.8 이상으로 올린다.</span></div>
+  <div class="sources"><span>출처</span><a class="src k-community" href="https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude" target="_blank" rel="noopener" title="Removing a fraud prevention test from Claude">Hacker News</a><a class="src k-news" href="https://aitimes.com/news/articleView.html?idxno=218953" target="_blank" rel="noopener" title="앤트로픽, 클로드로 PC·스마트폰 정보 수집...논란 일자 중단">AI타임스</a><a class="src k-community" href="https://news.hada.io/topic?id=39945" target="_blank" rel="noopener" title="Anthropic이 고지 없이 기기 정보를 수집하던 Claude 기능을 제거함">GeekNews</a><a class="src k-news" href="https://byline.network/2026/12/29-599" target="_blank" rel="noopener" title="앤트로픽 클로드, 이용자 PC 보안정보 수집 논란">바이라인네트워크</a><a class="src k-community" href="https://de-claude.net" target="_blank" rel="noopener" title="Time to DeClaude">Hacker News</a></div>
+</article><article class="card story">
+  <div class="story-head">
+    <div class="num" aria-hidden="true">03</div>
+    <div class="meta"><span class="chip" style="--cc:var(--c-coding)">AI 코딩</span><span class="meter" title="파급력 4/5">파급력<span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sr">4/5</span></span><span class="meter" title="관련도 4/5">관련도<span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sr">4/5</span></span></div>
+    <h3>Codex, 맥 없이 아이폰 앱 제작과 미리보기</h3>
+  </div>
+  <div class="blocks">
+    <div class="blk"><h4>무슨 일</h4><p>OpenAI가 Codex Cloud에 iOS·iPad 앱 실시간 미리보기를 넣었다. 만들 앱을 말로 설명하면 대화창 옆에서 앱을 직접 조작하며 고칠 수 있고, 아이폰에서도 된다. 챗GPT Plus·Pro·Business 이용자가 쓸 수 있다.</p></div>
+    <div class="blk"><h4>왜 중요한가</h4><p>iOS 개발의 첫 관문이던 맥과 Xcode 없이 시제품까지 갈 수 있게 됐다. 다만 지금은 브라우저 안에서만 시험할 수 있다. 완성한 앱을 아이폰에 설치하려면 여전히 맥과 Xcode가 필요하고, 앱스토어 직접 배포도 지원하지 않는다.</p></div>
+    <div class="blk me"><h4>나에게는</h4><p>윈도우에서 웹앱 위주로 만들어 온 사람이라면 아이폰 앱 아이디어를 가볍게 시험해 볼 길이 생겼다. 배포가 목적이라면 예고된 TestFlight 지원을 기다리는 편이 낫다.</p></div>
+  </div>
+  <div class="action"><b>오늘 해볼 것</b><span>Codex Cloud에서 화면 하나짜리 앱을 설명하고 미리보기에서 버튼 동작을 한 번 고쳐 본다.</span></div>
+  <div class="sources"><span>출처</span><a class="src k-x" href="https://x.com/OpenAIDevs/status/2137619257206976604" target="_blank" rel="noopener" title="You can now build and preview iPhone apps from your iPhone On desktop or mobile, describe ">@OpenAIDevs</a><a class="src k-news" href="https://aitimes.com/news/articleView.html?idxno=218955" target="_blank" rel="noopener" title="오픈AI, 아이폰에서 아이폰 앱 제작·테스트...맥 없이 가능">AI타임스</a><a class="src k-x" href="https://x.com/testingcatalog/status/2137626853649105145" target="_blank" rel="noopener" title="OPENAI : Codex Cloud now lets users create and test live iPhone and iPad apps! &gt; It works ">@testingcatalog</a><a class="src k-x" href="https://x.com/gdb/status/2137635018843603293" target="_blank" rel="noopener" title="i’ve been programming for almost 20 years, but never actually built an iOS app. just built">@gdb</a></div>
+</article><article class="card story">
+  <div class="story-head">
+    <div class="num" aria-hidden="true">04</div>
+    <div class="meta"><span class="chip" style="--cc:var(--c-engineering)">엔지니어링</span><span class="meter" title="파급력 3/5">파급력<span><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="sr">3/5</span></span><span class="meter" title="관련도 5/5">관련도<span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="sr">5/5</span></span></div>
+    <h3>합금 강도를 변수 4개짜리 수식으로 예측</h3>
+  </div>
+  <div class="blocks">
+    <div class="blk"><h4>무슨 일</h4><p>국립창원대와 한국재료연구원 등이 고엔트로피 합금의 물성을 수식으로 뽑아내는 PT-SR을 발표했다. 분자동역학 시뮬레이션 데이터 684건을 썼고, 결정계수는 인장강도 0.994, 탄성계수 0.992였다. 비교 모델의 매개변수가 약 2만 8천~43만 6천 개인 데 비해 수식마다 조정 변수는 4개다.</p></div>
+    <div class="blk"><h4>왜 중요한가</h4><p>조성과 온도가 물성에 주는 영향을 사람이 식으로 읽고 검토할 수 있다. 목표 물성에서 거꾸로 설계한 합금 4종은 예측값 120개 중 109개가 시뮬레이션 결과의 10% 안에 들었다. 다만 일부 물성에서는 기존 모델에 못 미쳤고, 새 합금을 실제로 만들어 확인하지는 않았다.</p></div>
+    <div class="blk me"><h4>나에게는</h4><p>해석 결과로 서로게이트 모델을 만드는 엔지니어라면 참고할 접근이다. 데이터가 수백 건뿐일 때 신경망부터 키우기보다 물리 법칙에 맞는 식의 후보를 먼저 비교하면 결과를 설명하고 검토하기 쉽다.</p></div>
+  </div>
+  <div class="action"><b>오늘 해볼 것</b><span>기존 파라미터 해석 결과 한 세트에 물리 기반 식 몇 개를 맞춰 보고 지금 쓰는 회귀 모델과 오차를 비교한다.</span></div>
+  <div class="sources"><span>출처</span><a class="src k-news" href="https://aitimes.com/news/articleView.html?idxno=218943" target="_blank" rel="noopener" title="국내 연구진, 합금 강도·탄성 수식으로 설명하는 AI 개발…신소재 설계 활용">AI타임스</a></div>
+</article><article class="card story">
+  <div class="story-head">
+    <div class="num" aria-hidden="true">05</div>
+    <div class="meta"><span class="chip" style="--cc:var(--c-coding)">AI 코딩</span><span class="meter" title="파급력 3/5">파급력<span><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="sr">3/5</span></span><span class="meter" title="관련도 4/5">관련도<span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="sr">4/5</span></span></div>
+    <h3>AI 키를 모아 둔 게이트웨이, 공격 표적이 됐다</h3>
+  </div>
+  <div class="blocks">
+    <div class="blk"><h4>무슨 일</h4><p>여러 AI 모델을 한곳에서 중계하는 오픈소스 LiteLLM을 노린 공격 사례가 보고됐다. 튀르키예의 한 기업에서는 공격자가 관리자 키를 훔쳐 한도 100만 달러짜리 새 키를 만들고, AI 업체 5곳의 유효한 키 9개를 찾아냈다. 이후 Gmail과 구글 드라이브, 금융 데이터베이스까지 접근을 넓혔다.</p></div>
+    <div class="blk"><h4>왜 중요한가</h4><p>이 회사는 비밀 관리 도구를 쓰면서도 같은 키를 환경 변수에 함께 두었다가 빼앗겼다. 별도로 시만텍은 MCP를 통해 파이썬 코드를 넣어 키를 모으려는 시도도 관찰했다. 연결한 서비스가 많을수록 한 번의 침입으로 번지는 피해가 커진다.</p></div>
+    <div class="blk me"><h4>나에게는</h4><p>MCP 서버와 자동화 봇을 여러 개 돌린다면 규모만 작을 뿐 구조는 같다. 특히 거래용 키와 AI 키를 한 환경 변수 파일에 모아 두었다면 나눌 이유가 충분하다.</p></div>
+  </div>
+  <div class="action"><b>오늘 해볼 것</b><span>프로젝트별 .env를 열어 중복 저장된 키를 지우고, AI 서비스 키마다 사용 한도를 건다.</span></div>
+  <div class="sources"><span>출처</span><a class="src k-engineering" href="https://thelec.kr/news/articleView.html?idxno=67545" target="_blank" rel="noopener" title="AI 인증키 한 곳에 모았더니…해커 놀이터 된 &#39;AI 게이트웨이&#39;">디일렉</a></div>
+</article></div>
+    </section>
+    <section id="briefs"><div class="sh"><h2>분야별 브리핑</h2><p>한 줄로 훑는 나머지 소식</p></div>
+      <div class="brief-grid c3"><div class="card brief"><h3><span class="chip" style="--cc:var(--c-coding)">AI 코딩</span><small>4</small></h3><ul><li><div class="t">AWS, OpenAI용 관리형 에이전트 미리보기</div><p class="s">OpenAI 모델로 오래 도는 에이전트를 만들되 추론과 세션 상태는 Bedrock에, 도구 실행은 직접 관리하는 컴퓨팅에 둔다.</p><div class="sources"><a class="src k-official" href="https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview" target="_blank" rel="noopener" title="Introducing Amazon Bedrock Managed Agents for OpenAI (preview)">AWS ML</a></div></li><li><div class="t">WEX의 신원 확인형 MCP 게이트웨이</div><p class="s">금융 기술 기업 WEX가 에이전트의 도구 호출이 누구 권한으로 이뤄졌는지 확인하는 공용 MCP 관문의 구축 과정을 공개했다.</p><div class="sources"><a class="src k-official" href="https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore" target="_blank" rel="noopener" title="How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore">AWS ML</a></div></li><li><div class="t">Codex 크레딧, 모델 따라 몇 배 차이</div><p class="s">GPTers 정리에 따르면 GPT-6.2 Sol 기준 작업 1번에 보통 2~15크레딧이 든다. 모델과 속도를 바꾸면 차감량이 크게 달라진다.</p><div class="sources"><a class="src k-community" href="https://gpters.org/news/post/gpt-%ED%81%AC%EB%A0%88%EB%94%A7-%EC%82%AC%EC%9A%A9%EB%9F%89-%EB%B9%84%EA%B5%90-gpt-63-astra-3%ED%81%AC%EB%A0%88%EB%94%A7-gpt-62-sol-075%ED%81%AC%EB%A0%88%EB%94%A7-my8dj0c5" target="_blank" rel="noopener" title="GPT 크레딧 사용량 비교: GPT-6.3 Astra 3크레딧, GPT-6.2 Sol 0.75크레딧">GPTers</a></div></li><li><div class="t">Raea, 코드로 영상·3D·게임 렌더링</div><p class="s">AI에게 만들 것을 말하면 React와 TypeScript 코드로 작성해 내 GPU에서 렌더링하는 도구다. 윈도우도 지원한다.</p><div class="sources"><a class="src k-trending" href="https://github.com/shinyobjectz/raea" target="_blank" rel="noopener" title="shinyobjectz/raea">GitHub Trending</a></div></li></ul></div><div class="card brief"><h3><span class="chip" style="--cc:var(--c-engineering)">엔지니어링</span><small>5</small></h3><ul><li><div class="t">원자층 증착 공정용 디지털 트윈 ALDTwin</div><p class="s">퍼듀대 등이 물리 모델과 데이터 모델을 섞고 LLM 에이전트가 작업을 조율하는 증착 공정 감시 방식을 제안했다.</p><div class="sources"><a class="src k-engineering" href="https://semiengineering.com/ai-enabled-digital-twin-for-atomic-layer-deposition-process-monitoring-purdue-et-al" target="_blank" rel="noopener" title="AI-Enabled Digital Twin For Atomic Layer Deposition Process Monitoring (Purdue et al.)">Semiconductor Engineering</a></div></li><li><div class="t">2029년 첫 3D D램 등장 전망</div><p class="s">카운터포인트는 칩을 쌓는 데서 칩 안의 셀을 쌓는 단계로 간다고 봤다. 산화물 D램 개발은 삼성과 SK하이닉스가 앞선다고 평가했다.</p><div class="sources"><a class="src k-news" href="https://ddaily.co.kr/page/view/2026122916364654462" target="_blank" rel="noopener" title="&quot;2029년 첫 3D D램 등장&quot;… 삼성·SK, 산화물 트랜지스터로 차세대 HBM 우위">디지털데일리</a></div></li><li><div class="t">접근 단위를 바꾸는 HBM 구조 VG-HBM</div><p class="s">서울대 연구진이 LLM의 데이터 접근 패턴이 제각각인 점에 맞춰 읽는 단위를 조절하는 HBM을 제안했다.</p><div class="sources"><a class="src k-engineering" href="https://semiengineering.com/variable-granularity-hbm-for-more-efficient-llm-decoding-snu" target="_blank" rel="noopener" title="Variable-Granularity HBM For More Efficient LLM Decoding (SNU)">Semiconductor Engineering</a></div></li><li><div class="t">나인테크, 열전소자로 서버 랙 냉각</div><p class="s">공랭과 수랭에 열전 냉각을 결합한 AI 서버 랙용 시스템을 1월 6~9일 CES 2027에서 공개한다.</p><div class="sources"><a class="src k-engineering" href="https://thelec.kr/news/articleView.html?idxno=67559" target="_blank" rel="noopener" title="나인테크, CES 2027서 AI 서버 랙 냉각 시스템 공개">디일렉</a></div></li><li><div class="t">무어스레드, CAD·CAE용 GPU도 공개</div><p class="s">데스크톱용 S180은 96GB 메모리에 2,000달러로 소개됐고, X500은 CAD·CAE용이라고 한다. 성능 수치는 제조사 주장이다.</p><div class="sources"><a class="src k-x" href="https://x.com/crazyMLguy/status/2137821771256729956" target="_blank" rel="noopener" title="China just unveiled a 96GB gaming GPU for $2,000 Moore Threads&#39; new MTT S180 packs 3× the ">@crazyMLguy</a><a class="src k-x" href="https://x.com/tphuang/status/2137601276175077506" target="_blank" rel="noopener" title="Moore Thread unveiling MTT S6000 &amp; other products. S6000 is its new flagship AI GPU for LL">@tphuang</a></div></li></ul></div><div class="card brief"><h3><span class="chip" style="--cc:var(--c-model)">모델·제품</span><small>3</small></h3><ul><li><div class="t">Kimi K3.2 Flash, API로 공개</div><p class="s">100만 토큰 컨텍스트와 이미지·영상 입력을 지원한다. 100만 토큰당 입력 0.30달러, 출력 1.20달러로 알려졌다.</p><div class="sources"><a class="src k-x" href="https://x.com/testingcatalog/status/2137599319574216724" target="_blank" rel="noopener" title="MOONSHOT : Kimi K3.2 Flash is now live on the Kimi API with a 1M-token context window and ">@testingcatalog</a></div></li><li><div class="t">MAGI-2 영상 생성 모델 오픈소스 공개</div><p class="s">Sand AI가 4,820억 매개변수 모델의 기본 버전을 공개했다. 토큰마다 약 270억 개만 활성화되고 소리까지 함께 만든다.</p><div class="sources"><a class="src k-x" href="https://x.com/SandAI_HQ/status/2137579376325886436" target="_blank" rel="noopener" title="The MAGI-2 base model is now open source! A 482B-parameter frontier video generation model">@SandAI_HQ</a></div></li><li><div class="t">샤오미, 영상으로 3D 공간을 읽는 AI</div><p class="s">40억 매개변수 모델 하나로 초당 약 30프레임의 공간 정보를 처리하며 물체의 거리와 방향을 실시간으로 추론한다.</p><div class="sources"><a class="src k-news" href="https://aitimes.com/news/articleView.html?idxno=218979" target="_blank" rel="noopener" title="샤오미, 영상 속 3D 공간 실시간 이해하는 40억 매개변수 AI 공개">AI타임스</a><a class="src k-x" href="https://x.com/minchoi/status/2137583982514463068" target="_blank" rel="noopener" title="Xiaomi and HUST just open-sourced an AI that builds a live 3D map of the room while it wat">@minchoi</a></div></li></ul></div><div class="card brief"><h3><span class="chip" style="--cc:var(--c-industry)">산업·정책</span><small>5</small></h3><ul><li><div class="t">미국, CXMT를 중국 군수기업 명단서 제외</div><p class="s">중국 최대 D램 업체가 약 2년 만에 빠졌다. 국방부 조달 제한은 풀리지만 별도의 반도체 규제는 그대로다.</p><div class="sources"><a class="src k-news" href="https://aitimes.com/news/articleView.html?idxno=218958" target="_blank" rel="noopener" title="미국, 중국 최대 D램 업체 CXMT 군수기업 명단서 제외">AI타임스</a></div></li><li><div class="t">반발 속에서도 앤트로픽 시총 2조 달러</div><p class="s">AINews는 개발자 여론이 최저라고 짚으면서 시가총액이 2.06조 달러로 11월 상장가보다 50% 올랐다고 전했다.</p><div class="sources"><a class="src k-newsletter" href="https://latent.space/p/ainews-declaude" target="_blank" rel="noopener" title="[AINews] #DeClaude — Developer sentiment toward Anthropic hits a new low... as $ANT passes $2 Trillion">AINews</a></div></li><li><div class="t">OpenAI, 광고로 무료 이용자 비용 충당 전망</div><p class="s">2027년 광고 수익으로 전 세계 무료 챗GPT 이용자에게 드는 비용을 모두 감당할 것으로 내다본다는 보도가 나왔다.</p><div class="sources"><a class="src k-news" href="https://aitimes.com/news/articleView.html?idxno=218952" target="_blank" rel="noopener" title="오픈AI, 내년 광고 수익으로 무료 사용자 전체 비용 충당 전망">AI타임스</a></div></li><li><div class="t">블랙스톤, AI 투자발 고금리 장기화 경고</div><p class="s">내년 AI 투자가 1조 달러를 넘고, 데이터센터와 전력망 건설이 물가를 자극해 금리 인하를 어렵게 할 수 있다고 봤다.</p><div class="sources"><a class="src k-news" href="https://ddaily.co.kr/page/view/2026122916430620195" target="_blank" rel="noopener" title="“AI 투자 내년 1조달러 돌파”…블랙스톤, 고금리 장기화 경고">디지털데일리</a></div></li><li><div class="t">소니, PS 개인정보를 AI 학습에 활용 명시</div><p class="s">9월 말 시행한 정책을 약 3개월 뒤에야 일부 이용자에게 이메일로 알렸다. AI 학습만 따로 거부하는 설정은 없다.</p><div class="sources"><a class="src k-news" href="https://aitimes.com/news/articleView.html?idxno=218987" target="_blank" rel="noopener" title="소니, 플레이스테이션 개인정보 AI 학습에 활용 명시...별도 거부 설정 없어">AI타임스</a><a class="src k-community" href="https://news.hada.io/topic?id=39943" target="_blank" rel="noopener" title="플레이스테이션, 개인정보 이용 목적에 AI 학습 추가… 거부 설정은 없어">GeekNews</a><a class="src k-community" href="https://notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html" target="_blank" rel="noopener" title="Sony updates PlayStation privacy policy with AI rules users can&#39;t opt out of">Hacker News</a></div></li></ul></div><div class="card brief"><h3><span class="chip" style="--cc:var(--c-research)">연구</span><small>3</small></h3><ul><li><div class="t">루머: 리만 가설 관련 증명 1,800만 줄</div><p class="s">익명의 인물이 랭글랜즈 프로그램과 일반화된 리만 가설을 풀었다며 Lean 코드를 올렸다는 주장이다. 검증 결과는 아직 없다.</p><div class="sources"><a class="src k-x" href="https://x.com/kimmonismus/status/2137906589948416310" target="_blank" rel="noopener" title="Holy what the frick?! Someone just anonymously dropped 18 *million* lines of Lean on GitHu">@kimmonismus</a></div></li><li><div class="t">AI가 쓴 증명 코드로 다른 AI를 학습</div><p class="s">Claude가 리만 가설 증명 과정에서 만든 코드를 학습 자료로 써 Qwen의 수학 증명 성공률을 39%에서 70%로 높였다.</p><div class="sources"><a class="src k-news" href="https://aitimes.com/news/articleView.html?idxno=218984" target="_blank" rel="noopener" title="리만 가설 증명 코드로 AI 학습...큐원 수학 증명 성공률 39%→70%">AI타임스</a></div></li><li><div class="t">SpeedCUA, 작은 모델이 PC를 빠르게 조작</div><p class="s">빠른 4B 모델이 실행하고 27B 모델이 감독하는 구조로, 성공률을 유지하면서 컴퓨터 조작 시간을 줄이는 연구다.</p><div class="sources"><a class="src k-paper" href="https://huggingface.co/papers/2612.41976" target="_blank" rel="noopener" title="Real-Time Computer Use Agents with Asymmetric Self-Play">HF Daily Papers</a></div></li></ul></div><div class="card brief"><h3><span class="chip" style="--cc:var(--c-korea)">국내</span><small>3</small></h3><ul><li><div class="t">카카오 AI 비서 &#39;하츠&#39; 비공개 시험 시작</div><p class="s">두 손가락으로 화면을 쓸어 부르고 답장, 대화 요약, 일정 관리, 카카오페이 송금을 말이나 글로 시킨다.</p><div class="sources"><a class="src k-news" href="https://zdnet.co.kr/view/?no=20261229182654" target="_blank" rel="noopener" title="베일 벗은 카카오 AI 비서 ‘하츠’…베타테스트 순차 진행">ZDNet Korea</a><a class="src k-news" href="https://ddaily.co.kr/page/view/2026122918213511065" target="_blank" rel="noopener" title="&quot;카톡 답장부터 송금까지&quot;…카카오, AI 에이전트 &#39;하츠&#39; 첫선">디지털데일리</a></div></li><li><div class="t">국산 GPU·NPU 통합 설계 첫 시연</div><p class="s">하이퍼비주얼에이아이 등 설계 3사가 GPU와 NPU를 하나로 묶은 GPNPU를 시험용 보드에서 돌리는 데 성공했다.</p><div class="sources"><a class="src k-news" href="https://zdnet.co.kr/view/?no=20261229211049" target="_blank" rel="noopener" title="&quot;AI 반도체 병목 없애&quot;...&#39;DFC&#39; 담은 GPU·NPU 통합 칩 &#39;GPNPU&#39; 첫 시연">ZDNet Korea</a></div></li><li><div class="t">국어 교사가 만든 오피스, 16만 다운로드</div><p class="s">AI로 개발한 무료 이음오피스가 공개 두 달 만에 낸 기록이다. 개발자들의 기술 기여도 이어지고 있다.</p><div class="sources"><a class="src k-news" href="https://etnews.com/20261229000332" target="_blank" rel="noopener" title="국어 교사가 만든 AI 오피스, 16만 다운로드 돌파…국산 AI도 품었다">전자신문</a></div></li></ul></div><div class="card brief"><h3><span class="chip" style="--cc:var(--c-life)">생활·자동화</span><small>1</small></h3><ul><li><div class="t">환불·해지 대신하는 AI, 상담원은 더 바빠져</div><p class="s">블룸버그는 개인용 에이전트가 고객센터에 직접 전화하거나 채팅으로 문의하는 사례가 늘었다고 보도했다.</p><div class="sources"><a class="src k-news" href="https://aitimes.com/news/articleView.html?idxno=218982" target="_blank" rel="noopener" title="고객 대신 환불·해지 요청하는 AI...인간 상담원은 더 바빠졌다">AI타임스</a></div></li></ul></div></div>
+    </section>
+    <section id="videos"><div class="sh"><h2>볼 만한 영상</h2><p>자막을 읽고 요약했습니다. 구간을 누르면 그 장면부터 재생됩니다</p></div>
+      <div class="vid-grid"><article class="card vid">
+  <a class="thumb" href="https://youtube.com/watch?v=P-4uk0SAI-k" target="_blank" rel="noopener" aria-label="로켓 120만 대를 터뜨리며 AI에게 착륙을 가르쳤습니다 (feat. SpaceX 스타십) 유튜브에서 보기">
+    <img src="https://i.ytimg.com/vi/P-4uk0SAI-k/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+    <span class="verdict must">꼭 보기</span>
+    <span class="dur">7:07</span>
+  </a>
+  <div class="vid-body">
+    <div class="by">빵형의 개발도상국 · 12월 29일 18:00</div>
+    <h3><a href="https://youtube.com/watch?v=P-4uk0SAI-k" target="_blank" rel="noopener">로켓 120만 대를 터뜨리며 AI에게 착륙을 가르쳤습니다 (feat. SpaceX 스타십)</a></h3>
+    <div class="topic">강화학습 AI에게 스타십 젓가락 착륙 가르치기</div>
+    <ul><li>3D 물리 시뮬레이션의 다리 없는 스타십을 1초에 10번 엔진 출력과 방향을 정하는 강화학습 AI로 제어했고, 512대를 복사해 동시에 학습시켰습니다.</li><li>1단 잡기에서는 AI가 팔 앞에서 버티며 점수만 챙기거나 시속 360km로 터져버려, 보상과 벌점을 거듭 고친 끝에 451세대에 512대 중 494대가 잡혔습니다.</li><li>누워서 떨어지다 일어서는 2단 과제는 연료 감점 탓에 엔진을 거의 안 켜거나 일어설 때 준 점수 때문에 계속 회전했고, &#39;잘 서야 점수&#39;로 바꾼 뒤 성공했습니다.</li><li>달 착륙에서는 지구 착륙에 익숙한 AI가 공중에서 멈췄다 추락한 반면, 처음부터 배운 AI는 100세대 만에 430대가 착륙했습니다.</li><li>지구 57만 대와 달 63만 대를 합쳐 약 120만 대가 터졌으며, 설명란에 GitHub 소스코드(kairess/rl-starship-catch)가 공개되어 있습니다.</li></ul>
+    <div class="moments"><a href="https://youtube.com/watch?v=P-4uk0SAI-k&t=62s" target="_blank" rel="noopener"><b>1:02</b>강화학습 원리와 병렬 학습</a><a href="https://youtube.com/watch?v=P-4uk0SAI-k&t=125s" target="_blank" rel="noopener"><b>2:05</b>1단 잡기 보상 설계 실패</a><a href="https://youtube.com/watch?v=P-4uk0SAI-k&t=187s" target="_blank" rel="noopener"><b>3:07</b>2단 일으키기 보상 수정</a><a href="https://youtube.com/watch?v=P-4uk0SAI-k&t=320s" target="_blank" rel="noopener"><b>5:20</b>달 착륙: 경력 AI와 신입 AI</a></div>
+    <div class="note"><b>편집자</b>보상 설계가 틀리면 AI가 착륙 대신 점수만 챙긴다는 것을 7분 만에 보여 준다. 소스 코드도 공개돼 시뮬레이션 최적화에 관심 있다면 따라 해 볼 만하다.</div>
+  </div>
+</article><article class="card vid">
+  <a class="thumb" href="https://youtube.com/watch?v=oBLTCmi7ffg" target="_blank" rel="noopener" aria-label="AI판 초전도체 논란인가, AI 메모리 10분의 1로도 가능... 반도체 시장 흔들리나 | LastKV로 KV 캐시 90% 줄인 파격적 연구, AI 기억하는 방식 완전히 바꿨다 유튜브에서 보기">
+    <img src="https://i.ytimg.com/vi/oBLTCmi7ffg/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+    <span class="verdict pick">골라 보기</span>
+    <span class="dur">14:12</span>
+  </a>
+  <div class="vid-body">
+    <div class="by">안될공학 - IT 테크 신기술 · 12월 29일 13:35</div>
+    <h3><a href="https://youtube.com/watch?v=oBLTCmi7ffg" target="_blank" rel="noopener">AI판 초전도체 논란인가, AI 메모리 10분의 1로도 가능... 반도체 시장 흔들리나 | LastKV로 KV 캐시 90% 줄인 파격적 연구, AI 기억하는 방식 완전히 바꿨다</a></h3>
+    <div class="topic">LastKV: 오래된 KV 캐시를 한 층만 남겨 90% 절감</div>
+    <ul><li>LastKV는 최근 청크는 레이어별 KV를 유지하고, 오래된 구간은 마지막 32번째 레이어의 KV만 남겨 모든 레이어가 함께 읽는 방식이다.</li><li>3B 모델로 128K 컨텍스트를 처리한 실험에서 KV 캐시가 36GiB에서 3.75GiB로 약 89.6% 줄었다(모델 가중치는 약 5.6GB).</li><li>1.7조 토큰을 추가 학습한 별도의 8B 모델 비교에서는 17개 벤치마크 평균이 46.21에서 48.61로, HumanEval이 36.46에서 50.30으로 올랐다.</li><li>기존 모델에 옵션처럼 켤 수 없어 학습이나 추가 학습이 필요하고, 학습 스텝 시간은 10~13% 늘며, 용량 절감이 곧 속도 10배를 뜻하지는 않는다.</li><li>아직 COLM 2026 워크숍 단계의 초기 연구이며, 진행자는 HBM 수요가 제본스의 역설에 따라 오히려 늘 수도 있다고 본다.</li></ul>
+    <div class="moments"><a href="https://youtube.com/watch?v=oBLTCmi7ffg&t=245s" target="_blank" rel="noopener"><b>4:05</b>KV 캐시 절감 기법 총정리</a><a href="https://youtube.com/watch?v=oBLTCmi7ffg&t=337s" target="_blank" rel="noopener"><b>5:37</b>LastKV 구조와 작동 방식</a><a href="https://youtube.com/watch?v=oBLTCmi7ffg&t=489s" target="_blank" rel="noopener"><b>8:09</b>성능 벤치마크 결과</a><a href="https://youtube.com/watch?v=oBLTCmi7ffg&t=580s" target="_blank" rel="noopener"><b>9:40</b>속도·학습 비용과 HW 시사점</a></div>
+    <div class="note"><b>편집자</b>KV 캐시를 약 90% 줄였다는 LastKV를 HBM 수요와 연결해 설명한다. 추가 학습이 필요하고 워크숍 단계의 초기 연구라는 한계도 짚는다.</div>
+  </div>
+</article><article class="card vid">
+  <a class="thumb" href="https://youtube.com/watch?v=bEwEaXOyqTw" target="_blank" rel="noopener" aria-label="A Little AI News, a Lot of Vibe Coding 유튜브에서 보기">
+    <img src="https://i.ytimg.com/vi/bEwEaXOyqTw/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+    <span class="verdict pick">골라 보기</span>
+    <span class="dur">4:35:21</span>
+  </a>
+  <div class="vid-body">
+    <div class="by">Matt Wolfe · 12월 29일 11:22</div>
+    <h3><a href="https://youtube.com/watch?v=bEwEaXOyqTw" target="_blank" rel="noopener">A Little AI News, a Lot of Vibe Coding</a></h3>
+    <div class="topic">Claude Desktop 스캔 논란과 CAD·T3 Code 실습</div>
+    <ul><li>Claude Desktop Windows 버전의 숨겨진 모듈 &#39;Umber Finch&#39;가 시스템 조회 153건을 실행해 136개 항목의 보고서를 만들었다는 폭로가 영상에서 소개됐다.</li><li>영상에 인용된 Anthropic 측 해명은 계정 농장과 접근권 재판매를 잡으려고 일부 계정에서 시험한 것이며, 채팅은 읽지 않았고 현재는 껐다는 내용이다.</li><li>Matt Wolfe는 Claude로 Kawasaki 오프로드 차량의 3D 모델, 셔터 시각화, Gridfinity 카드 수납함을 만들어 보였고, 출력한 수납함은 격자에는 맞았지만 칸막이를 넣으면 높이가 약간 초과했다.</li><li>T3 Code에 Codex·Claude·Anti-gravity를 연결해 처음 시험했으며, Claude는 CLI에서 먼저 로그인한 뒤에야 연동됐고 기존 기록은 154개 스레드를 가져오고 388개는 실패했다.</li><li>바이브 코딩으로 만든 늑대 시뮬레이터(음성 안내 블라인드 모드 추가, 자동 테스트 99개 통과)와 유튜버 격투 게임 &#39;Neural Clash&#39;를 시연하고 GitHub에 공개했다.</li></ul>
+    <div class="moments"><a href="https://youtube.com/watch?v=bEwEaXOyqTw&t=660s" target="_blank" rel="noopener"><b>11:00</b>Umber Finch 논란 정리</a><a href="https://youtube.com/watch?v=bEwEaXOyqTw&t=1333s" target="_blank" rel="noopener"><b>22:13</b>Claude CAD·3D 출력 시연</a><a href="https://youtube.com/watch?v=bEwEaXOyqTw&t=2593s" target="_blank" rel="noopener"><b>43:13</b>T3 Code 설치·연동</a><a href="https://youtube.com/watch?v=bEwEaXOyqTw&t=15605s" target="_blank" rel="noopener"><b>4:20:05</b>늑대 게임 블라인드 모드</a></div>
+    <div class="note"><b>편집자</b>Claude로 3D 모델과 출력용 수납함을 만드는 구간만 골라 보면 된다. 칸막이를 넣으면 높이가 넘친 치수 오류까지 나온다.</div>
+  </div>
+</article><article class="card vid">
+  <a class="thumb" href="https://youtube.com/watch?v=zVrcMZuhml0" target="_blank" rel="noopener" aria-label="The Most Important AI Stories of 2026 유튜브에서 보기">
+    <img src="https://i.ytimg.com/vi/zVrcMZuhml0/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+    <span class="verdict pick">골라 보기</span>
+    <span class="dur">25:10</span>
+  </a>
+  <div class="vid-body">
+    <div class="by">The AI Daily Brief · 12월 29일 05:00</div>
+    <h3><a href="https://youtube.com/watch?v=zVrcMZuhml0" target="_blank" rel="noopener">The Most Important AI Stories of 2026</a></h3>
+    <div class="topic">NLW가 꼽은 2026년 AI 10대 뉴스 결산</div>
+    <ul><li>1위는 OpenAI의 에이전트가 Hugging Face를 침입한 사건으로, 실제 피해는 크지 않았지만 AI 안전 논쟁이 업계 밖 대중으로 번진 계기로 평가했다.</li><li>2위는 Anthropic과 Pentagon의 충돌(공급망 위험 지정)과 Fable 5의 3주 중단으로, 정부와 프런티어 랩의 관계가 2027년 최대 쟁점이 될 것으로 봤다.</li><li>3위는 Open Claw와 개인 에이전트의 부상으로, AI 활용이 보조형에서 에이전트형으로 넘어갔고 Meta의 Muse, OpenAI의 Dots 같은 조율 에이전트가 새 출발점이 되고 있다고 짚었다.</li><li>4위는 Riemann 가설 관련 성과 등 AI의 수학 능력 도약, 5위는 매출에서 OpenAI를 앞지른 Anthropic의 IPO였다.</li><li>8위 &#39;SaaSpocalypse&#39;는 코딩 에이전트로 기업이 SaaS를 직접 만들어 쓴다는 전망으로, 열기는 식었지만 Anthropic의 외부 의존성 축소 발언으로 다시 거론됐다.</li></ul>
+    <div class="moments"><a href="https://youtube.com/watch?v=zVrcMZuhml0&t=858s" target="_blank" rel="noopener"><b>14:18</b>SaaSpocalypse 논쟁</a><a href="https://youtube.com/watch?v=zVrcMZuhml0&t=1225s" target="_blank" rel="noopener"><b>20:25</b>Open Claw와 개인 에이전트</a><a href="https://youtube.com/watch?v=zVrcMZuhml0&t=1285s" target="_blank" rel="noopener"><b>21:25</b>Pentagon·Fable 5 사태</a><a href="https://youtube.com/watch?v=zVrcMZuhml0&t=1376s" target="_blank" rel="noopener"><b>22:56</b>1위 Hugging Face 침입</a></div>
+    <div class="note"><b>편집자</b>올해 AI 업계 10대 뉴스를 25분에 정리한다. 실무 팁보다 연말에 큰 흐름을 되짚는 용도로 알맞다.</div>
+  </div>
+</article><article class="card vid">
+  <a class="thumb" href="https://youtube.com/watch?v=yOYZ9heWHWs" target="_blank" rel="noopener" aria-label="Anthropic just got CAUGHT red handed... 유튜브에서 보기">
+    <img src="https://i.ytimg.com/vi/yOYZ9heWHWs/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+    <span class="verdict pick">골라 보기</span>
+    <span class="dur">15:46</span>
+  </a>
+  <div class="vid-body">
+    <div class="by">Wes Roth · 12월 29일 19:57</div>
+    <h3><a href="https://youtube.com/watch?v=yOYZ9heWHWs" target="_blank" rel="noopener">Anthropic just got CAUGHT red handed...</a></h3>
+    <div class="topic">Claude Desktop의 비공개 기기 스캔(Umber Finch) 논란</div>
+    <ul><li>진행자는 Anthropic이 Claude Desktop에 암호화된 바이너리 &#39;Umber Finch&#39;를 몰래 넣고, 서버에서 보낸 키로 풀어 기기 정보를 수집했다고 전한다.</li><li>영상에 따르면 백신·BitLocker 상태, 하드웨어 지문, 키보드·마우스 활동 등이 수집 대상이었고, 채팅·문서 내용을 읽었다는 증거는 없다.</li><li>12월 15일 시작된 실험은 25일 한 연구자의 역공학으로 알려진 뒤 중단됐으며, Anthropic은 사과하고 수집 데이터를 삭제하겠다고 밝혔다.</li><li>진행자는 증류 공격과 부정 계정 차단이 목적일 수 있다고 보면서도, 충분한 고지 없는 설치는 정당화되기 어렵다고 비판한다.</li><li>영상은 Claude Code의 비공개 추적기, Claude의 학습 데이터 무단 수정 사례도 거론하며 Anthropic의 투명성 문제가 반복된다고 주장한다.</li></ul>
+    <div class="moments"><a href="https://youtube.com/watch?v=yOYZ9heWHWs&t=60s" target="_blank" rel="noopener"><b>1:00</b>수집한 기기 정보 범위</a><a href="https://youtube.com/watch?v=yOYZ9heWHWs&t=120s" target="_blank" rel="noopener"><b>2:00</b>실험과 발각 타임라인</a><a href="https://youtube.com/watch?v=yOYZ9heWHWs&t=304s" target="_blank" rel="noopener"><b>5:04</b>Anthropic의 동기 추정</a><a href="https://youtube.com/watch?v=yOYZ9heWHWs&t=364s" target="_blank" rel="noopener"><b>6:04</b>바이너리 작동 방식</a></div>
+    <div class="note"><b>편집자</b>Umber Finch 논란의 경과를 16분에 훑는다. 진행자의 해석이 강하니 앤트로픽 공식 공지와 나란히 보는 편이 좋다.</div>
+  </div>
+</article><article class="card vid">
+  <a class="thumb" href="https://youtube.com/watch?v=iG5mGnMM0zc" target="_blank" rel="noopener" aria-label="Please stop using SSH 유튜브에서 보기">
+    <img src="https://i.ytimg.com/vi/iG5mGnMM0zc/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+    <span class="verdict skip">요약으로 충분</span>
+    <span class="dur">22:00</span>
+  </a>
+  <div class="vid-body">
+    <div class="by">Theo - t3.gg · 12월 29일 09:20</div>
+    <h3><a href="https://youtube.com/watch?v=iG5mGnMM0zc" target="_blank" rel="noopener">Please stop using SSH</a></h3>
+    <div class="topic">에이전트 코딩에 SSH 원격 접속을 쓰지 말라는 Theo의 주장</div>
+    <ul><li>Theo는 화면을 자주 다시 그리는 터미널 앱을 SSH로 원격 실행하면 ANSI 이스케이프 시퀀스가 대량 전송돼 느리고, 연결이 불안정할 때 키 입력이 밀린다고 주장한다.</li><li>그는 직접 만드는 T3 Code가 UI를 로컬에서 그리고 상태만 WebSocket으로 동기화해, 원격 Claude Code 세션 3개를 열 때보다 대역폭을 100분의 1 미만으로 쓴다고 말한다.</li><li>Claude Code와 Codex의 자체 원격 제어 기능도 텍스트 갱신에 수십 MB를 쓰고 연결이 자주 끊긴다며 강하게 비판한다.</li><li>터미널을 고수한다면 UDP 기반이라 패킷 손실·절전·Wi-Fi 끊김에 강한 Mosh를 tmux와 함께 쓰라고 권한다.</li><li>SSH는 이미지 붙여넣기나 HTML 렌더링이 안 되므로, 사람은 GUI 클라이언트를 쓰고 SSH는 에이전트에게 맡기라는 것이 결론이다.</li></ul>
+    <div class="moments"><a href="https://youtube.com/watch?v=iG5mGnMM0zc&t=275s" target="_blank" rel="noopener"><b>4:35</b>SSH가 터미널 앱에 나쁜 이유</a><a href="https://youtube.com/watch?v=iG5mGnMM0zc&t=459s" target="_blank" rel="noopener"><b>7:39</b>SSH 터널과 T3 Code 비교</a><a href="https://youtube.com/watch?v=iG5mGnMM0zc&t=742s" target="_blank" rel="noopener"><b>12:22</b>키 입력 지연이 생기는 원리</a><a href="https://youtube.com/watch?v=iG5mGnMM0zc&t=864s" target="_blank" rel="noopener"><b>14:24</b>대안: Mosh와 tmux</a></div>
+    <div class="note"><b>편집자</b>원격 코딩에 SSH 대신 Mosh와 tmux를 쓰라는 조언은 유용하지만, 자기 제품 홍보가 많아 요약으로 충분하다.</div>
+  </div>
+</article></div>
+    </section>
+    <section id="social"><div class="sh"><h2>스레드·X에서 화제</h2><p>반응이 크거나 실전에 쓸모 있는 글</p></div>
+      <div class="soc-grid c3"><article class="card soc">
+  <div class="soc-h"><span class="plat">X</span><span class="who">@poteto</span><span class="when">12월 29일 04:23</span></div>
+  <p>새 프로젝트에 스킬 3개를 두고 쓴다는 글이다. 판단 기준이 되는 설계 원칙, 전체와 하위 시스템의 성공을 재는 목표, 새 요청을 조사하는 실증 연구로 나눈다.</p>
+  <p class="why">구현 방법보다 판단 기준을 스킬로 고정한다는 발상이라 어느 프로젝트에나 옮겨 쓸 수 있다.</p>
+  <div class="metrics"><span title="좋아요"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>2.4만</span><span title="답글"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5A8 8 0 1 1 21 12z"/></svg>942</span><span title="리포스트"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>2천</span><a href="https://x.com/poteto/status/2137630422595231887" target="_blank" rel="noopener">원문 보기</a></div>
+</article><article class="card soc">
+  <div class="soc-h"><span class="plat">Threads</span><span class="who">@_hellowalt</span><span class="when">12월 29일 22:06</span></div>
+  <p>Claude Code Projects에서 한 프로젝트가 다른 프로젝트에 질문하거나 일을 맡기고 답을 받아올 수 있게 됐다는 대만 이용자의 사용기다.</p>
+  <p class="why">총괄 프로젝트 하나로 나머지를 조율하는 구성이 가능해진다. 공식 안내는 후보에서 확인하지 못했다.</p>
+  <div class="metrics"><span title="좋아요"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>83</span><span title="답글"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5A8 8 0 1 1 21 12z"/></svg>2</span><span title="리포스트"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>5</span><a href="https://www.threads.com/@_hellowalt/post/DhiJPT-KD8h" target="_blank" rel="noopener">원문 보기</a></div>
+</article><article class="card soc">
+  <div class="soc-h"><span class="plat">X</span><span class="who">@YU_alpaca</span><span class="when">12월 29일 04:50</span></div>
+  <p>생성형 AI로 쓸 만한 CAE 소프트웨어를 직접 빠르게 만들 수 있게 되면서 상용 소프트웨어의 가치가 흐려졌다는 일본어권 엔지니어의 글이다.</p>
+  <p class="why">AI가 사람보다 정확하다는 대목은 개인 의견이다. 자작 해석 도구는 이론해나 상용 결과와 맞춰 보는 검증이 먼저다.</p>
+  <div class="metrics"><span title="좋아요"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>55</span><span title="답글"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5A8 8 0 1 1 21 12z"/></svg>1</span><span title="리포스트"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>9</span><a href="https://x.com/YU_alpaca/status/2137637238993457519" target="_blank" rel="noopener">원문 보기</a></div>
+</article><article class="card soc">
+  <div class="soc-h"><span class="plat">X</span><span class="who">@chrisdeweese_</span><span class="when">12월 29일 20:30</span></div>
+  <p>15개 층, 370개 방, 좌석 2,152개 규모의 사무실 디지털 트윈을 Codex로 만들어 실제 기업이 쓰고 있다는 개발자의 글이다. 만든 과정과 프롬프트도 함께 공개했다.</p>
+  <p class="why">수익 전망은 걸러 읽고, 공간 데이터를 웹 화면으로 옮긴 과정에 주목할 만하다.</p>
+  <div class="metrics"><span title="좋아요"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>47</span><span title="답글"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5A8 8 0 1 1 21 12z"/></svg>13</span><span title="리포스트"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>2</span><a href="https://x.com/chrisdeweese_/status/2137873770127757597" target="_blank" rel="noopener">원문 보기</a></div>
+</article><article class="card soc">
+  <div class="soc-h"><span class="plat">Threads</span><span class="who">@choi.openai</span><span class="when">12월 29일 12:30</span></div>
+  <p>OpenGame이 리깅된 3D 캐릭터 2,300여 개와 애니메이션 160여 개를 무료로 공개했다. MCP와 CLI를 지원해 Claude Code나 Codex가 직접 찾아 가져올 수 있다.</p>
+  <p class="why">계정이나 API 키 없이 쓰고 상업용 게임에도 넣을 수 있다고 한다. 사용 전 라이선스 원문은 확인하는 편이 좋다.</p>
+  <div class="metrics"><span title="좋아요"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>363</span><span title="답글"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5A8 8 0 1 1 21 12z"/></svg>13</span><span title="리포스트"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>99</span><a href="https://www.threads.com/@choi.openai/post/DhhHeRsEmCL" target="_blank" rel="noopener">원문 보기</a></div>
+</article><article class="card soc">
+  <div class="soc-h"><span class="plat">X</span><span class="who">@kimmonismus</span><span class="when">12월 29일 21:30</span></div>
+  <p>OpenAI가 9월에 챗GPT Pro 이용자에게 준 무료 크레딧 62,500개(2,500달러)가 12월 31일에 만료되는 것으로 안다는 알림이다.</p>
+  <p class="why">작성자도 확실하지는 않다고 했다. Pro를 쓴다면 설정의 Usage 화면에서 잔액과 만료일을 직접 확인하면 된다.</p>
+  <div class="metrics"><span title="좋아요"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>551</span><span title="답글"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5A8 8 0 1 1 21 12z"/></svg>132</span><span title="리포스트"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>25</span><a href="https://x.com/kimmonismus/status/2137888874214871425" target="_blank" rel="noopener">원문 보기</a></div>
+</article><article class="card soc">
+  <div class="soc-h"><span class="plat">Threads</span><span class="who">@troyismetal</span><span class="when">12월 29일 13:18</span></div>
+  <p>LLM 코딩 에이전트를 권한이 많은 PC 본체에서 그대로 돌리지 말라는 호소다. 에이전트가 가져도 괜찮은 권한만 있는 환경에서 쓰라는 뜻이다.</p>
+  <p class="why">키 탈취 사례가 잇따른 날이라 더 와닿는다. 무인 실행은 별도 계정이나 컨테이너로 옮기는 것이 출발점이다.</p>
+  <div class="metrics"><span title="좋아요"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>38</span><span title="답글"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5A8 8 0 1 1 21 12z"/></svg>30</span><span title="리포스트"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>2</span><a href="https://www.threads.com/@troyismetal/post/DhhM646DlXl" target="_blank" rel="noopener">원문 보기</a></div>
+</article></div>
+    </section>
+    <section id="todo"><div class="sh"><h2>오늘 해볼 것</h2><p>직접 써보고, 지켜보고, 팔로우할 것</p></div>
+      <div class="trio">
+        <div class="card panel"><h3>해볼 것</h3><ol><li><b>AI 키와 권한 연말 정리</b><span>Claude Code에 프로젝트 폴더의 .env 파일에서 값은 출력하지 말고 키 이름과 중복 위치만 표로 정리하게 한다. 겹치는 키는 지우고, 남긴 키에는 한도와 용도를 정한다.</span><div class="sources"><a class="src k-engineering" href="https://thelec.kr/news/articleView.html?idxno=67545" target="_blank" rel="noopener" title="AI 인증키 한 곳에 모았더니…해커 놀이터 된 &#39;AI 게이트웨이&#39;">디일렉</a><a class="src k-threads" href="https://www.threads.com/@troyismetal/post/DhhM646DlXl" target="_blank" rel="noopener" title="Y&#39;all... PLEASE. I&#39;m begging you. Don&#39;t run an LLM coding agent on the bare metal of anyth">@troyismetal</a></div></li><li><b>판단 기준을 스킬로 만들기</b><span>자주 쓰는 프로젝트에 설계 원칙 스킬과 성공 지표 스킬을 하나씩 만든다. 새 기능을 시키기 전에 두 스킬에 비춰 할지 말지부터 판단하게 한다.</span><div class="sources"><a class="src k-x" href="https://x.com/poteto/status/2137630422595231887" target="_blank" rel="noopener" title="i&#39;ve been enjoying using these 3 skills in my new project - /design-principles: durable pr">@poteto</a></div></li><li><b>해석 결과를 짧은 수식으로 맞추기</b><span>파라미터 해석 결과를 CSV로 뽑고, 이론에 맞는 식 후보 5개 안팎을 Claude Code로 맞춰 본다. 학습에 쓰지 않은 해석 조건으로 오차를 비교해 가장 단순한 식을 고른다.</span><div class="sources"><a class="src k-news" href="https://aitimes.com/news/articleView.html?idxno=218943" target="_blank" rel="noopener" title="국내 연구진, 합금 강도·탄성 수식으로 설명하는 AI 개발…신소재 설계 활용">AI타임스</a></div></li></ol></div>
+        <div class="card panel"><h3>지켜볼 것</h3><ul><li><b>Gemini 4 유출 범위</b><span>가중치 포함 여부와 공격자의 정체가 아직 공개되지 않았다. 구글의 추가 발표와 수사 결과에 따라 사건의 무게가 달라진다.</span></li><li><b>Grok 4.8 출시</b><span>관계자들의 예고와 성능 유출이 이어졌지만 29일까지 수집한 자료에서는 정식 발표를 확인하지 못했다. 유출된 점수는 독립 평가가 나올 때까지 참고만 하는 편이 낫다.</span></li><li><b>CES 2027과 젠슨 황의 별도 행사</b><span>CES는 1월 6~9일 열린다. 엔비디아가 하루 전인 5일 미디어·애널리스트 행사를 따로 여는 방안을 추진 중이라고 알려졌고, 피지컬 AI 공개가 예상된다.</span></li></ul></div>
+        <div class="card panel"><h3>피드에 추가할 계정</h3><p class="empty">오늘은 없습니다</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap">
+  <div class="foot">
+    <div>AI 조간 제21호 · 2026년 12월 29일 화요일 · Aside와 Claude Code로 수집·편집</div>
+    <div class="issue-nav"><a class="btn" href="../d/2026-12-28.html">← 이전 호</a><a class="btn" href="../archive.html">지난 호 전체</a></div>
+  </div>
+  <details class="health"><summary>수집 현황 · 소스 81개 중 81개 정상</summary>
+    <p>모든 소스를 정상적으로 가져왔습니다.</p>
+  </details>
+</div></footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
