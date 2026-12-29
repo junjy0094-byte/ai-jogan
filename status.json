@@ -1,18 +1,18 @@
 {
-  "checkedAt": "2026-12-29T00:00:09.216Z",
-  "lastCheckAt": "2026-12-29T00:00:06.595Z",
-  "state": "fail",
-  "label": "확인 필요",
+  "checkedAt": "2026-12-29T18:05:24.674Z",
+  "lastCheckAt": "2026-12-29T18:05:22.093Z",
+  "state": "ok",
+  "label": "연결 정상",
   "latest": {
-    "date": "2026-12-27",
-    "issue": 19,
-    "publishedAt": "2026-12-27T18:11:46.518Z"
+    "date": "2026-12-28",
+    "issue": 20,
+    "publishedAt": "2026-12-29T18:05:22.093Z"
   },
   "lastRun": {
     "date": "2026-12-28",
-    "startedAt": "2026-12-29T00:00:02.458Z",
-    "finishedAt": "2026-12-29T00:00:06.600Z",
-    "ok": false
+    "startedAt": "2026-12-29T18:00:02.609Z",
+    "finishedAt": "2026-12-29T18:05:22.093Z",
+    "ok": true
   },
   "schedule": {
     "times": [
@@ -20,8 +20,8 @@
       "06:00",
       "09:00"
     ],
-    "nextIssueAt": "2026-12-29T18:00:00.000Z",
-    "retryAt": null
+    "nextIssueAt": "2026-12-30T18:00:00.000Z",
+    "retryAt": "2026-12-29T21:00:00Z"
   },
   "items": [
     {
@@ -62,26 +62,17 @@
     {
       "key": "claude",
       "label": "Claude 요약·편집",
-      "state": "fail",
-      "detail": "사용량 한도 초과 · 12월 29일 09:50에 풀림",
-      "at": "2026-12-29T00:00:06.595Z",
-      "fix": "한도가 풀린 뒤 자동 재시도 때 이어서 만듭니다"
+      "state": "ok",
+      "detail": "정상",
+      "at": "2026-12-29T18:05:22.093Z"
     },
     {
       "key": "schedule",
       "label": "자동 발행",
       "state": "ok",
-      "detail": "매일 03:00 · 다음 12월 30일 03:00",
+      "detail": "매일 03:00 · 다음 12월 31일 03:00",
       "at": null
     }
   ],
-  "alerts": [
-    {
-      "level": "fail",
-      "issue": true,
-      "date": "2026-12-28",
-      "title": "12월 28일 호를 아직 만들지 못했습니다",
-      "text": "Claude 사용량 한도에 걸렸습니다 (12월 29일 09:50에 풀림). 12월 30일 03:00 자동 실행 때 함께 만듭니다."
-    }
-  ]
+  "alerts": []
 }
