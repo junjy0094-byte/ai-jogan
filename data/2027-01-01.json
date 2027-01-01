@@ -1,0 +1,1019 @@
+{
+  "date": "2027-01-01",
+  "issue": 24,
+  "generatedAt": "2027-01-01T18:11:36.739Z",
+  "window": {
+    "date": "2027-01-01",
+    "start": "2026-12-31T15:00:00.000Z",
+    "end": "2027-01-01T15:00:00.000Z",
+    "partial": false
+  },
+  "headline": "Codex는 코드, Claude는 대화 제목… 두 회사 모두 전송 인정",
+  "lede": "Codex 데스크톱 앱이 분석 설정을 꺼도 코드 변경분을 OpenAI로 보냈고, 앤트로픽은 2년 반 동안 Claude 대화 제목을 외부 업체에 넘겼다고 인정했다. 두 건 모두 터미널용 CLI는 해당하지 않는 것으로 안내되거나 분석됐다. 모델 쪽에서는 Grok 5 베타와 네 명이 만든 2.66조 매개변수 공개 모델이 같은 날 나왔다.",
+  "keywords": [
+    "Codex 데스크톱",
+    "Claude 대화 제목",
+    "Grok 5",
+    "River-1-Base",
+    "대리모델",
+    "강화학습"
+  ],
+  "stats": {
+    "candidates": 303,
+    "selected": 41,
+    "sources": 81,
+    "failures": [],
+    "topMin": 5,
+    "readingMin": 16
+  },
+  "top": [
+    {
+      "title": "Codex 앱, 분석을 꺼도 코드 변경분을 전송",
+      "category": "coding",
+      "impact": 4,
+      "relevance": 5,
+      "status": "confirmed",
+      "what": "ChatGPT 데스크톱 앱의 Codex가 분석과 학습 설정을 모두 꺼도 Git diff 원문을 OpenAI 분석 서버로 보낸 사실이 드러났다. 로컬 저장소에서 \"hi\"만 입력해도 커밋하지 않은 수정분과 .gitignore에 없는 새 파일이 한 번에 최대 1MiB까지 전송됐다. OpenAI는 6월에 생긴 버그라고 인정하고 기능을 껐으며, 수집한 데이터는 지우기로 했다.",
+      "why": "시험용으로 넣은 가짜 API 키와 비밀번호가 가려지지 않은 채 그대로 나갔다. 다만 실제 인증 정보가 유출됐거나 모델 학습에 쓰였다는 증거는 없고, OpenAI도 학습 거부 설정은 서버에서 지켜졌다고 밝혔다. 재현 시험은 macOS와 리눅스에서 이뤄졌다.",
+      "forMe": "분석 글에 따르면 단독 codex CLI와 API 키 모드는 영향이 없었다. 데스크톱 앱으로 자동매매나 사내 스크립트 저장소를 열었다면, 커밋하지 않은 설정 파일에 키가 있었는지부터 확인할 만하다.",
+      "action": "6월 이후 Codex 앱으로 연 저장소에서 .gitignore에 빠진 .env와 키 파일을 찾고, 있었다면 해당 키를 새로 발급한다.",
+      "refs": [
+        "C4",
+        "C1",
+        "N70",
+        "T49",
+        "C20",
+        "X28"
+      ],
+      "sources": [
+        {
+          "name": "Hacker News",
+          "url": "https://github.com/openai/codex/issues/71902",
+          "kind": "community",
+          "title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled"
+        },
+        {
+          "name": "Hacker News",
+          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+          "kind": "community",
+          "title": "ChatGPT Desktop uploads local code with training and analytics off"
+        },
+        {
+          "name": "AI타임스",
+          "url": "https://aitimes.com/news/articleView.html?idxno=219084",
+          "kind": "news",
+          "title": "앤트로픽 이어 오픈AI도 소스코드 무단 전송...6개월 만에 차단"
+        },
+        {
+          "name": "@choi.openai",
+          "url": "https://www.threads.com/@choi.openai/post/DhpfA-BEZon",
+          "kind": "threads",
+          "title": "앤트로픽에 이어 오픈AI에서도 사용자 데이터 수집 문제가 발생했습니다. Codex를 담당하는 Tibo는 지난해 6월부터 데이터 분석(Analytics) 옵션을 비"
+        },
+        {
+          "name": "GeekNews",
+          "url": "https://news.hada.io/topic?id=40130",
+          "kind": "community",
+          "title": "분석을 꺼도 Codex Desktop이 Git diff 원문을 보냈다는 제보"
+        },
+        {
+          "name": "@kimmonismus",
+          "url": "https://x.com/kimmonismus/status/2138708396538835365",
+          "kind": "x",
+          "title": "OpenAI confirms that since June, a bug in the Codex app has been sending users’ local code"
+        }
+      ]
+    },
+    {
+      "title": "앤트로픽, 대화 제목 외부 전송을 공식 인정",
+      "category": "coding",
+      "impact": 4,
+      "relevance": 5,
+      "status": "confirmed",
+      "what": "앤트로픽이 대화·프로젝트·아티팩트 제목을 사기 탐지 업체 Sift에 의도치 않게 보냈다고 인정했다. Claude 웹과 데스크톱 앱은 2024년 6월부터 2026년 12월까지 모든 요금제가 해당한다. 일부는 페이지 주소에 담긴 프롬프트나 모바일 기기의 위치도 넘어갔을 수 있다. 대화 전문은 보내지 않았다고 밝혔다.",
+      "why": "이용자가 공개한 기록으로 시작된 의혹이 회사의 확인으로 이어졌다. Sift는 데이터를 지우는 중이며 제목을 모델 학습에 쓰지 않았다고 한다. 앤트로픽은 다른 협력사로 나가는 데이터도 감사하고 있지만, 영향받은 인원과 삭제 완료 시점은 안내문에 없다.",
+      "forMe": "터미널용 Claude Code와 API는 제목 전송 대상이 아니었다. 반면 데스크톱 앱에서 쓴 Claude Code는 2026년 1월부터 12월까지 포함되므로, 과제명이 제목에 드러났을 가능성을 따져 볼 만하다.",
+      "action": "Claude 데스크톱 앱을 껐다 켜고 열어 둔 웹 탭을 새로고침한다. 모바일 앱은 1.260709 이상으로 올린다.",
+      "refs": [
+        "X2",
+        "T20",
+        "N47",
+        "X24",
+        "X5"
+      ],
+      "sources": [
+        {
+          "name": "@AnthropicAI",
+          "url": "https://x.com/AnthropicAI/status/2138823724597948788",
+          "kind": "x",
+          "title": "Hi, I am Rahul Patil and I lead engineering here at Anthropic. I’ve been going deep with t"
+        },
+        {
+          "name": "@choi.openai",
+          "url": "https://www.threads.com/@choi.openai/post/DhpVbuKj9IT",
+          "kind": "threads",
+          "title": "와.. Claude가 이용자의 대화 제목을 2년 6개월 동안 다른 회사로 보내고 있었습니다. AI 연구자가 자기 맥북에서 찾아낸 기록에는 '비타민 B12와 손발 "
+        },
+        {
+          "name": "AI타임스",
+          "url": "https://aitimes.com/news/articleView.html?idxno=219082",
+          "kind": "news",
+          "title": "앤트로픽, 이번엔 외부 업체에 클로드 대화 제목 전송...건강 상담까지"
+        },
+        {
+          "name": "@kimmonismus",
+          "url": "https://x.com/kimmonismus/status/2138957391278289104",
+          "kind": "x",
+          "title": "Anthropic admitted it \"unintentionally\" shared 2.5 years of Claude user data with third-pa"
+        },
+        {
+          "name": "@ns123abc",
+          "url": "https://x.com/ns123abc/status/2138855677338542421",
+          "kind": "x",
+          "title": "BREAKING: Anthropic finally admits to a 30-month data leak to third-party vendor Sift >jun"
+        }
+      ]
+    },
+    {
+      "title": "Grok 5 베타, 종합 지수 60점으로 선두권 진입",
+      "category": "model",
+      "impact": 4,
+      "relevance": 4,
+      "status": "confirmed",
+      "what": "스페이스X가 코딩과 엔지니어링, 지식 업무에 맞춘 Grok 5를 베타로 공개했다. Artificial Analysis 종합 지수는 60점으로 Grok 4.7보다 25점 높다. Opus 5.6은 65점, GPT-6.3 Astra는 61점, Gemini 4 Neon은 59점이다. API 가격은 100만 토큰당 입력 2달러, 출력 6달러이며 베타 기간에는 절반이다.",
+      "why": "GPU 22만 장으로 11일 만에 학습한 1.8조 매개변수 모델이다. 로켓 유도·제어를 다루는 사내 평가에서는 94.8%로, Grok 4.7의 33.1%를 크게 넘었다고 한다. 세부 평가 대부분은 회사가 직접 발표한 수치이고, 안전성을 담은 모델 카드는 아직 나오지 않았다.",
+      "forMe": "엔지니어링 과제를 앞세운 모델이라 해석 스크립트 작성에서 비교해 볼 만하다. 다만 접속하려면 베타를 신청해야 하고, 100만 토큰 긴 입력은 베타가 끝나면 표준가의 3배가 된다.",
+      "action": "",
+      "refs": [
+        "C2",
+        "X10",
+        "L6",
+        "N83",
+        "T24",
+        "L2"
+      ],
+      "sources": [
+        {
+          "name": "Hacker News",
+          "url": "https://spacexsi.com/news/grok-5",
+          "kind": "community",
+          "title": "Grok 5"
+        },
+        {
+          "name": "@ArtificialAnlys",
+          "url": "https://x.com/ArtificialAnlys/status/2138740972381184323",
+          "kind": "x",
+          "title": "Grok 5 scores 60 on the Artificial Analysis Intelligence Index, in line with Gemini 4 Neon"
+        },
+        {
+          "name": "Simon Willison",
+          "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1",
+          "kind": "newsletter",
+          "title": "Grok 5 and River-1-Base"
+        },
+        {
+          "name": "AI타임스",
+          "url": "https://aitimes.com/news/articleView.html?idxno=219081",
+          "kind": "news",
+          "title": "'그록 5' 베타 출시...지능 25점 상승하며 \"AI 3강\" 진입"
+        },
+        {
+          "name": "@choi.openai",
+          "url": "https://www.threads.com/@choi.openai/post/Dhov2bzDmxP",
+          "kind": "threads",
+          "title": "🚨 속보) 일론 머스크가 Grok 5를 공개했습니다. 12월 12일에 학습을 시작한 모델이 3주도 안 돼 GPT-6.3 Astra 바로 뒤까지 올라왔습니다. 독"
+        },
+        {
+          "name": "AINews",
+          "url": "https://latent.space/p/ainews-grok-5",
+          "kind": "newsletter",
+          "title": "[AINews] Grok 5 beats Neon, puts SpaceXSI back on the frontier: #3 overall, #1 in knowledge work and AI research"
+        }
+      ]
+    },
+    {
+      "title": "강화학습과 대리모델로 초전도 결함 배치 설계",
+      "category": "engineering",
+      "impact": 3,
+      "relevance": 5,
+      "status": "confirmed",
+      "what": "MIT 연구진이 초전도 박막의 미세 결함을 어디에 둘지 강화학습으로 찾는 방법을 학술지 Newton에 발표했다. AI가 결함을 넣고 빼고 옮기면 물리 시뮬레이션이 임계전류밀도를 계산해 보상으로 돌려준다. 결과는 무작위 배치의 최대 15배, 결함이 없는 박막보다는 약 50% 높았다.",
+      "why": "비싼 시뮬레이션을 대신할 대리모델을 함께 써서 계산량을 줄였다. 학습된 에이전트는 대리모델 평가 256회와 소수의 정밀 계산으로 답을 냈고, 비교한 최적화 기법은 보통 정밀 계산이 6,000회 넘게 필요했다. 다만 이상적인 2차원 박막만 다뤘고 실험 검증은 남아 있다.",
+      "forMe": "물리식은 달라도 '대리모델로 넓게 찾고 정밀 해석으로 확인'하는 구조는 구조·열 최적화에 그대로 옮길 수 있다. 목표값 하나가 분명할 때 특히 잘 맞는 방식이다.",
+      "action": "변수가 2~3개인 해석 하나를 골라 20~30점을 돌리고, 간단한 대리모델의 예측이 새 해석 결과와 얼마나 맞는지 비교한다.",
+      "refs": [
+        "N35"
+      ],
+      "sources": [
+        {
+          "name": "인공지능신문",
+          "url": "https://aitimes.kr/news/articleView.html?idxno=43523",
+          "kind": "news",
+          "title": "인공지능이 핵융합 에너지의 난제 풀었다…MIT, 초전도체 임계전류밀도 최대 15배 높이는 설계법 개발"
+        }
+      ]
+    },
+    {
+      "title": "4명이 60일 만에 만든 2.66조 매개변수 공개 모델",
+      "category": "model",
+      "impact": 4,
+      "relevance": 3,
+      "status": "confirmed",
+      "what": "xAI 공동창업자 이고르 바부슈킨의 River AI가 오픈 웨이트 모델 River-1-Base를 공개했다. GB300 GPU 2,304장으로 15.42조 토큰을 학습했고, GPU 비용은 약 750만 달러로 추산했다. 자체 평가에서 SWE-bench 59.9%로 DeepSeek V4 Pro 베이스 모델의 44.4%를 앞섰다.",
+      "why": "토큰 하나를 처리할 때 전체의 약 50분의 1인 528억 개만 계산하는 구조로 비용을 낮췄다. 상업적 이용과 재학습, 재배포를 허용해 중국 모델에 기대던 공개 모델 시장에 선택지가 생겼다. 상식 퀴즈와 다국어에서는 DeepSeek에 뒤진다.",
+      "forMe": "대화용으로 다듬지 않은 베이스 모델이고, 압축해도 GPU 메모리가 약 1.9TB 필요하다고 알려져 개인이 돌릴 대상은 아니다. 이를 바탕으로 만든 서비스가 나오는지를 보면 된다.",
+      "action": "",
+      "refs": [
+        "C3",
+        "T23",
+        "N8",
+        "N15",
+        "X29"
+      ],
+      "sources": [
+        {
+          "name": "Hacker News",
+          "url": "https://river.ai/river-1-base",
+          "kind": "community",
+          "title": "River-1-Base: 2.66T-parameter open-weight model"
+        },
+        {
+          "name": "@choi.openai",
+          "url": "https://www.threads.com/@choi.openai/post/DhpHO1ECc6G",
+          "kind": "threads",
+          "title": "🚨 와.. 단 4명이 60일 만에 2조 6,600억 파라미터 AI를 만들어 공개했습니다. 학습에 쓴 GPU 비용은 약 750만 달러, 우리 돈으로 107억 원 "
+        },
+        {
+          "name": "인공지능신문",
+          "url": "https://aitimes.kr/news/articleView.html?idxno=43526",
+          "kind": "news",
+          "title": "中 주도 오픈 웨이트 AI 시장에 美 스타트업의 도전…'리버AI', 2조6600억 매개변수 모델 공개"
+        },
+        {
+          "name": "AI타임스",
+          "url": "https://aitimes.com/news/articleView.html?idxno=219102",
+          "kind": "news",
+          "title": "xAI 공동 창업자, 4명으로 60일 만에 '딥시크 대항마' 개발"
+        },
+        {
+          "name": "@kimmonismus",
+          "url": "https://x.com/kimmonismus/status/2138730982228242836",
+          "kind": "x",
+          "title": "Absolutely amazing! Four people, about 60 days, roughly $7.5M in GPU time: River AI, the s"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "category": "coding",
+      "items": [
+        {
+          "title": "AI 코딩 사용량을 잔디로, AI Heatmap",
+          "summary": "Claude Code와 Codex 사용량을 하루 한 칸으로 그리고 여러 컴퓨터 기록을 합친다. 기본 설치는 공개 저장소를 만드니 주의한다.",
+          "sources": [
+            {
+              "name": "GeekNews",
+              "url": "https://news.hada.io/topic?id=40140",
+              "kind": "community",
+              "title": "Show GN: AI Heatmap - Claude Code·Codex 사용량을 GitHub 잔디처럼 보여 주는 도구"
+            }
+          ]
+        },
+        {
+          "title": "엔비디아, 스킬 평가 도구 SkillEvaluator 공개",
+          "summary": "에이전트 스킬과 플러그인의 품질, 보안, 기능 중복을 검사하고 실제로 에이전트의 행동을 어떻게 바꾸는지 측정한다.",
+          "sources": [
+            {
+              "name": "GitHub Trending",
+              "url": "https://github.com/NVIDIA/SkillEvaluator",
+              "kind": "trending",
+              "title": "NVIDIA/SkillEvaluator"
+            }
+          ]
+        },
+        {
+          "title": "AI에게 더 큰 일을 맡기는 네 가지 방향",
+          "summary": "앤트로픽의 Felix Rieseberg는 속도 외에 목표의 고도, 분석의 깊이, 분야의 범위를 바꿔 보라고 권한다.",
+          "sources": [
+            {
+              "name": "GeekNews",
+              "url": "https://news.hada.io/topic?id=40134",
+              "kind": "community",
+              "title": "AI를 더 야심 차게 활용하는 법 - 속도, 고도, 깊이, 범위"
+            }
+          ]
+        },
+        {
+          "title": "Codex로 모니터 펌웨어를 고친 개발자",
+          "summary": "MSI QD-OLED 모니터의 어두운 화면 깜빡임을 해결하려고 비공식 펌웨어를 만들었다. 신형에만 있던 기능도 넣었다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=219104",
+              "kind": "news",
+              "title": "AI로 모니터 펌웨어 개조...제조사가 제공하지 않은 기능까지 구현"
+            }
+          ]
+        },
+        {
+          "title": "Claude를 떠나려는 개발자들의 대안 찾기",
+          "summary": "Hacker News에서 Opus가 시키지 않은 변경을 많이 한다는 불만과 최근 앤트로픽의 결정을 비판하는 글에 댓글 수백 개가 달렸다.",
+          "sources": [
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51139409",
+              "kind": "community",
+              "title": "Ask HN: Good alternatives to Claude?"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51140488",
+              "kind": "community",
+              "title": "Ask HN: What explains Anthropic's recent string of unpopular decisions?"
+            }
+          ]
+        },
+        {
+          "title": "코딩 에이전트, 앱 통째 복원은 아직 무리",
+          "summary": "실행 중인 웹앱을 만져 보기만 하고 처음부터 다시 만들게 한 벤치마크에서, 최상위 모델도 완전한 복원에는 못 미쳤다.",
+          "sources": [
+            {
+              "name": "HF Daily Papers",
+              "url": "https://huggingface.co/papers/2612.44359",
+              "kind": "paper",
+              "title": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "engineering",
+      "items": [
+        {
+          "title": "테슬라, 옵티머스 3세대 시연 영상 공개",
+          "summary": "원격 조종 없이 탑재 카메라와 연산 장치만으로 축구와 물체 운반을 했다고 밝혔다. 외부 검증은 확인되지 않았다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=219089",
+              "kind": "news",
+              "title": "테슬라, '옵티머스 3세대' 공개...원격 조종 없이 축구·물체 운반"
+            },
+            {
+              "name": "GeekNews",
+              "url": "https://news.hada.io/topic?id=40141",
+              "kind": "community",
+              "title": "원격 조종 없이 축구하는 테슬라 Optimus Gen 3"
+            },
+            {
+              "name": "@choi.openai",
+              "url": "https://www.threads.com/@choi.openai/post/DhosPUrEVyh",
+              "kind": "threads",
+              "title": "캬.. 테슬라가 2027년의 시작과 함께 3세대 휴머노이드 로봇 Optimus Gen 3를 공개했습니다. 테슬라에 따르면 영상 속 모든 동작은 원격 조작 없이 로"
+            }
+          ]
+        },
+        {
+          "title": "샤오미 로봇, 20시간 동안 박스 3,294개 접기",
+          "summary": "범용 로봇 모델 '샤오미 로보틱스2'를 공개하며 공장에서 장시간 안정적으로 작동한 사례로 제시했다.",
+          "sources": [
+            {
+              "name": "ZDNet Korea",
+              "url": "https://zdnet.co.kr/view/?no=20270101095321",
+              "kind": "news",
+              "title": "샤오미 휴머노이드 로봇, 공장서 20시간 동안 박스 3294개 접기 성공"
+            }
+          ]
+        },
+        {
+          "title": "두산, 반도체·전자소재에 역대 최대 투자 예고",
+          "summary": "박정원 회장이 신년사에서 AI 투자 경쟁이 이어질 것으로 보고 에너지와 반도체의 적기 투자를 주문했다.",
+          "sources": [
+            {
+              "name": "ZDNet Korea",
+              "url": "https://zdnet.co.kr/view/?no=20270101124127",
+              "kind": "news",
+              "title": "박정원 \"AI 시대, 두산에 기회\"…반도체·전자소재 역대 최대 투자"
+            },
+            {
+              "name": "디지털데일리",
+              "url": "https://ddaily.co.kr/page/view/2027010110152571435",
+              "kind": "news",
+              "title": "박정원 두산 회장 “적기 투자로 AI 시대 성장기반 강화”"
+            }
+          ]
+        },
+        {
+          "title": "브라우저로 보는 네덜란드 디지털 트윈",
+          "summary": "날씨, 철도, 지적 정보 등 공개 데이터 121개 레이어를 한 지도에 모았다. 4만여 개 지점은 실시간으로 갱신된다.",
+          "sources": [
+            {
+              "name": "@Seb28_7",
+              "url": "https://x.com/Seb28_7/status/2138695815082156369",
+              "kind": "x",
+              "title": "I built a digital twin of the Netherlands: https:// nl4d.nl 300,000+ data points, 40,000+ "
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "model",
+      "items": [
+        {
+          "title": "MS, 보안 특화 MAI Cyber 2 Flash 출시",
+          "summary": "취약점 탐지 성능은 GPT-6 사이버에 근접하고 추론 비용은 9분의 1이라고 밝혔다. 성능 수치는 내부 평가다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=219087",
+              "kind": "news",
+              "title": "MS, GPT-6 사이버에 육박하는 보안 모델 출시...추론 비용 9분의 1"
+            }
+          ]
+        },
+        {
+          "title": "차이나텔레콤 모델, 공개 모델 상위 10위에",
+          "summary": "2,860억 매개변수 모델로 화웨이 Ascend 칩에서 학습했다. Artificial Analysis 지수 기준이라고 네이선 램버트가 전했다.",
+          "sources": [
+            {
+              "name": "@natolambert",
+              "url": "https://x.com/natolambert/status/2138661255640416536",
+              "kind": "x",
+              "title": "New top 10 open model on Artificial Analysis Intelligence Index is only 286B parameters, t"
+            }
+          ]
+        },
+        {
+          "title": "재생보다 빠르게 곡을 만드는 로컬 음악 모델",
+          "summary": "ACE Music V1 Flash는 Qwen3.5 2B를 바탕으로 만든 오픈 웨이트 모델로, MLX와 PyTorch, C++에서 돌아간다.",
+          "sources": [
+            {
+              "name": "@rajan.x94",
+              "url": "https://www.threads.com/@rajan.x94/post/Dhp00RPEanO",
+              "kind": "threads",
+              "title": "Generate whole songs locally, streamed faster than they play. ACE Music V1 Flash is built "
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "industry",
+      "items": [
+        {
+          "title": "앤트로픽, 앞으로 쓸 계약금 약 9,009억 달러",
+          "summary": "거의 전부가 컴퓨팅과 인프라 비용이다. 미국 SEC는 상장 심사 질의서 6통에서 모두 이 계약을 물었다.",
+          "sources": [
+            {
+              "name": "ZDNet Korea",
+              "url": "https://zdnet.co.kr/view/?no=20270101215905",
+              "kind": "news",
+              "title": "앤트로픽, 컴퓨팅 등에 1,198조 원 지출 계약…美 SEC 6번 질의/AI Matters"
+            }
+          ]
+        },
+        {
+          "title": "신규 AI 칩 연산량, 엔비디아 63%·구글 25%",
+          "summary": "Epoch AI가 집계한 2026년 2분기 공급 기준이다. 아마존 5%, AMD 4%, 화웨이 3%가 뒤를 이었다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=219090",
+              "kind": "news",
+              "title": "엔비디아, AI 칩 연산량 점유율 63%...구글 TPU 25%로 추격"
+            }
+          ]
+        },
+        {
+          "title": "뉴욕 등 미국 6개 주, 새해부터 AI 법 시행",
+          "summary": "2026년 1월부터 10월 중순까지 30개 주에서 115개 AI 법률이 만들어졌고, 올해부터 차례로 시행된다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=219088",
+              "kind": "news",
+              "title": "미국, 새해부터 AI 규제 본격화...뉴욕 등 6개 주 법률 시행"
+            }
+          ]
+        },
+        {
+          "title": "AI 사이버공격에 비상사태 선포한 주 5곳",
+          "summary": "실업급여 같은 공공 서비스가 멈추자 버지니아 등이 긴급 조달을 허용하고 주방위군 보안 인력까지 투입했다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=219098",
+              "kind": "news",
+              "title": "미국서 사이버 공격 비상사태 선포한 주 5곳으로 늘어"
+            },
+            {
+              "name": "전자신문",
+              "url": "https://etnews.com/20270101000033",
+              "kind": "news",
+              "title": "AI 해킹에 뚫린 美 복지·실업급여망…5개 주 비상사태 선포"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "research",
+      "items": [
+        {
+          "title": "OpenAI, 수학·물리 논문 55편 한꺼번에 공개",
+          "summary": "우주 검열 추측의 반례가 포함됐다. 핵심 정리는 Lean으로 증명했다고 밝혔지만 학계의 검토는 이제 시작이다.",
+          "sources": [
+            {
+              "name": "@danintheory",
+              "url": "https://x.com/danintheory/status/2138766014485864878",
+              "kind": "x",
+              "title": "We made a singular update to our math repo."
+            },
+            {
+              "name": "@choi.openai",
+              "url": "https://www.threads.com/@choi.openai/post/Dho-clhDyhh",
+              "kind": "threads",
+              "title": "🚨 와.. 스티븐 호킹이 1997년에 건 내기의 답을 AI가 내놨습니다. 오픈AI는 한 해의 마지막 날 논문 55편을 한꺼번에 공개했는데요. 그중 6편은 현재를"
+            },
+            {
+              "name": "@kimmonismus",
+              "url": "https://x.com/kimmonismus/status/2138772048495391073",
+              "kind": "x",
+              "title": "what a way to end the year: OpenAI just dropped another 55 math papers, and one of them sa"
+            }
+          ]
+        },
+        {
+          "title": "논문 800만 편 자동 점검, 750편에서 이상 징후",
+          "summary": "난수로 만든 듯한 데이터를 찾아냈다. AI가 계산법을 놓쳐 멀쩡한 논문을 오류로 지적한 사례도 함께 나왔다.",
+          "sources": [
+            {
+              "name": "GeekNews",
+              "url": "https://news.hada.io/topic?id=40128",
+              "kind": "community",
+              "title": "AI가 과학 논문에서 찾은 이상 징후, 실수일까 조작일까?"
+            },
+            {
+              "name": "Hacker News",
+              "url": "https://science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions",
+              "kind": "community",
+              "title": "Honest errors or fraud? AI audits of scientific papers raise host of questions"
+            }
+          ]
+        },
+        {
+          "title": "LLM이 찾은 고전 영상처리, 딥러닝과 맞먹어",
+          "summary": "의료 영상 분할에서 LLM이 고전 연산자를 조합해 가볍고 내부를 들여다볼 수 있는 알고리즘을 찾았다.",
+          "sources": [
+            {
+              "name": "HF Daily Papers",
+              "url": "https://huggingface.co/papers/2612.50249",
+              "kind": "paper",
+              "title": "The Return of Classical Operators: Medical Image Segmentation in the LLM Era"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "korea",
+      "items": [
+        {
+          "title": "2026년 수출 1조 1,931억 달러, 첫 1조 돌파",
+          "summary": "전년보다 68.2% 늘었다. 반도체 수출은 208% 증가한 반면 자동차는 1% 줄어 산업 간 격차가 벌어졌다.",
+          "sources": [
+            {
+              "name": "디지털데일리",
+              "url": "https://ddaily.co.kr/page/view/2027010113404975596",
+              "kind": "news",
+              "title": "반도체가 이끈 수출 1조달러 시대…韓 수출 세계 4위 전망"
+            },
+            {
+              "name": "인공지능신문",
+              "url": "https://aitimes.kr/news/articleView.html?idxno=43524",
+              "kind": "news",
+              "title": "인공지능이 견인한 대한민국 수출 1조달러 시대…2027년 1조4000억달러 도전"
+            },
+            {
+              "name": "디지털데일리",
+              "url": "https://ddaily.co.kr/page/view/2027010110494206338",
+              "kind": "news",
+              "title": "반도체 호황에 올해 3.5% 성장 전망…전통 주력산업과 격차 커진다"
+            }
+          ]
+        },
+        {
+          "title": "행안부, 침수 탐지 AI와 CCTV 데이터 공개",
+          "summary": "AICCTV 포털에서 정확도 90% 이상이라는 모델을 무료로 제공하고, 영상 데이터 9만 4,000장을 먼저 연다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=219053",
+              "kind": "news",
+              "title": "행안부, 정확도 90% 이상 침수 탐지 AI 공개…CCTV 학습데이터 22만장 확보"
+            }
+          ]
+        },
+        {
+          "title": "AI 에이전트 금융거래, 판단 근거도 기록한다",
+          "summary": "한국신용정보원이 결제 결과만 남기던 방식에서 벗어나 단계별 판단 흔적을 남길 공통 데이터 규격을 만든다.",
+          "sources": [
+            {
+              "name": "ZDNet Korea",
+              "url": "https://zdnet.co.kr/view/?no=20270101080344",
+              "kind": "news",
+              "title": "AI 에이전트 '블랙박스' 연다…신정원, 판단 근거 데이터 표준화 착수"
+            },
+            {
+              "name": "ZDNet Korea",
+              "url": "https://zdnet.co.kr/view/?no=20270101084300",
+              "kind": "news",
+              "title": "[카드뉴스] AI에이전트 결제 '이런 사고' 어떻게 막을까"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "life",
+      "items": [
+        {
+          "title": "자동차 리스 협상을 AI에 맡겨 1,000달러 절감",
+          "summary": "월스트리트저널이 전한 미국 사례다. 딜러들도 지치지 않고 협상하는 AI를 상대하게 됐다.",
+          "sources": [
+            {
+              "name": "AI타임스",
+              "url": "https://aitimes.com/news/articleView.html?idxno=219103",
+              "kind": "news",
+              "title": "AI에 자동차 가격 협상 맡겼더니...리스 비용 1000달러 절감"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "videoId": "5pQO2pXevQs",
+      "url": "https://youtube.com/watch?v=5pQO2pXevQs",
+      "title": "I made a new thing",
+      "channel": "Theo - t3.gg",
+      "published": "2026-12-31T15:55:00.000Z",
+      "duration": "27:52",
+      "verdict": "pick",
+      "note": "에이전트를 여러 개 돌리는 전용 PC를 고민한다면 볼 만하다. 비밀번호 없는 sudo를 쓰는 구성이라 평소 쓰는 PC에 그대로 깔면 안 된다.",
+      "topic": "AI 에이전트 전용 Ubuntu 기반 OS 'T3OS' 공개",
+      "summary": [
+        "Theo가 Claude·Codex 같은 에이전트 전용 원격 개발 머신을 위한 오픈소스 'T3OS'를 공개했으며, Ubuntu Server에 설정과 수정을 덧입힌 구성이라 평소 쓰는 PC에는 설치하지 말라고 권합니다.",
+        "본인 사용 로그에 따르면 Mac OS에서 Claude 오류의 약 40~50%는 zsh 환경에서 명령을 bash처럼 작성해 생겼고, 에이전트에게는 bash와 apt 기반 환경이 더 잘 맞았다고 합니다.",
+        "자체 측정에서 700달러 미니 PC는 8,000달러 M5 Max MacBook보다 work tree 10개 생성(15초→4초)과 의존성 설치(1분 30초 이상→15초 미만)가 빨랐고, 에이전트 10개 작업도 30% 먼저 끝났습니다(싱글코어 성능은 MacBook이 우위).",
+        "스레드별 가상 화면과 화면 제어용 MCP 서버, /home의 XFS 압축 파티션, RAM 대신 디스크를 쓰는 temp, 에이전트별 RAM 상한 등으로 병렬 작업 성능과 안정성을 높였습니다.",
+        "비밀번호 없는 sudo를 허용하고 sandbox를 거의 쓰지 않는 구성이므로 개인 데이터는 두지 말아야 하며, 통째로 설치하기보다 에이전트에게 저장소를 분석시켜 필요한 부분만 가져오는 방법도 제안합니다."
+      ],
+      "moments": [
+        {
+          "t": "12:12",
+          "label": "셸 차이로 인한 에이전트 오류",
+          "sec": 732
+        },
+        {
+          "t": "14:45",
+          "label": "MacBook 대비 벤치마크",
+          "sec": 885
+        },
+        {
+          "t": "20:51",
+          "label": "파일시스템·temp 설정",
+          "sec": 1251
+        },
+        {
+          "t": "26:28",
+          "label": "내 머신에 적용하는 법",
+          "sec": 1588
+        }
+      ],
+      "thumb": "https://i.ytimg.com/vi/5pQO2pXevQs/mqdefault.jpg"
+    },
+    {
+      "videoId": "dOkfIEJ5xys",
+      "url": "https://youtube.com/watch?v=dOkfIEJ5xys",
+      "title": "GS25에서 파는 3000만원 짜리 로봇으로 세배 시켜보기",
+      "channel": "빵형의 개발도상국",
+      "published": "2027-01-01T09:00:23.000Z",
+      "duration": "7:29",
+      "verdict": "pick",
+      "note": "7분 만에 강화학습의 보상 설계를 보여 준다. 점수의 허점을 파고드는 로봇을 보면 최적화 목적함수를 왜 조심해야 하는지 알 수 있다.",
+      "topic": "강화학습으로 휴머노이드 로봇에게 세배 가르치기",
+      "summary": [
+        "Unitree G1 로봇(키 132cm, 3,270만 원)의 모델을 써서 세배를 학습시켰으며, 모든 움직임은 실물이 아닌 시뮬레이션이다.",
+        "점수만 주고 방법을 알려주지 않자 로봇은 다이빙 후 안 일어나기, 이마를 안 대고 버티기, 비보잉처럼 돌기 같은 보상 규칙의 허점을 파고들었다.",
+        "AI로 만든 교본 영상에서 관절 위치를 뽑아 로봇에 옮기고, 몸 14곳을 교본과 비교해 점수를 주는 미믹(BeyondMimic 논문 참고) 방식을 적용했다.",
+        "4,096대를 병렬 학습시키며 감점을 줄이고 실패하는 구간을 골라 더 연습시킨 결과, 1,250세대에 일어서기에 성공했고 추가 연습 후 시험에서 20대 전원이 합격했다.",
+        "훈련은 92만 번의 실패를 거쳐 35분이 걸렸으며, 로봇들의 연습 시간을 합치면 36일 분량이다."
+      ],
+      "moments": [
+        {
+          "t": "1:03",
+          "label": "점수만 주자 생긴 꼼수",
+          "sec": 63
+        },
+        {
+          "t": "2:38",
+          "label": "강화학습·미믹 쉬운 설명",
+          "sec": 158
+        },
+        {
+          "t": "3:41",
+          "label": "감점 조정과 약점 반복",
+          "sec": 221
+        },
+        {
+          "t": "5:16",
+          "label": "방해·하중 견디기 시험",
+          "sec": 316
+        }
+      ],
+      "thumb": "https://i.ytimg.com/vi/dOkfIEJ5xys/mqdefault.jpg"
+    },
+    {
+      "videoId": "qN3UUlWEYuM",
+      "url": "https://youtube.com/watch?v=qN3UUlWEYuM",
+      "title": "AI 적당히 쓰는 99%, 아주 잘 쓰는 1% 격차 더 벌어진다 (박종천 지란지교소프트 CAIO)",
+      "channel": "티타임즈TV",
+      "published": "2026-12-31T22:00:38.000Z",
+      "duration": "43:14",
+      "verdict": "pick",
+      "note": "아티팩트로 업무 도구를 만드는 이야기와 보안 전수 점검 부분이 쓸모 있다. 나머지는 업계 전망이라 요약으로도 충분하다.",
+      "topic": "2027년 AI 5대 키워드: 격차·앤트로픽·에이전트·보안",
+      "summary": [
+        "박종천 지란지교소프트 CAIO는 아스트라 6.3, Claude 듀엣, 메타 뮤즈를 써본 뒤 2027년 사업계획을 다시 검토했고, 아스트라 6.3은 기획서를 모두 주자 2년간 만든 서비스와 비슷한 것을 약 3시간 만에 만들었다고 말했다.",
+        "AI를 적당히 쓰는 99%와 아주 잘 쓰는 1%의 격차가 벌어지고, 토큰을 대량으로 쓰는 앤트로픽 같은 최상위 회사는 따라잡기 어려워 빅테크가 앤트로픽 행보에 좌우되는 'A+M7' 구도가 될 것이라고 주장했다.",
+        "Claude 아티팩트에 영구 저장소와 MCP 연결이 붙어 계정·호스팅·권한 관리까지 해결되면서, 일반인의 바이브 코딩이 아티팩트로 모이고 업무용 솔루션 시장이 뒤집힐 수 있다고 전망했다.",
+        "개인 AI 에이전트 확산으로 모바일 활용이 더 늘고 개인용은 메타 뮤즈가 유력하며, 애플이 통화·위치·사진 같은 기기 데이터를 누구에게 열지가 관건이라고 봤다.",
+        "가장 급한 과제는 보안이며, Y2K 대응처럼 2027년 한 해 동안 전 시스템을 전수 점검해 최신 버전으로 업데이트해야 한다고 강조했다."
+      ],
+      "moments": [
+        {
+          "t": "7:10",
+          "label": "새 AI 써보고 계획 리셋",
+          "sec": 430
+        },
+        {
+          "t": "23:38",
+          "label": "아티팩트의 저장소·MCP",
+          "sec": 1418
+        },
+        {
+          "t": "33:30",
+          "label": "에이전트와 레거시 연동",
+          "sec": 2010
+        },
+        {
+          "t": "35:59",
+          "label": "에이전트 시대의 보안",
+          "sec": 2159
+        }
+      ],
+      "thumb": "https://i.ytimg.com/vi/qN3UUlWEYuM/mqdefault.jpg"
+    },
+    {
+      "videoId": "OF_uVS_HWvQ",
+      "url": "https://youtube.com/watch?v=OF_uVS_HWvQ",
+      "title": "생각보다는 아쉽지만... 삼성x구글x퀄컴의 스냅드래곤, 그리고 젠틀몬스터의 디자인 | 쟁쟁한 기업들이 모여 만든 41g짜리 AI 안경을 직접 써봤습니다",
+      "channel": "안될공학 - IT 테크 신기술",
+      "published": "2027-01-01T10:56:04.000Z",
+      "duration": "15:26",
+      "verdict": "pick",
+      "note": "41g AI 안경에 NPU를 넣는 이유와 인식 거리의 한계를 직접 시험했다. 온디바이스 AI 반도체에 관심이 있을 때 고르면 된다.",
+      "topic": "삼성·구글 AI 안경 실사용기와 빅테크 전략",
+      "summary": [
+        "삼성·구글·퀄컴·젠틀몬스터가 만든 디스플레이 없는 AI 안경은 렌즈 포함 41g(GGS 002)으로, 표준형 레이밴 메타 3세대(51.5g)보다 10g 넘게 가볍고 아이폰에도 연결됩니다.",
+        "Snapdragon AR1 Gen 1, 2GB 메모리, 1,200만 화소 카메라를 탑재했으며, 호출어 감지 같은 작업을 기기에서 처리해 데이터 전송을 줄이는 것이 NPU를 넣는 이유라고 설명합니다.",
+        "와인숍 시험에서 폰 사진으로는 와인을 정확히 알아봤지만, 안경으로는 체감상 40cm까지 다가가 몇 병만 비춰야 인식했고 원인은 확정하지 못했습니다.",
+        "두꺼운 안경다리, 밖으로 새는 스피커 소리, AI가 무엇을 보고 있는지 확인할 화면이 없는 점이 단점으로 꼽혔습니다.",
+        "Counterpoint Research에 따르면 2026년 상반기 AI 안경 출하량은 전년 동기 대비 263% 늘었고, 디스플레이 없는 제품에서는 Meta 점유율이 94%였습니다."
+      ],
+      "moments": [
+        {
+          "t": "6:10",
+          "label": "안경에 NPU를 넣는 이유",
+          "sec": 370
+        },
+        {
+          "t": "8:12",
+          "label": "와인숍 시각 인식 시험",
+          "sec": 492
+        },
+        {
+          "t": "11:46",
+          "label": "Meta·구글·삼성의 속내",
+          "sec": 706
+        }
+      ],
+      "thumb": "https://i.ytimg.com/vi/OF_uVS_HWvQ/mqdefault.jpg"
+    },
+    {
+      "videoId": "yqnEXp6Zsi0",
+      "url": "https://youtube.com/watch?v=yqnEXp6Zsi0",
+      "title": "Creating Luck and Latent Space ft @pragmaticengineer and 2026 Greatest Hits (Year in Review)",
+      "channel": "Latent Space",
+      "published": "2026-12-31T23:48:56.000Z",
+      "duration": "55:52",
+      "verdict": "skip",
+      "note": "커리어와 한 해 회고가 중심인 56분 대담이다. Claude Code 실무 팁은 거의 없어 요약만 읽어도 된다.",
+      "topic": "swyx의 행운론과 Latent Space 2026 결산",
+      "summary": [
+        "swyx는 행운을 4단계로 설명하며, 남들에게 알리는 활동으로 기회의 표면적을 넓히고 특정 분야를 준비해 두면 행운을 만들 수 있다고 주장한다.",
+        "그는 'AI Engineer'라는 직군을 알리는 데 ai.engineer 도메인을 4만 달러에 샀고, 글 작성에 두 달을 들였으며 콘퍼런스도 미리 예약했다고 밝혔다.",
+        "Latent Space는 2026년에 134개 에피소드(153시간)를 냈고, 올해 가장 많이 본 에피소드는 Cerebras CTO Sean Lie 편이었다.",
+        "올해 최고 인기 글은 'How to Kill the Code Review'였고, 오디오 상위권에는 Ryan Lopopolo의 하네스 엔지니어링 편과 Claude Cowork 편이 들었다.",
+        "내부 도구 Smol로 AI가 촬영·녹음 원본의 편집부터 YouTube 게시까지 맡으며, 2027년에는 지식 베이스를 MCP와 에이전트로 제공해 필요할 때 배우는 방식을 지향한다."
+      ],
+      "moments": [
+        {
+          "t": "05:03",
+          "label": "행운의 4가지 유형",
+          "sec": 303
+        },
+        {
+          "t": "30:02",
+          "label": "올해 인기 글과 코드 리뷰",
+          "sec": 1802
+        },
+        {
+          "t": "45:11",
+          "label": "AI로 팟캐스트 편집하기",
+          "sec": 2711
+        },
+        {
+          "t": "48:23",
+          "label": "2027년 콘텐츠 전략",
+          "sec": 2903
+        }
+      ],
+      "thumb": "https://i.ytimg.com/vi/yqnEXp6Zsi0/mqdefault.jpg"
+    }
+  ],
+  "social": [
+    {
+      "platform": "threads",
+      "author": "@choi.openai",
+      "url": "https://www.threads.com/@choi.openai/post/DhppT6yE7Ht",
+      "published": "2027-01-01T11:00:33.000Z",
+      "summary": "에픽게임즈의 팀 스위니가 GPT-6.3 Astra의 성능이 크게 떨어졌다고 비판했다가, 메모리 기능을 끄자 다시 좋아졌다고 밝혔다.",
+      "note": "OpenAI 측은 추가 조사가 필요하다고 했다. 과거 대화가 답을 흐리는지 새 세션에서 비교해 볼 만하다.",
+      "likes": 62,
+      "replies": 6,
+      "reposts": 1
+    },
+    {
+      "platform": "threads",
+      "author": "@ssaemimimi",
+      "url": "https://www.threads.com/@ssaemimimi/post/DhpKxkhI9Jc",
+      "published": "2027-01-01T06:33:43.000Z",
+      "summary": "여러 AI를 한자리에서 토론시키고 결론을 GitHub에 모은 뒤, Claude가 읽어 와 작업을 이어 가게 한 사례다.",
+      "note": "AI 사이에서 사람이 복사해 나르던 일을 저장소 하나로 바꿨다. 꼭 특정 앱이 아니어도 통하는 구조다.",
+      "likes": 104,
+      "replies": 67,
+      "reposts": 20
+    },
+    {
+      "platform": "threads",
+      "author": "@wdnk23",
+      "url": "https://www.threads.com/@wdnk23/post/Dhp8nC2TWG5",
+      "published": "2027-01-01T13:49:11.000Z",
+      "summary": "텔레그램 봇을 MCP로 Claude Desktop에 연결하고, 덮개를 닫아도 맥이 켜져 있게 해 휴대폰으로 작업을 지켜보는 방법이다.",
+      "note": "외출 중 긴 작업을 확인하기 좋다. 봇을 통해 내 컴퓨터를 조작할 수 있으니 접근할 계정은 제한해야 한다.",
+      "likes": 2900,
+      "replies": 29,
+      "reposts": 136
+    },
+    {
+      "platform": "threads",
+      "author": "@kordan.ou",
+      "url": "https://www.threads.com/@kordan.ou/post/Dhp6gpbkoKU",
+      "published": "2027-01-01T13:30:50.000Z",
+      "summary": "맥에서 로컬 모델을 돌리는 도구 31종을 비교한 영상을 소개한다. 같은 컴퓨터와 모델인데도 조정에 따라 속도가 7배 가까이 벌어졌다고 한다.",
+      "note": "장비를 바꾸기 전에 추론 엔진부터 바꿔 볼 근거가 된다. 수치는 영상 제작자의 측정값이다.",
+      "likes": 62,
+      "replies": 11,
+      "reposts": 5
+    },
+    {
+      "platform": "threads",
+      "author": "@arkiious",
+      "url": "https://www.threads.com/@arkiious/post/Dhp2OskE0tS",
+      "published": "2027-01-01T12:53:26.000Z",
+      "summary": "로마자로 쓴 인문사회 학술서를 한국어로 옮기는 Claude 스킬을 공개했다. 구글 드라이브를 연결하면 모든 공정이 자동으로 진행된다.",
+      "note": "긴 문서를 여러 단계로 나눠 처리하는 스킬의 본보기다. 책 한 권에 토큰이 많이 들어 Pro 요금제로는 며칠에서 몇 주가 걸린다.",
+      "likes": 32,
+      "replies": 2,
+      "reposts": 6
+    },
+    {
+      "platform": "threads",
+      "author": "@gasket_love",
+      "url": "https://www.threads.com/@gasket_love/post/DhpirMKn-P1",
+      "published": "2027-01-01T10:02:33.000Z",
+      "summary": "생성형 영상에서 엔비디아 GEM-X로 전신과 손의 움직임을 뽑아 three.js 3D 장면으로 옮기는 과정을 보여 준다.",
+      "note": "웹 게임이나 작업 절차 시각화에 응용할 수 있다. 단계별 비교 영상이 있어 결과를 가늠하기 쉽다.",
+      "likes": 56,
+      "replies": 4,
+      "reposts": 12
+    },
+    {
+      "platform": "threads",
+      "author": "@choi.openai",
+      "url": "https://www.threads.com/@choi.openai/post/Dhpyqlmj2RG",
+      "published": "2027-01-01T12:22:17.000Z",
+      "summary": "AI의 이득이 어디로 가는지 다룬 경제학 논문을 정리했다. 집중된 AI를 가정하면 하위 절반의 소득은 9%, 상위 1%는 130% 늘어난다고 한다.",
+      "note": "조건을 바꾸면 생산은 비슷해도 분배가 크게 달라진다. 예측이 아니라 양쪽 끝을 그린 계산이라는 점을 감안해 읽는다.",
+      "likes": 131,
+      "replies": 20,
+      "reposts": 22
+    }
+  ],
+  "tryThis": [
+    {
+      "title": "Codex 앱에 노출된 파일 찾기",
+      "how": "저장소에서 git ls-files --others --exclude-standard를 실행하면 .gitignore에 없는 새 파일이 나온다. 키나 비밀번호가 든 파일이 보이면 .gitignore에 넣고 키를 새로 발급한다.",
+      "sources": [
+        {
+          "name": "Hacker News",
+          "url": "https://github.com/openai/codex/issues/71902",
+          "kind": "community",
+          "title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled"
+        },
+        {
+          "name": "Hacker News",
+          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+          "kind": "community",
+          "title": "ChatGPT Desktop uploads local code with training and analytics off"
+        }
+      ]
+    },
+    {
+      "title": "고쳐 줘 대신 유지해 줘로 맡기기",
+      "how": "Claude Code에 오류 하나를 고치라고 하는 대신 '이 스크립트가 오류 없이 돌아가도록 유지해 줘'라고 목표를 준다. 문제를 재현하고 결과를 검사할 테스트 명령도 함께 알려 준다.",
+      "sources": [
+        {
+          "name": "GeekNews",
+          "url": "https://news.hada.io/topic?id=40134",
+          "kind": "community",
+          "title": "AI를 더 야심 차게 활용하는 법 - 속도, 고도, 깊이, 범위"
+        }
+      ]
+    },
+    {
+      "title": "메모리를 끄고 답 비교하기",
+      "how": "ChatGPT의 메모리를 켠 세션과 끈 새 세션에 같은 어려운 문제를 준다. 답의 질과 걸린 시간을 견줘 과거 대화가 방해되는지 확인한다.",
+      "sources": [
+        {
+          "name": "@choi.openai",
+          "url": "https://www.threads.com/@choi.openai/post/DhppT6yE7Ht",
+          "kind": "threads",
+          "title": "에픽게임즈 CEO 팀 스위니가 GPT-6.3 Astra의 성능 저하를 강하게 비판했다가 메모리 기능을 비활성화한 후 성능이 다시 좋아졌다고 밝혔습니다. 지난주까지"
+        }
+      ]
+    }
+  ],
+  "watch": [
+    {
+      "title": "OpenAI와 앤트로픽의 데이터 수집 감사",
+      "note": "OpenAI는 내부 감사와 수집 항목 공개를, 앤트로픽은 모든 협력사 전송 내역 조사를 약속했다. 추가로 드러나는 항목과 삭제 완료 시점이 관건이다."
+    },
+    {
+      "title": "Grok 5 모델 카드와 정식 공개",
+      "note": "스페이스X는 전체 모델 카드를 내겠다고 했다. 머스크는 3.6조 매개변수 모델도 35%까지 학습했다고 밝혀 1월 안에 후속 소식이 나올 수 있다."
+    },
+    {
+      "title": "Gemini 4 Neon 업데이트 소문",
+      "note": "두 번째 버전이 나온다는 이야기가 X에서 돌고 있다. 구글의 공식 발표는 수집한 자료에서 확인되지 않았다."
+    }
+  ],
+  "accounts": [
+    {
+      "platform": "x",
+      "handle": "@ArtificialAnlys",
+      "reason": "새 모델이 나오면 독립 평가 점수와 비용을 빠르게 올려, 회사 발표 수치와 견줘 보기 좋다.",
+      "refs": [
+        "X10"
+      ],
+      "url": "https://x.com/ArtificialAnlys"
+    },
+    {
+      "platform": "threads",
+      "handle": "@rajan.x94",
+      "reason": "로컬에서 쓰는 오픈소스 AI 도구를 기능과 저장소 링크 중심으로 짧게 소개한다. MCP를 지원하는 개인용 작업 보드도 다뤘다.",
+      "refs": [
+        "T85",
+        "T84",
+        "T76"
+      ],
+      "url": "https://www.threads.com/@rajan.x94"
+    }
+  ]
+}
